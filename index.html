@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Receita Federal 2026/2027 — Hub de Estudos (ATRFB)</title>
-  <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,20 +21,10 @@
     };
   </script>
   <style>
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.5);
-      border-radius: 9999px;
-    }
-    .dark ::-webkit-scrollbar-thumb {
-      background: rgba(71, 85, 105, 0.7);
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
@@ -44,7 +32,7 @@
   <!-- Cabeçalho fixo com navegação entre páginas -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 min-w-0">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-md shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
@@ -60,14 +48,14 @@
         </div>
       </a>
 
-      <!-- Menu Desktop (páginas do site) -->
+      <!-- Menu Desktop -->
       <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1.5 text-xs font-semibold">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Início</a>
-        <a href="modulo1.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Módulo I</a>
-        <a href="modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Módulo II</a>
-        <a href="lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Lei Seca</a>
-        <a href="discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Discursiva</a>
-        <a href="timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Timer</a>
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Timer</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -81,7 +69,6 @@
           </svg>
         </button>
 
-        <!-- Botão Menu Mobile -->
         <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"
           class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -94,12 +81,12 @@
     <!-- Menu Mobile -->
     <nav id="mobileNav" aria-label="Navegação móvel" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
       <div class="grid gap-1 text-sm font-semibold">
-        <a href="index.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Início</a>
-        <a href="modulo1.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
-        <a href="modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
-        <a href="lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
-        <a href="discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
-        <a href="timer.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+        <a href="./index.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Início</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
       </div>
     </nav>
   </header>
@@ -142,7 +129,11 @@
               class="px-4 py-2.5 text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
               Simulador de Meta de Pontos
             </a>
-            </div>
+            <button id="heroThemeBtn" type="button"
+              class="px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 transition-colors">
+              Alternar Tema
+            </button>
+          </div>
         </div>
 
         <!-- Contador Regressivo -->
@@ -217,12 +208,12 @@
       </div>
     </section>
 
-    <!-- 3. CHECKLIST OPERACIONAL "O QUE FAZER AGORA" -->
+    <!-- 3. CHECKLIST OPERACIONAL -->
     <section id="checklist-operacional" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            Execução & Conformidade
+            Execução &amp; Conformidade
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
             Checklist Operacional — O que fazer agora
@@ -253,7 +244,6 @@
 
     <!-- 4. MAPA DE PRIORIDADE MATEMÁTICA + SIMULADOR -->
     <section id="prioridades" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Mapa de Prioridade -->
       <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -269,7 +259,6 @@
 
         <div id="priorityBars" class="space-y-3.5"></div>
 
-        <!-- Regras Eliminatórias -->
         <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2.5">
             Regras Eliminatórias Obrigatórias
@@ -355,116 +344,30 @@
       </div>
     </section>
 
-    <!-- 5. LINHA DO TEMPO / CRONOGRAMA ESSENCIAL -->
-    <section id="cronograma" <!-- 5. LINHA DO TEMPO / CRONOGRAMA ESSENCIAL -->
-<section id="cronograma" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-    <div>
-      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-        Edital nº 1/2026
-      </span>
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-        Cronograma Essencial (18/12/2026 a 21/07/2027)
-      </h2>
-    </div>
+    <!-- 5. CRONOGRAMA ESSENCIAL -->
+    <section id="cronograma" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Edital nº 1/2026
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            Cronograma Essencial (18/12/2026 a 21/07/2027)
+          </h2>
+        </div>
 
-    <div class="flex flex-wrap gap-1.5" id="timelineFilters">
-      <button type="button" data-phase="all" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Tudo</button>
-      <button type="button" data-phase="pre" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pré-Prova</button>
-      <button type="button" data-phase="post" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pós-Prova</button>
-    </div>
-  </div>
+        <div class="flex flex-wrap gap-1.5" id="timelineFilters">
+          <button type="button" data-phase="all" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Tudo</button>
+          <button type="button" data-phase="pre" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pré-Prova</button>
+          <button type="button" data-phase="post" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pós-Prova</button>
+        </div>
+      </div>
 
-  <div id="timelineList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-</section>
-
-<script>
-  (() => {
-    const TIMELINE_EVENTS = [
-      { date: '18/12/2026', title: 'Publicação do Edital nº 1/2026', phase: 'pre' },
-      { date: '21/12/2026 a 05/01/2027', title: 'Pedido de isenção da taxa (até 16h)', phase: 'pre' },
-      { date: '21/12/2026 a 04/02/2027', title: 'Inscrições na FGV (até 16h)', phase: 'pre' },
-      { date: '01/02/2027', title: 'Resultado definitivo da isenção', phase: 'pre' },
-      { date: '05/02/2027', title: 'Prazo final pagamento DARF cód. 1571', phase: 'pre' },
-      { date: 'A partir de 15/03/2027', title: 'Consulta aos locais de prova', phase: 'pre' },
-      { date: '21/03/2027', title: 'Provas Objetiva e Discursiva (provável)', phase: 'pre' },
-      { date: '23/03/2027', title: 'Gabarito preliminar da objetiva', phase: 'post' },
-      { date: '17/05/2027', title: 'Resultado definitivo da objetiva', phase: 'post' },
-      { date: '21/07/2027', title: 'Resultado definitivo discursiva e convocações', phase: 'post' }
-    ];
-
-    let activePhase = 'all';
-
-    function renderTimeline() {
-      const list = document.getElementById('timelineList');
-      const buttons = document.querySelectorAll('#timelineFilters .tl-btn');
-      if (!list) return;
-
-      buttons.forEach((btn) => {
-        const isActive = btn.dataset.phase === activePhase;
-        btn.setAttribute('aria-pressed', String(isActive));
-        btn.className = isActive
-          ? 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-emerald-600 text-white'
-          : 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
-      });
-
-      list.innerHTML = '';
-
-      TIMELINE_EVENTS
-        .filter((ev) => activePhase === 'all' || ev.phase === activePhase)
-        .forEach((ev) => {
-          const card = document.createElement('div');
-          card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-1';
-
-          const top = document.createElement('div');
-          top.className = 'flex items-center justify-between gap-2';
-
-          const dateEl = document.createElement('span');
-          dateEl.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
-          dateEl.textContent = ev.date;
-
-          const badge = document.createElement('span');
-          badge.className = ev.phase === 'pre'
-            ? 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300'
-            : 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
-          badge.textContent = ev.phase === 'pre' ? 'Pré-Prova' : 'Pós-Prova';
-
-          const titleEl = document.createElement('p');
-          titleEl.className = 'text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100';
-          titleEl.textContent = ev.title;
-
-          top.append(dateEl, badge);
-          card.append(top, titleEl);
-          list.appendChild(card);
-        });
-    }
-
-    function initTimeline() {
-      const filters = document.getElementById('timelineFilters');
-      if (filters && !filters.dataset.bound) {
-        filters.dataset.bound = 'true';
-        filters.addEventListener('click', (e) => {
-          const btn = e.target.closest('.tl-btn');
-          if (!btn || !btn.dataset.phase) return;
-          activePhase = btn.dataset.phase;
-          renderTimeline();
-        });
-      }
-      renderTimeline();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initTimeline, { once: true });
-    } else {
-      initTimeline();
-    }
-  })();
-</script>
+      <div id="timelineList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- 6. ALERTAS & NORMAS DE OURO + MÓDULOS DO SITE -->
     <section id="normas" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12">
-      <!-- Alertas Normativos e Etapas -->
       <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
@@ -496,7 +399,6 @@
         </div>
       </div>
 
-      <!-- Módulos do Site & Progresso Manual/JSON -->
       <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -511,10 +413,9 @@
         </div>
 
         <div class="space-y-3">
-          <!-- Módulo I -->
           <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <a href="modulo1.html" class="text-xs font-bold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              <a href="./modulo1.html" class="text-xs font-bold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
                 Módulo I — Conhecimentos Básicos →
               </a>
               <span id="mod1Badge" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">0%</span>
@@ -526,10 +427,9 @@
               class="w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
-          <!-- Módulo II -->
           <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <a href="modulo2.html" class="text-xs font-bold text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+              <a href="./modulo2.html" class="text-xs font-bold text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
                 Módulo II — Conhecimentos Específicos →
               </a>
               <span id="mod2Badge" class="text-xs font-extrabold text-teal-600 dark:text-teal-400">0%</span>
@@ -552,374 +452,364 @@
 
   </main>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
 
   <script>
-    const THEME_KEY = 'checklist_analista_m2_theme';
-    const OPS_KEY = 'rfb_atrfb_hub_ops_v1';
-    const MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+    (() => {
+      const THEME_KEY = 'checklist_analista_m2_theme';
+      const OPS_KEY = 'rfb_atrfb_hub_ops_v1';
+      const MODS_KEY = 'rfb_atrfb_hub_mods_v1';
 
-    const OPS_ITEMS = [
-      { id: 'isencao', title: 'Solicitar isenção (se elegível)', meta: 'Até 05/01/2027 (16h)' },
-      { id: 'inscricao', title: 'Fazer inscrição na FGV com foto 3x4 (JPEG/JPG até 5MB)', meta: 'Até 04/02/2027 (16h)' },
-      { id: 'darf', title: 'Emitir e pagar DARF cód. 1571 (R$ 130,00)', meta: 'Até 05/02/2027' },
-      { id: 'local', title: 'Confirmar local de prova no site da banca', meta: 'A partir de 15/03/2027' },
-      { id: 'kit', title: 'Preparar kit de prova (caneta azul/preta transparente, RG original, comprovante; sem lápis, borracha, relógio ou garrafa não transparente)', meta: 'Véspera da prova' },
-      { id: 'discursiva', title: 'Treinar redação discursiva (20–30 linhas, Direito Tributário e Previdenciário)', meta: 'Rotina semanal' }
-    ];
+      const OPS_ITEMS = [
+        { id: 'isencao', title: 'Solicitar isenção (se elegível)', meta: 'Até 05/01/2027 (16h)' },
+        { id: 'inscricao', title: 'Fazer inscrição na FGV com foto 3x4 (JPEG/JPG até 5MB)', meta: 'Até 04/02/2027 (16h)' },
+        { id: 'darf', title: 'Emitir e pagar DARF cód. 1571 (R$ 130,00)', meta: 'Até 05/02/2027' },
+        { id: 'local', title: 'Confirmar local de prova no site da banca', meta: 'A partir de 15/03/2027' },
+        { id: 'kit', title: 'Preparar kit de prova (caneta azul/preta transparente, RG original, comprovante; sem lápis, borracha, relógio ou garrafa não transparente)', meta: 'Véspera da prova' },
+        { id: 'discursiva', title: 'Treinar redação discursiva (20–30 linhas, Direito Tributário e Previdenciário)', meta: 'Rotina semanal' }
+      ];
 
-    const PRIORITIES = [
-      { name: 'Legislação Aduaneira', questions: 22, weight: 2, maxPts: 44, highlight: true },
-      { name: 'Legislação Tributária', questions: 22, weight: 2, maxPts: 44, highlight: true },
-      { name: 'Direito Tributário e Previdenciário', questions: 20, weight: 2, maxPts: 40, extra: '+ 30 discursiva', highlight: true },
-      { name: 'Contabilidade Geral', questions: 16, weight: 2, maxPts: 32, highlight: true },
-      { name: 'Língua Portuguesa', questions: 10, weight: 1, maxPts: 10, highlight: false },
-      { name: 'Fluência em Dados', questions: 10, weight: 1, maxPts: 10, highlight: false },
-      { name: 'Língua Inglesa', questions: 8, weight: 1, maxPts: 8, highlight: false },
-      { name: 'Raciocínio Lógico-Matemático e Estatística', questions: 8, weight: 1, maxPts: 8, highlight: false },
-      { name: 'Direito Constitucional', questions: 8, weight: 1, maxPts: 8, highlight: false },
-      { name: 'Direito Administrativo', questions: 8, weight: 1, maxPts: 8, highlight: false },
-      { name: 'Adm. Geral e Pública e Finanças Públicas', questions: 8, weight: 1, maxPts: 8, highlight: false }
-    ];
+      const PRIORITIES = [
+        { name: 'Legislação Aduaneira', maxPts: 44, highlight: true },
+        { name: 'Legislação Tributária', maxPts: 44, highlight: true },
+        { name: 'Direito Tributário e Previdenciário', maxPts: 40, extra: '+ 30 discursiva', highlight: true },
+        { name: 'Contabilidade Geral', maxPts: 32, highlight: true },
+        { name: 'Língua Portuguesa', maxPts: 10, highlight: false },
+        { name: 'Fluência em Dados', maxPts: 10, highlight: false },
+        { name: 'Língua Inglesa', maxPts: 8, highlight: false },
+        { name: 'Raciocínio Lógico-Matemático e Estatística', maxPts: 8, highlight: false },
+        { name: 'Direito Constitucional', maxPts: 8, highlight: false },
+        { name: 'Direito Administrativo', maxPts: 8, highlight: false },
+        { name: 'Adm. Geral e Pública e Finanças Públicas', maxPts: 8, highlight: false }
+      ];
 
-    const TIMELINE = [
-      { date: '18/12/2026', title: 'Publicação do Edital nº 1/2026', phase: 'pre' },
-      { date: '21/12/2026 a 05/01/2027', title: 'Pedido de isenção da taxa (até 16h)', phase: 'pre' },
-      { date: '21/12/2026 a 04/02/2027', title: 'Inscrições na FGV (até 16h)', phase: 'pre' },
-      { date: '01/02/2027', title: 'Resultado definitivo da isenção', phase: 'pre' },
-      { date: '05/02/2027', title: 'Prazo final pagamento DARF cód. 1571', phase: 'pre' },
-      { date: 'A partir de 15/03/2027', title: 'Consulta aos locais de prova', phase: 'pre' },
-      { date: '21/03/2027', title: 'Provas Objetiva e Discursiva (provável)', phase: 'pre' },
-      { date: '23/03/2027', title: 'Gabarito preliminar da objetiva', phase: 'post' },
-      { date: '17/05/2027', title: 'Resultado definitivo da objetiva', phase: 'post' },
-      { date: '21/07/2027', title: 'Resultado definitivo discursiva e convocações', phase: 'post' }
-    ];
+      const TIMELINE = [
+        { date: '18/12/2026', title: 'Publicação do Edital nº 1/2026', phase: 'pre' },
+        { date: '21/12/2026 a 05/01/2027', title: 'Pedido de isenção da taxa (até 16h)', phase: 'pre' },
+        { date: '21/12/2026 a 04/02/2027', title: 'Inscrições na FGV (até 16h)', phase: 'pre' },
+        { date: '01/02/2027', title: 'Resultado definitivo da isenção', phase: 'pre' },
+        { date: '05/02/2027', title: 'Prazo final pagamento DARF cód. 1571', phase: 'pre' },
+        { date: 'A partir de 15/03/2027', title: 'Consulta aos locais de prova', phase: 'pre' },
+        { date: '21/03/2027', title: 'Provas Objetiva e Discursiva (provável)', phase: 'pre' },
+        { date: '23/03/2027', title: 'Gabarito preliminar da objetiva', phase: 'post' },
+        { date: '17/05/2027', title: 'Resultado definitivo da objetiva', phase: 'post' },
+        { date: '21/07/2027', title: 'Resultado definitivo discursiva e convocações', phase: 'post' }
+      ];
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
-    }
+      let currentPhase = 'all';
 
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-    }
-
-    // Contador regressivo para 21/03/2027 08:00 -03:00 (Brasília)
-    function startCountdown() {
-      const target = new Date('2027-03-21T08:00:00-03:00').getTime();
-      const tick = () => {
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          document.getElementById('cdDays').textContent = '00';
-          document.getElementById('cdHours').textContent = '00';
-          document.getElementById('cdMinutes').textContent = '00';
-          document.getElementById('cdSeconds').textContent = '00';
-          document.getElementById('countdownStatus').textContent = 'Data prevista da prova alcançada (21/03/2027, Brasília).';
-          return;
+      function readStorageJSON(key, fallback) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+          return parsed && typeof parsed === 'object' ? parsed : fallback;
+        } catch (_) {
+          return fallback;
         }
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
-        document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
-      };
-      tick();
-      setInterval(tick, 1000);
-    }
-
-    // Checklist operacional
-    function renderOps() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(OPS_KEY) || '{}'); } catch (_) {}
-
-      const list = document.getElementById('opsList');
-      list.innerHTML = '';
-      let done = 0;
-
-      OPS_ITEMS.forEach(item => {
-        const checked = Boolean(saved[item.id]);
-        if (checked) done++;
-
-        const row = document.createElement('label');
-        row.className = 'flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-emerald-400 cursor-pointer transition-colors';
-        row.innerHTML = `
-          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
-          <div class="min-w-0">
-            <span class="text-xs sm:text-sm font-medium block ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${item.title}</span>
-            <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${item.meta}</span>
-          </div>
-        `;
-        row.querySelector('input').addEventListener('change', (e) => {
-          saved[item.id] = e.target.checked;
-          localStorage.setItem(OPS_KEY, JSON.stringify(saved));
-          renderOps();
-        });
-        list.appendChild(row);
-      });
-
-      const pct = Math.round((done / OPS_ITEMS.length) * 100);
-      document.getElementById('opsPercent').textContent = `${pct}%`;
-      document.getElementById('opsCount').textContent = `${done} de ${OPS_ITEMS.length} concluídos`;
-      document.getElementById('opsBar').style.width = `${pct}%`;
-    }
-
-    // Mapa de prioridades
-    function renderPriorities() {
-      const container = document.getElementById('priorityBars');
-      const maxRef = 44;
-      container.innerHTML = '';
-
-      PRIORITIES.forEach(p => {
-        const width = Math.round((p.maxPts / maxRef) * 100);
-        const div = document.createElement('div');
-        div.className = 'space-y-1';
-        div.innerHTML = `
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <span class="font-semibold ${p.highlight ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}">${p.name}</span>
-            <span class="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
-              ${p.maxPts} pts ${p.extra ? `<span class="text-teal-600 dark:text-teal-400">${p.extra}</span>` : ''}
-            </span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full rounded-full ${p.highlight ? 'bg-gradient-to-r from-emerald-600 to-teal-500' : 'bg-slate-400 dark:bg-slate-600'}" style="width:${width}%"></div>
-          </div>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    // Simulador
-    function updateSimulator() {
-      const basic = Number(document.getElementById('simBasic').value);
-      const specificHits = Number(document.getElementById('simSpecific').value);
-      const essay = Number(document.getElementById('simEssay').value);
-      const zeroSubject = document.getElementById('simZeroSubject').checked;
-
-      const specificPts = specificHits * 2;
-      const total = basic + specificPts + essay;
-
-      document.getElementById('simBasicVal').textContent = basic;
-      document.getElementById('simSpecificHits').textContent = specificHits;
-      document.getElementById('simSpecificPts').textContent = specificPts;
-      document.getElementById('simEssayVal').textContent = essay.toFixed(1).replace('.', ',');
-      document.getElementById('simTotal').textContent = `${total.toFixed(1).replace('.', ',')} / 250`;
-
-      const failures = [];
-      if (basic < 30) failures.push('Básicos abaixo de 50% (mín. 30)');
-      if (specificPts < 80) failures.push('Específicos abaixo de 50% (mín. 80)');
-      if (essay < 15) failures.push('Discursiva abaixo de 50% (mín. 15,0)');
-      if (zeroSubject) failures.push('Nota zero em disciplina');
-
-      const badge = document.getElementById('simBadge');
-      const reasons = document.getElementById('simReasons');
-
-      if (failures.length === 0) {
-        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-        badge.textContent = 'Aprovado nos cortes mínimos';
-        reasons.textContent = 'Todos os critérios eliminatórios atendidos. Agora é competir por posição.';
-      } else {
-        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
-        badge.textContent = 'Eliminado pelos cortes';
-        reasons.textContent = `Pendências: ${failures.join(' · ')}.`;
-      }
-    }
-
-    // Cronograma
-    let currentPhase = 'all';
-    function renderTimeline() {
-      document.querySelectorAll('.tl-btn').forEach(btn => {
-        const active = btn.dataset.phase === currentPhase;
-        btn.className = active
-          ? 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-emerald-600 text-white'
-          : 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
-      });
-
-      const list = document.getElementById('timelineList');
-      list.innerHTML = '';
-
-      TIMELINE.filter(ev => currentPhase === 'all' || ev.phase === currentPhase).forEach(ev => {
-        const card = document.createElement('div');
-        card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-1';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${ev.date}</span>
-            <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${ev.phase === 'pre' ? 'bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">
-              ${ev.phase === 'pre' ? 'Pré-Prova' : 'Pós-Prova'}
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${ev.title}</p>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    // Módulos I e II (manual + import JSON do checklist)
-    function loadMods() {
-      let mods = { mod1: 0, mod2: 0 };
-      try { mods = { ...mods, ...JSON.parse(localStorage.getItem(MODS_KEY) || '{}') }; } catch (_) {}
-      applyModsUI(mods);
-    }
-
-    function applyModsUI(mods) {
-      const m1 = Math.max(0, Math.min(100, Number(mods.mod1) || 0));
-      const m2 = Math.max(0, Math.min(100, Number(mods.mod2) || 0));
-      document.getElementById('mod1Badge').textContent = `${m1}%`;
-      document.getElementById('mod1Bar').style.width = `${m1}%`;
-      document.getElementById('mod1Input').value = m1 || '';
-
-      document.getElementById('mod2Badge').textContent = `${m2}%`;
-      document.getElementById('mod2Bar').style.width = `${m2}%`;
-      document.getElementById('mod2Input').value = m2 || '';
-      localStorage.setItem(MODS_KEY, JSON.stringify({ mod1: m1, mod2: m2 }));
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
       }
 
-      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-      document.getElementById('heroThemeBtn').addEventListener('click', toggleTheme);
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
 
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileNav = document.getElementById('mobileNav');
-      mobileMenuBtn?.addEventListener('click', () => {
-        const isHidden = mobileNav?.classList.toggle('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
-      });
+      function applyInitialTheme() {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', savedTheme === 'dark' || (!savedTheme && prefersDark));
+      }
 
-      document.getElementById('resetOpsBtn').addEventListener('click', () => {
-        localStorage.removeItem(OPS_KEY);
-        renderOps();
-        showToast('Checklist operacional limpo.');
-      });
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      }
 
-      ['simBasic', 'simSpecific', 'simEssay', 'simZeroSubject'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateSimulator);
-        document.getElementById(id).addEventListener('change', updateSimulator);
-      });
+      // 21/03/2027 às 08:00 no horário de Brasília (GMT-3) === 11:00 UTC
+      function startCountdown() {
+        const target = Date.UTC(2027, 2, 21, 11, 0, 0);
+        const elDays = document.getElementById('cdDays');
+        const elHours = document.getElementById('cdHours');
+        const elMinutes = document.getElementById('cdMinutes');
+        const elSeconds = document.getElementById('cdSeconds');
+        const elStatus = document.getElementById('countdownStatus');
+        if (!elDays || !elHours || !elMinutes || !elSeconds) return;
 
-      document.querySelectorAll('.tl-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentPhase = btn.dataset.phase;
-          renderTimeline();
-        });
-      });
+        const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
 
-      document.getElementById('mod1Input').addEventListener('input', (e) => {
-        const cur = JSON.parse(localStorage.getItem(MODS_KEY) || '{"mod1":0,"mod2":0}');
-        applyModsUI({ ...cur, mod1: e.target.value });
-      });
-
-      document.getElementById('mod2Input').addEventListener('input', (e) => {
-        const cur = JSON.parse(localStorage.getItem(MODS_KEY) || '{"mod1":0,"mod2":0}');
-        applyModsUI({ ...cur, mod2: e.target.value });
-      });
-
-      document.getElementById('mod2JsonInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            const items = parsed?.items || {};
-            const keys = Object.keys(items);
-            const doneCount = keys.filter(k => items[k]?.done).length;
-            const totalRef = Math.max(keys.length, 193);
-            const pct = keys.length > 0 ? Math.round((doneCount / totalRef) * 100) : 0;
-            const cur = JSON.parse(localStorage.getItem(MODS_KEY) || '{"mod1":0,"mod2":0}');
-            applyModsUI({ ...cur, mod2: Math.min(100, pct) });
-            showToast(`Módulo II atualizado para ${Math.min(100, pct)}% via JSON.`);
-          } catch (_) {
-            showToast('Arquivo JSON inválido.');
+        const tick = () => {
+          const diff = target - Date.now();
+          if (diff <= 0) {
+            elDays.textContent = '00';
+            elHours.textContent = '00';
+            elMinutes.textContent = '00';
+            elSeconds.textContent = '00';
+            if (elStatus) elStatus.textContent = 'Data prevista da prova alcançada (21/03/2027, Brasília).';
+            if (window.__rfbCountdownInterval) clearInterval(window.__rfbCountdownInterval);
+            return;
           }
+          const totalSec = Math.floor(diff / 1000);
+          elDays.textContent = pad2(Math.floor(totalSec / 86400));
+          elHours.textContent = pad2(Math.floor((totalSec % 86400) / 3600));
+          elMinutes.textContent = pad2(Math.floor((totalSec % 3600) / 60));
+          elSeconds.textContent = pad2(totalSec % 60);
         };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
 
-      startCountdown();
-      renderOps();
-      renderPriorities();
-      updateSimulator();
-      renderTimeline();
-      loadMods();
-    });
-  </script>
+        if (window.__rfbCountdownInterval) clearInterval(window.__rfbCountdownInterval);
+        tick();
+        window.__rfbCountdownInterval = setInterval(tick, 1000);
+      }
 
-  <script>
-  (function () {
-    // 21/03/2027 às 08:00 no horário de Brasília (GMT-3) === 11:00 UTC
-    const TARGET_MS = Date.UTC(2027, 2, 21, 11, 0, 0);
+      function renderOps() {
+        const saved = readStorageJSON(OPS_KEY, {});
+        const list = document.getElementById('opsList');
+        if (!list) return;
+        list.innerHTML = '';
+        let done = 0;
 
-    function pad2(value) {
-      return String(Math.max(0, value)).padStart(2, '0');
-    }
+        OPS_ITEMS.forEach((item) => {
+          const checked = Boolean(saved[item.id]);
+          if (checked) done++;
 
-    function startCountdown() {
-      const elDays = document.getElementById('cdDays');
-      const elHours = document.getElementById('cdHours');
-      const elMinutes = document.getElementById('cdMinutes');
-      const elSeconds = document.getElementById('cdSeconds');
-      const elStatus = document.getElementById('countdownStatus');
+          const row = document.createElement('label');
+          row.className = 'flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-emerald-400 cursor-pointer transition-colors';
 
-      if (!elDays || !elHours || !elMinutes || !elSeconds) return;
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.checked = checked;
+          input.className = 'mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0';
+          input.addEventListener('change', (e) => {
+            saved[item.id] = e.target.checked;
+            localStorage.setItem(OPS_KEY, JSON.stringify(saved));
+            renderOps();
+          });
 
-      function tick() {
-        const diff = TARGET_MS - Date.now();
+          const textWrap = document.createElement('div');
+          textWrap.className = 'min-w-0';
 
-        if (diff <= 0) {
-          elDays.textContent = '00';
-          elHours.textContent = '00';
-          elMinutes.textContent = '00';
-          elSeconds.textContent = '00';
-          if (elStatus) {
-            elStatus.textContent = 'Data prevista da prova alcançada (21/03/2027, Brasília).';
-          }
-          if (window.__rfbCountdownInterval) {
-            clearInterval(window.__rfbCountdownInterval);
-            window.__rfbCountdownInterval = null;
-          }
-          return;
+          const title = document.createElement('span');
+          title.className = `text-xs sm:text-sm font-medium block ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}`;
+          title.textContent = item.title;
+
+          const meta = document.createElement('span');
+          meta.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
+          meta.textContent = item.meta;
+
+          textWrap.append(title, meta);
+          row.append(input, textWrap);
+          list.appendChild(row);
+        });
+
+        const pct = Math.round((done / OPS_ITEMS.length) * 100);
+        document.getElementById('opsPercent').textContent = `${pct}%`;
+        document.getElementById('opsCount').textContent = `${done} de ${OPS_ITEMS.length} concluídos`;
+        document.getElementById('opsBar').style.width = `${pct}%`;
+      }
+
+      function renderPriorities() {
+        const container = document.getElementById('priorityBars');
+        if (!container) return;
+        const maxRef = 44;
+        container.innerHTML = '';
+
+        PRIORITIES.forEach((p) => {
+          const width = Math.round((p.maxPts / maxRef) * 100);
+          const div = document.createElement('div');
+          div.className = 'space-y-1';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold ${p.highlight ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}">${p.name}</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                ${p.maxPts} pts ${p.extra ? `<span class="text-teal-600 dark:text-teal-400">${p.extra}</span>` : ''}
+              </span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${p.highlight ? 'bg-gradient-to-r from-emerald-600 to-teal-500' : 'bg-slate-400 dark:bg-slate-600'}" style="width:${width}%"></div>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      function updateSimulator() {
+        const basic = Number(document.getElementById('simBasic')?.value || 0);
+        const specificHits = Number(document.getElementById('simSpecific')?.value || 0);
+        const essay = Number(document.getElementById('simEssay')?.value || 0);
+        const zeroSubject = Boolean(document.getElementById('simZeroSubject')?.checked);
+
+        const specificPts = specificHits * 2;
+        const total = basic + specificPts + essay;
+
+        document.getElementById('simBasicVal').textContent = basic;
+        document.getElementById('simSpecificHits').textContent = specificHits;
+        document.getElementById('simSpecificPts').textContent = specificPts;
+        document.getElementById('simEssayVal').textContent = essay.toFixed(1).replace('.', ',');
+        document.getElementById('simTotal').textContent = `${total.toFixed(1).replace('.', ',')} / 250`;
+
+        const failures = [];
+        if (basic < 30) failures.push('Básicos abaixo de 50% (mín. 30)');
+        if (specificPts < 80) failures.push('Específicos abaixo de 50% (mín. 80)');
+        if (essay < 15) failures.push('Discursiva abaixo de 50% (mín. 15,0)');
+        if (zeroSubject) failures.push('Nota zero em disciplina');
+
+        const badge = document.getElementById('simBadge');
+        const reasons = document.getElementById('simReasons');
+
+        if (failures.length === 0) {
+          badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+          badge.textContent = 'Aprovado nos cortes mínimos';
+          reasons.textContent = 'Todos os critérios eliminatórios atendidos. Agora é competir por posição.';
+        } else {
+          badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+          badge.textContent = 'Eliminado pelos cortes';
+          reasons.textContent = `Pendências: ${failures.join(' · ')}.`;
+        }
+      }
+
+      function renderTimeline() {
+        const list = document.getElementById('timelineList');
+        const buttons = document.querySelectorAll('#timelineFilters .tl-btn');
+        if (!list) return;
+
+        buttons.forEach((btn) => {
+          const isActive = btn.dataset.phase === currentPhase;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-emerald-600 text-white'
+            : 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+        });
+
+        list.innerHTML = '';
+
+        TIMELINE
+          .filter((ev) => currentPhase === 'all' || ev.phase === currentPhase)
+          .forEach((ev) => {
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-1';
+
+            const top = document.createElement('div');
+            top.className = 'flex items-center justify-between gap-2';
+
+            const dateEl = document.createElement('span');
+            dateEl.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+            dateEl.textContent = ev.date;
+
+            const badge = document.createElement('span');
+            badge.className = ev.phase === 'pre'
+              ? 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300'
+              : 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
+            badge.textContent = ev.phase === 'pre' ? 'Pré-Prova' : 'Pós-Prova';
+
+            const titleEl = document.createElement('p');
+            titleEl.className = 'text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100';
+            titleEl.textContent = ev.title;
+
+            top.append(dateEl, badge);
+            card.append(top, titleEl);
+            list.appendChild(card);
+          });
+      }
+
+      function applyModsUI(mods) {
+        const m1 = Math.max(0, Math.min(100, Number(mods.mod1) || 0));
+        const m2 = Math.max(0, Math.min(100, Number(mods.mod2) || 0));
+
+        document.getElementById('mod1Badge').textContent = `${m1}%`;
+        document.getElementById('mod1Bar').style.width = `${m1}%`;
+        document.getElementById('mod1Input').value = m1 || '';
+
+        document.getElementById('mod2Badge').textContent = `${m2}%`;
+        document.getElementById('mod2Bar').style.width = `${m2}%`;
+        document.getElementById('mod2Input').value = m2 || '';
+
+        localStorage.setItem(MODS_KEY, JSON.stringify({ mod1: m1, mod2: m2 }));
+      }
+
+      function init() {
+        applyInitialTheme();
+
+        document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+        document.getElementById('heroThemeBtn')?.addEventListener('click', toggleTheme);
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileMenuBtn?.addEventListener('click', () => {
+          const isHidden = mobileNav?.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.getElementById('resetOpsBtn')?.addEventListener('click', () => {
+          localStorage.removeItem(OPS_KEY);
+          renderOps();
+          showToast('Checklist operacional limpo.');
+        });
+
+        ['simBasic', 'simSpecific', 'simEssay', 'simZeroSubject'].forEach((id) => {
+          const el = document.getElementById(id);
+          el?.addEventListener('input', updateSimulator);
+          el?.addEventListener('change', updateSimulator);
+        });
+
+        const filters = document.getElementById('timelineFilters');
+        if (filters && !filters.dataset.bound) {
+          filters.dataset.bound = 'true';
+          filters.addEventListener('click', (e) => {
+            const btn = e.target.closest('.tl-btn');
+            if (!btn || !btn.dataset.phase) return;
+            currentPhase = btn.dataset.phase;
+            renderTimeline();
+          });
         }
 
-        const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
+        document.getElementById('mod1Input')?.addEventListener('input', (e) => {
+          const cur = readStorageJSON(MODS_KEY, { mod1: 0, mod2: 0 });
+          applyModsUI({ ...cur, mod1: e.target.value });
+        });
 
-        elDays.textContent = pad2(days);
-        elHours.textContent = pad2(hours);
-        elMinutes.textContent = pad2(minutes);
-        elSeconds.textContent = pad2(seconds);
+        document.getElementById('mod2Input')?.addEventListener('input', (e) => {
+          const cur = readStorageJSON(MODS_KEY, { mod1: 0, mod2: 0 });
+          applyModsUI({ ...cur, mod2: e.target.value });
+        });
+
+        document.getElementById('mod2JsonInput')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              const items = parsed?.items || {};
+              const keys = Object.keys(items);
+              const doneCount = keys.filter((k) => items[k]?.done).length;
+              const totalRef = Math.max(keys.length, 193);
+              const pct = keys.length > 0 ? Math.min(100, Math.round((doneCount / totalRef) * 100)) : 0;
+              const cur = readStorageJSON(MODS_KEY, { mod1: 0, mod2: 0 });
+              applyModsUI({ ...cur, mod2: pct });
+              showToast(`Módulo II atualizado para ${pct}% via JSON.`);
+            } catch (_) {
+              showToast('Arquivo JSON inválido.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        startCountdown();
+        renderOps();
+        renderPriorities();
+        updateSimulator();
+        renderTimeline();
+        applyModsUI(readStorageJSON(MODS_KEY, { mod1: 0, mod2: 0 }));
       }
 
-      if (window.__rfbCountdownInterval) {
-        clearInterval(window.__rfbCountdownInterval);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
       }
-
-      tick();
-      window.__rfbCountdownInterval = setInterval(tick, 1000);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startCountdown, { once: true });
-    } else {
-      startCountdown();
-    }
-  });
-</script>
-  
+    })();
+  </script>
 </body>
 </html>
