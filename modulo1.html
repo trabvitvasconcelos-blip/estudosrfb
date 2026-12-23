@@ -1,120 +1,597 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RFB · Analista-Tributário — Módulo I</title>
+  <title>Módulo I — Conhecimentos Básicos · RFB ATRFB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { darkMode: "class" };
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
   </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
+  </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="index.html" class="text-sm font-semibold tracking-tight">RFB · Analista-Tributário</a>
-        <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-1 text-xs font-medium">
-          <a href="index.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Início</a>
-          <a href="modulo1.html" class="rounded-lg bg-slate-900 px-2.5 py-1.5 text-white dark:bg-slate-100 dark:text-slate-900">Módulo I</a>
-          <a href="modulo2.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
-          <a href="lei-seca.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
-          <a href="discursiva.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
-          <a href="timer.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
-        </nav>
-      </div>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
-      <div class="flex items-center gap-2">
-        <span id="sync-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-          Carregando...
-        </span>
-        <button id="btn-theme" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
-          Tema
+  <!-- Cabeçalho fixo -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-md shrink-0 font-extrabold text-sm">
+          M1
+        </div>
+        <div class="truncate">
+          <span class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate block">
+            Módulo I · Conhecimentos Básicos
+          </span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate block">
+            60 questões (peso 1) · Edital nº 1/2026
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Timer</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" type="button" title="Alternar tema claro/escuro"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"
+          class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
+
+    <!-- Menu Mobile -->
+    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="grid gap-1 text-sm font-semibold">
+        <a href="./index.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8">
-    <section class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Edital 1/2026 · FGV
-          </p>
-          <h1 class="mt-1 text-2xl font-bold">Módulo I — Conhecimentos Básicos</h1>
-          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Marcações salvas na hora no navegador e sincronizáveis com <code>dados/modulo1.json</code>.
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Resumo + Controles -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Checklist Persistente · LocalStorage
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Módulo I — Conhecimentos Básicos
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Corte eliminatório: mínimo de <strong>30/60 pts (50%)</strong> e nota &gt; 0 em cada disciplina.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-export-json" type="button" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900">
+        <div class="flex flex-wrap gap-2">
+          <button id="exportJsonBtn" type="button"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
             Exportar JSON
           </button>
-          <label class="cursor-pointer rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+          <label class="cursor-pointer px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
             Importar JSON
-            <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
           </label>
-          <button id="btn-reload-repo" type="button" class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
-            Recarregar repo
+          <button id="copySummaryBtn" type="button"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+            Copiar Resumo
+          </button>
+          <button id="resetAllBtn" type="button"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 transition-colors">
+            Limpar Tudo
           </button>
         </div>
       </div>
 
-      <div class="mt-6 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400">Progresso geral</p>
-          <p id="stat-percent" class="mt-1 text-2xl font-bold">0%</p>
+      <!-- Barra geral -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="md:col-span-9 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-700 dark:text-slate-200">Progresso Geral do Módulo I</span>
+            <span id="overallStats" class="text-emerald-600 dark:text-emerald-400">0 / 0 tópicos (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="overallBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
         </div>
-        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400">Tópicos concluídos</p>
-          <p id="stat-count" class="mt-1 text-2xl font-bold">0 / 0</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400">Última alteração</p>
-          <p id="stat-updated" class="mt-1 text-sm font-semibold">—</p>
+        <div class="md:col-span-3 text-xs text-slate-500 dark:text-slate-400 md:text-right">
+          Último salvamento: <strong id="lastSavedLabel" class="text-slate-800 dark:text-slate-200">—</strong>
         </div>
       </div>
 
-      <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-        <div id="progress-bar" class="h-full w-0 rounded-full bg-emerald-600 transition-all duration-300"></div>
+      <!-- Filtros -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+        <div class="md:col-span-5">
+          <input id="searchInput" type="search" placeholder="Buscar tópico ou palavra-chave..."
+            class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="md:col-span-4">
+          <select id="subjectFilter"
+            class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Todas as disciplinas</option>
+          </select>
+        </div>
+        <div class="md:col-span-3 flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold" id="statusFilters">
+          <button type="button" data-status="all" class="st-btn flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">Todos</button>
+          <button type="button" data-status="pending" class="st-btn flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Pendentes</button>
+          <button type="button" data-status="done" class="st-btn flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Feitos</button>
+        </div>
       </div>
     </section>
 
-    <section class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-      <input
-        id="search-input"
-        type="search"
-        placeholder="Buscar disciplina ou tópico..."
-        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-slate-500 sm:max-w-sm dark:border-slate-700 dark:bg-slate-950"
-      />
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <button data-filter="all" class="filter-btn rounded-lg bg-slate-900 px-3 py-1.5 font-semibold text-white dark:bg-slate-100 dark:text-slate-900">Todos</button>
-        <button data-filter="pending" class="filter-btn rounded-lg border border-slate-300 px-3 py-1.5 font-medium dark:border-slate-700">Pendentes</button>
-        <button data-filter="done" class="filter-btn rounded-lg border border-slate-300 px-3 py-1.5 font-medium dark:border-slate-700">Concluídos</button>
-      </div>
-    </section>
-
-    <section id="checklist-container" class="space-y-4"></section>
+    <!-- Lista por disciplina -->
+    <section id="subjectsContainer" class="space-y-5 pb-12"></section>
   </main>
 
-  <script type="module">
-    const THEME_KEY = "rfb_theme";
-    const LOCAL_KEY = "checklist_analista_m1_v1";
-    const DATA_URL = "./dados/modulo1.json";
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
 
-    const DISCIPLINAS_BASE = [
-      {
-        id: "portugues",
-        titulo: "Língua Portuguesa",
-        topicos: [
-          "Compreensão e interpretação de textos",
-          "Tipologia e gêneros textuais",
-          "Coesão, coerência e articulação discursiva",
-          "Sintaxe: oração, período, concordância e regência",
-          "Crase, pontuação e ortografia oficial",
-        ],
-      },
-      {
-        id: "ingles
+  <script>
+    (() => {
+      const THEME_KEY = 'checklist_analista_m2_theme';
+      const M1_STATE_KEY = 'rfb_atrfb_m1_state_v1';
+      const MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+
+      const SUBJECTS = [
+        {
+          id: 'portugues',
+          name: 'Língua Portuguesa',
+          weightLabel: '10 questões · peso 1',
+          topics: [
+            { id: 'pt-1', title: 'Interpretação e compreensão de textos (argumentação e coesão)' },
+            { id: 'pt-2', title: 'Sintaxe: coordenação, subordinação, regência e crase' },
+            { id: 'pt-3', title: 'Concordância verbal e nominal + colocação pronominal' },
+            { id: 'pt-4', title: 'Pontuação, ortografia oficial e semântica' }
+          ]
+        },
+        {
+          id: 'dados',
+          name: 'Fluência em Dados',
+          weightLabel: '10 questões · peso 1',
+          topics: [
+            { id: 'fd-1', title: 'Fundamentos de dados, governança e qualidade da informação' },
+            { id: 'fd-2', title: 'Leitura de gráficos, tabelas, indicadores e BI' },
+            { id: 'fd-3', title: 'Noções de SQL / consultas estruturadas e LGPD aplicada' }
+          ]
+        },
+        {
+          id: 'ingles',
+          name: 'Língua Inglesa',
+          weightLabel: '8 questões · peso 1',
+          topics: [
+            { id: 'en-1', title: 'Reading comprehension (textos técnicos e institucionais)' },
+            { id: 'en-2', title: 'Conectores, tempos verbais, voz passiva e vocabulário' }
+          ]
+        },
+        {
+          id: 'rlm',
+          name: 'Raciocínio Lógico-Matemático e Estatística',
+          weightLabel: '8 questões · peso 1',
+          topics: [
+            { id: 'rl-1', title: 'Lógica proposicional, argumentação e conjuntos' },
+            { id: 'rl-2', title: 'Probabilidade, análise combinatória e matemática financeira' },
+            { id: 'rl-3', title: 'Estatística descritiva: média, mediana, variância e desvio' }
+          ]
+        },
+        {
+          id: 'constitucional',
+          name: 'Direito Constitucional',
+          weightLabel: '8 questões · peso 1',
+          topics: [
+            { id: 'dc-1', title: 'Direitos e garantias fundamentais + controle de constitucionalidade' },
+            { id: 'dc-2', title: 'Organização do Estado, Administração Pública e Tributação na CF/88' }
+          ]
+        },
+        {
+          id: 'administrativo',
+          name: 'Direito Administrativo',
+          weightLabel: '8 questões · peso 1',
+          topics: [
+            { id: 'da-1', title: 'Atos administrativos, poderes e organização administrativa' },
+            { id: 'da-2', title: 'Licitações (Lei 14.133), improbidade e responsabilidade civil' }
+          ]
+        },
+        {
+          id: 'adm-publica',
+          name: 'Adm. Geral e Pública e Finanças Públicas',
+          weightLabel: '8 questões · peso 1',
+          topics: [
+            { id: 'ap-1', title: 'Planejamento, processos, gestão de projetos e governança' },
+            { id: 'ap-2', title: 'Orçamento público (PPA/LDO/LOA), LRF e dívida pública' }
+          ]
+        }
+      ];
+
+      const ALL_TOPICS = SUBJECTS.flatMap((s) => s.topics.map((t) => ({ ...t, subjectId: s.id })));
+
+      const state = {
+        search: '',
+        subject: 'all',
+        status: 'all',
+        data: { items: {}, updatedAt: null }
+      };
+
+      const on = (id, event, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(event, handler);
+      };
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__m1Toast);
+        window.__m1Toast = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function syncHubMod1Percent(pct) {
+        const current = readStorage(MODS_KEY, { mod1: 0, mod2: 0 });
+        writeStorage(MODS_KEY, {
+          mod1: Math.max(0, Math.min(100, Number(pct) || 0)),
+          mod2: Math.max(0, Math.min(100, Number(current.mod2) || 0))
+        });
+      }
+
+      function saveState() {
+        state.data.updatedAt = new Date().toISOString();
+        writeStorage(M1_STATE_KEY, state.data);
+        const doneCount = ALL_TOPICS.filter((t) => Boolean(state.data.items[t.id]?.done)).length;
+        const pct = ALL_TOPICS.length ? Math.round((doneCount / ALL_TOPICS.length) * 100) : 0;
+        syncHubMod1Percent(pct);
+        updateSavedLabel();
+      }
+
+      function updateSavedLabel() {
+        const el = document.getElementById('lastSavedLabel');
+        if (!el) return;
+        if (!state.data.updatedAt) {
+          el.textContent = '—';
+          return;
+        }
+        const dt = new Date(state.data.updatedAt);
+        el.textContent = Number.isNaN(dt.getTime())
+          ? 'Salvo'
+          : dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      function applyTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefersDark));
+        } catch {}
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+      }
+
+      function populateSubjectFilter() {
+        const select = document.getElementById('subjectFilter');
+        if (!select) return;
+        SUBJECTS.forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = s.name;
+          select.appendChild(opt);
+        });
+      }
+
+      function updateStatusButtons() {
+        document.querySelectorAll('#statusFilters .st-btn').forEach((btn) => {
+          const active = btn.dataset.status === state.status;
+          btn.className = active
+            ? 'st-btn flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+            : 'st-btn flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
+        });
+      }
+
+      function render() {
+        updateStatusButtons();
+
+        const container = document.getElementById('subjectsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const query = state.search.trim().toLowerCase();
+        let totalDone = 0;
+
+        ALL_TOPICS.forEach((t) => {
+          if (state.data.items[t.id]?.done) totalDone++;
+        });
+
+        const totalCount = ALL_TOPICS.length;
+        const overallPct = totalCount ? Math.round((totalDone / totalCount) * 100) : 0;
+
+        const statsEl = document.getElementById('overallStats');
+        const barEl = document.getElementById('overallBar');
+        if (statsEl) statsEl.textContent = `${totalDone} / ${totalCount} tópicos (${overallPct}%)`;
+        if (barEl) barEl.style.width = `${overallPct}%`;
+
+        let visibleCards = 0;
+
+        SUBJECTS.forEach((subj) => {
+          if (state.subject !== 'all' && state.subject !== subj.id) return;
+
+          const filteredTopics = subj.topics.filter((topic) => {
+            const item = state.data.items[topic.id] || {};
+            const isDone = Boolean(item.done);
+            if (state.status === 'done' && !isDone) return false;
+            if (state.status === 'pending' && isDone) return false;
+            if (query) {
+              const hay = `${topic.title} ${item.note || ''} ${subj.name}`.toLowerCase();
+              if (!hay.includes(query)) return false;
+            }
+            return true;
+          });
+
+          if (!filteredTopics.length) return;
+          visibleCards++;
+
+          const subjDone = subj.topics.filter((t) => Boolean(state.data.items[t.id]?.done)).length;
+          const subjPct = subj.topics.length ? Math.round((subjDone / subj.topics.length) * 100) : 0;
+
+          const card = document.createElement('article');
+          card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4';
+
+          const header = document.createElement('div');
+          header.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800';
+          header.innerHTML = `
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${subj.name}</h2>
+              <span class="text-xs text-slate-500 dark:text-slate-400">${subj.weightLabel}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-28 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full" style="width:${subjPct}%"></div>
+              </div>
+              <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">${subjDone}/${subj.topics.length} (${subjPct}%)</span>
+            </div>
+          `;
+          card.appendChild(header);
+
+          const list = document.createElement('div');
+          list.className = 'space-y-2.5';
+
+          filteredTopics.forEach((topic) => {
+            const entry = state.data.items[topic.id] || { done: false, note: '' };
+            const row = document.createElement('div');
+            row.className = 'p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 space-y-2';
+
+            const top = document.createElement('label');
+            top.className = 'flex items-start gap-3 cursor-pointer';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = Boolean(entry.done);
+            checkbox.className = 'mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0';
+            checkbox.addEventListener('change', () => {
+              state.data.items[topic.id] = {
+                done: checkbox.checked,
+                note: state.data.items[topic.id]?.note || ''
+              };
+              saveState();
+              render();
+            });
+
+            const title = document.createElement('span');
+            title.className = `text-xs sm:text-sm font-medium ${entry.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}`;
+            title.textContent = topic.title;
+
+            top.append(checkbox, title);
+
+            const noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.value = entry.note || '';
+            noteInput.placeholder = 'Nota rápida (ex.: revisão pendente, artigo/lei, % de questões)...';
+            noteInput.className = 'w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500';
+            noteInput.addEventListener('change', () => {
+              state.data.items[topic.id] = {
+                done: Boolean(state.data.items[topic.id]?.done),
+                note: noteInput.value.trim()
+              };
+              saveState();
+              showToast('Nota salva.');
+            });
+
+            row.append(top, noteInput);
+            list.appendChild(row);
+          });
+
+          card.appendChild(list);
+          container.appendChild(card);
+        });
+
+        if (visibleCards === 0) {
+          container.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              Nenhum tópico encontrado para o filtro atual.
+            </div>
+          `;
+        }
+      }
+
+      function init() {
+        try { applyTheme(); } catch (e) { console.error('[M1:theme]', e); }
+
+        try {
+          on('themeToggle', 'click', toggleTheme);
+          on('mobileMenuBtn', 'click', () => {
+            const btn = document.getElementById('mobileMenuBtn');
+            const nav = document.getElementById('mobileNav');
+            const isHidden = nav?.classList.toggle('hidden');
+            btn?.setAttribute('aria-expanded', String(!isHidden));
+          });
+        } catch (e) { console.error('[M1:nav]', e); }
+
+        try {
+          const loaded = readStorage(M1_STATE_KEY, { items: {}, updatedAt: null });
+          state.data = {
+            items: loaded.items && typeof loaded.items === 'object' ? loaded.items : {},
+            updatedAt: loaded.updatedAt || null
+          };
+          updateSavedLabel();
+          populateSubjectFilter();
+
+          on('searchInput', 'input', (e) => {
+            state.search = e.target.value || '';
+            render();
+          });
+
+          on('subjectFilter', 'change', (e) => {
+            state.subject = e.target.value || 'all';
+            render();
+          });
+
+          const statusWrap = document.getElementById('statusFilters');
+          if (statusWrap && !statusWrap.dataset.bound) {
+            statusWrap.dataset.bound = 'true';
+            statusWrap.addEventListener('click', (e) => {
+              const btn = e.target.closest('.st-btn');
+              if (!btn?.dataset.status) return;
+              state.status = btn.dataset.status;
+              render();
+            });
+          }
+
+          on('exportJsonBtn', 'click', () => {
+            const payload = {
+              module: 'modulo1',
+              exportedAt: new Date().toISOString(),
+              items: state.data.items
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rfb-atrfb-modulo1.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSON do Módulo I exportado.');
+          });
+
+          on('importJsonInput', 'change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result || '{}'));
+                const incoming = parsed?.items && typeof parsed.items === 'object' ? parsed.items : parsed;
+                if (!incoming || typeof incoming !== 'object') throw new Error('Formato inválido');
+                const merged = { ...state.data.items };
+                Object.keys(incoming).forEach((key) => {
+                  const val = incoming[key];
+                  if (val && typeof val === 'object') {
+                    merged[key] = { done: Boolean(val.done), note: String(val.note || '') };
+                  }
+                });
+                state.data.items = merged;
+                saveState();
+                render();
+                showToast('Progresso do Módulo I importado e salvo.');
+              } catch {
+                showToast('Arquivo JSON inválido.');
+              }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+          });
+
+          on('copySummaryBtn', 'click', async () => {
+            const done = ALL_TOPICS.filter((t) => Boolean(state.data.items[t.id]?.done)).length;
+            const pct = ALL_TOPICS.length ? Math.round((done / ALL_TOPICS.length) * 100) : 0;
+            const text = `Módulo I (ATRFB): ${done}/${ALL_TOPICS.length} tópicos concluídos (${pct}%).`;
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast('Resumo copiado.');
+            } catch {
+              showToast(text);
+            }
+          });
+
+          on('resetAllBtn', 'click', () => {
+            state.data = { items: {}, updatedAt: new Date().toISOString() };
+            saveState();
+            render();
+            showToast('Checklist do Módulo I limpo.');
+          });
+
+          render();
+        } catch (e) { console.error('[M1:app]', e); }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
