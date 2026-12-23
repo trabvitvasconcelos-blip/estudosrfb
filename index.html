@@ -166,4 +166,614 @@
               <span class="text-[11px] text-slate-500 dark:text-slate-400">Dias</span>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-800">
-              <span id="cdHours" class="text-2xl sm:text-3xl font-
+              <span id="cdHours" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white block">--</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Horas</span>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-800">
+              <span id="cdMinutes" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white block">--</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Min</span>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-800">
+              <span id="cdSeconds" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 block">--</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Seg</span>
+            </div>
+          </div>
+
+          <p id="countdownStatus" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Alvo: <strong class="text-slate-900 dark:text-white">21/03/2027 às 08h00</strong> (horário oficial de Brasília, GMT-3). A data da prova é tratada como provável no cronograma do edital.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CARTÕES DE MÉTRICAS PRINCIPAIS -->
+    <section id="metricas" class="scroll-mt-20 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Vagas ATRFB</span>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white">116 vagas</div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          76 AC · 29 Negros · 6 PcD · 3 Indígenas · 2 Quilombolas
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Objetiva + Discursiva</span>
+        <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">21/03/2027</div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Manhã 8h–12h (Básicos + Discursiva) · Tarde 15h–19h (Específicos)
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pontuação Máxima</span>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white">250 pts</div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          60 básicos (peso 1) + 80 específicos (peso 2) + 30 discursiva
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Taxa / DARF</span>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white">R$ 130,00</div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Código <strong>1571</strong> · Vencimento em <strong>05/02/2027</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. CHECKLIST OPERACIONAL "O QUE FAZER AGORA" -->
+    <section id="checklist-operacional" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Execução & Conformidade
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            Checklist Operacional — O que fazer agora
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Marque cada etapa conforme concluir. Salvo automaticamente no seu navegador.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <span id="opsPercent" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">0%</span>
+            <span id="opsCount" class="text-xs text-slate-500 dark:text-slate-400 block">0 de 6 concluídos</span>
+          </div>
+          <button id="resetOpsBtn" type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            Limpar
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="opsBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div id="opsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- 4. MAPA DE PRIORIDADE MATEMÁTICA + SIMULADOR -->
+    <section id="prioridades" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Mapa de Prioridade -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Módulos I e II · Peso da Prova
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+            Mapa de Prioridade Matemática
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Distribuição de questões e pontuação máxima (250 pts no total).
+          </p>
+        </div>
+
+        <div id="priorityBars" class="space-y-3.5"></div>
+
+        <!-- Regras Eliminatórias -->
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2.5">
+            Regras Eliminatórias Obrigatórias
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+              <strong class="text-slate-900 dark:text-white block">Mínimo de 50% em Básicos</strong>
+              <span class="text-slate-600 dark:text-slate-300">Pelo menos 30 de 60 pontos no Módulo I.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+              <strong class="text-slate-900 dark:text-white block">Mínimo de 50% em Específicos</strong>
+              <span class="text-slate-600 dark:text-slate-300">Pelo menos 80 de 160 pontos no Módulo II.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+              <strong class="text-slate-900 dark:text-white block">Nota &gt; 0 em todas as disciplinas</strong>
+              <span class="text-slate-600 dark:text-slate-300">Zerou qualquer matéria, está eliminado.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+              <strong class="text-slate-900 dark:text-white block">Mínimo de 50% na Discursiva</strong>
+              <span class="text-slate-600 dark:text-slate-300">Pelo menos 15,0 de 30,0 pontos.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulador de Meta de Pontos -->
+      <div id="simulador" class="scroll-mt-20 lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Simulador Interativo
+            </span>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+              Simulador de Meta (250 pts)
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Ajuste os acertos estimados para testar cortes eliminatórios e pontuação total.
+            </p>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="simBasic" class="text-slate-700 dark:text-slate-200">Módulo I — Básicos (peso 1)</label>
+                <span class="text-emerald-600 dark:text-emerald-400"><span id="simBasicVal">42</span> / 60 pts</span>
+              </div>
+              <input id="simBasic" type="range" min="0" max="60" value="42" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="simSpecific" class="text-slate-700 dark:text-slate-200">Módulo II — Específicos (acertos × 2)</label>
+                <span class="text-emerald-600 dark:text-emerald-400"><span id="simSpecificPts">116</span> / 160 pts (<span id="simSpecificHits">58</span>/80)</span>
+              </div>
+              <input id="simSpecific" type="range" min="0" max="80" value="58" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="simEssay" class="text-slate-700 dark:text-slate-200">Prova Discursiva (máx. 30)</label>
+                <span class="text-emerald-600 dark:text-emerald-400"><span id="simEssayVal">21</span> / 30 pts</span>
+              </div>
+              <input id="simEssay" type="range" min="0" max="30" step="0.5" value="21" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+
+            <label class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-200 pt-1 cursor-pointer">
+              <input id="simZeroSubject" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              Simular nota zero em ao menos uma disciplina
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Estimado</span>
+            <span id="simTotal" class="text-3xl font-extrabold text-slate-900 dark:text-white">179,0 / 250</span>
+          </div>
+          <div id="simBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            Aprovado nos cortes mínimos
+          </div>
+          <p id="simReasons" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LINHA DO TEMPO / CRONOGRAMA ESSENCIAL -->
+    <section id="cronograma" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Edital nº 1/2026
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            Cronograma Essencial (18/12/2026 a 21/07/2027)
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="timelineFilters">
+          <button data-phase="all" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Tudo</button>
+          <button data-phase="pre" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pré-Prova</button>
+          <button data-phase="post" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pós-Prova</button>
+        </div>
+      </div>
+
+      <div id="timelineList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- 6. ALERTAS & NORMAS DE OURO + MÓDULOS DO SITE -->
+    <section id="normas" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12">
+      <!-- Alertas Normativos e Etapas -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            Atenção Máxima
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+            Alertas &amp; Normas de Ouro
+          </h2>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/70 space-y-1">
+            <h3 class="font-bold text-amber-900 dark:text-amber-200 text-xs uppercase tracking-wider">
+              Atualizações Normativas no Edital
+            </h3>
+            <p class="text-xs text-amber-900/90 dark:text-amber-100/80 leading-relaxed">
+              Priorize revisões em <strong>LC nº 225/2026</strong> (Código de Defesa do Contribuinte), <strong>Portaria RFB nº 647/2026</strong> (IA), <strong>Decreto nº 13.195/2026</strong> e os impactos da <strong>Reforma Tributária (CBS/IS)</strong>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 space-y-1">
+            <h3 class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+              Etapas Seguintes após a Prova
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Pesquisa de Vida Pregressa</strong> (1ª etapa), <strong>Curso de Formação em São Paulo/SP</strong> (160h para ATRFB) e <strong>Investigação Social</strong> (2ª etapa).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulos do Site & Progresso Manual/JSON -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Navegação do Site
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+            Módulos I e II
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Registre seu % manual ou importe o JSON exportado do checklist.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Módulo I -->
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <a href="modulo1.html" class="text-xs font-bold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                Módulo I — Conhecimentos Básicos →
+              </a>
+              <span id="mod1Badge" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="mod1Bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <input id="mod1Input" type="number" min="0" max="100" placeholder="% manual (0–100)"
+              class="w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <!-- Módulo II -->
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <a href="modulo2.html" class="text-xs font-bold text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                Módulo II — Conhecimentos Específicos →
+              </a>
+              <span id="mod2Badge" class="text-xs font-extrabold text-teal-600 dark:text-teal-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="mod2Bar" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div class="flex gap-2">
+              <input id="mod2Input" type="number" min="0" max="100" placeholder="% manual (0–100)"
+                class="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <label class="cursor-pointer px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-colors shrink-0">
+                Importar JSON
+                <input id="mod2JsonInput" type="file" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const THEME_KEY = 'checklist_analista_m2_theme';
+    const OPS_KEY = 'rfb_atrfb_hub_ops_v1';
+    const MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+
+    const OPS_ITEMS = [
+      { id: 'isencao', title: 'Solicitar isenção (se elegível)', meta: 'Até 05/01/2027 (16h)' },
+      { id: 'inscricao', title: 'Fazer inscrição na FGV com foto 3x4 (JPEG/JPG até 5MB)', meta: 'Até 04/02/2027 (16h)' },
+      { id: 'darf', title: 'Emitir e pagar DARF cód. 1571 (R$ 130,00)', meta: 'Até 05/02/2027' },
+      { id: 'local', title: 'Confirmar local de prova no site da banca', meta: 'A partir de 15/03/2027' },
+      { id: 'kit', title: 'Preparar kit de prova (caneta azul/preta transparente, RG original, comprovante; sem lápis, borracha, relógio ou garrafa não transparente)', meta: 'Véspera da prova' },
+      { id: 'discursiva', title: 'Treinar redação discursiva (20–30 linhas, Direito Tributário e Previdenciário)', meta: 'Rotina semanal' }
+    ];
+
+    const PRIORITIES = [
+      { name: 'Legislação Aduaneira', questions: 22, weight: 2, maxPts: 44, highlight: true },
+      { name: 'Legislação Tributária', questions: 22, weight: 2, maxPts: 44, highlight: true },
+      { name: 'Direito Tributário e Previdenciário', questions: 20, weight: 2, maxPts: 40, extra: '+ 30 discursiva', highlight: true },
+      { name: 'Contabilidade Geral', questions: 16, weight: 2, maxPts: 32, highlight: true },
+      { name: 'Língua Portuguesa', questions: 10, weight: 1, maxPts: 10, highlight: false },
+      { name: 'Fluência em Dados', questions: 10, weight: 1, maxPts: 10, highlight: false },
+      { name: 'Língua Inglesa', questions: 8, weight: 1, maxPts: 8, highlight: false },
+      { name: 'Raciocínio Lógico-Matemático e Estatística', questions: 8, weight: 1, maxPts: 8, highlight: false },
+      { name: 'Direito Constitucional', questions: 8, weight: 1, maxPts: 8, highlight: false },
+      { name: 'Direito Administrativo', questions: 8, weight: 1, maxPts: 8, highlight: false },
+      { name: 'Adm. Geral e Pública e Finanças Públicas', questions: 8, weight: 1, maxPts: 8, highlight: false }
+    ];
+
+    const TIMELINE = [
+      { date: '18/12/2026', title: 'Publicação do Edital nº 1/2026', phase: 'pre' },
+      { date: '21/12/2026 a 05/01/2027', title: 'Pedido de isenção da taxa (até 16h)', phase: 'pre' },
+      { date: '21/12/2026 a 04/02/2027', title: 'Inscrições na FGV (até 16h)', phase: 'pre' },
+      { date: '01/02/2027', title: 'Resultado definitivo da isenção', phase: 'pre' },
+      { date: '05/02/2027', title: 'Prazo final pagamento DARF cód. 1571', phase: 'pre' },
+      { date: 'A partir de 15/03/2027', title: 'Consulta aos locais de prova', phase: 'pre' },
+      { date: '21/03/2027', title: 'Provas Objetiva e Discursiva (provável)', phase: 'pre' },
+      { date: '23/03/2027', title: 'Gabarito preliminar da objetiva', phase: 'post' },
+      { date: '17/05/2027', title: 'Resultado definitivo da objetiva', phase: 'post' },
+      { date: '21/07/2027', title: 'Resultado definitivo discursiva e convocações', phase: 'post' }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    // Contador regressivo para 21/03/2027 08:00 -03:00 (Brasília)
+    function startCountdown() {
+      const target = new Date('2027-03-21T08:00:00-03:00').getTime();
+      const tick = () => {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          document.getElementById('cdDays').textContent = '00';
+          document.getElementById('cdHours').textContent = '00';
+          document.getElementById('cdMinutes').textContent = '00';
+          document.getElementById('cdSeconds').textContent = '00';
+          document.getElementById('countdownStatus').textContent = 'Data prevista da prova alcançada (21/03/2027, Brasília).';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // Checklist operacional
+    function renderOps() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(OPS_KEY) || '{}'); } catch (_) {}
+
+      const list = document.getElementById('opsList');
+      list.innerHTML = '';
+      let done = 0;
+
+      OPS_ITEMS.forEach(item => {
+        const checked = Boolean(saved[item.id]);
+        if (checked) done++;
+
+        const row = document.createElement('label');
+        row.className = 'flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-emerald-400 cursor-pointer transition-colors';
+        row.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+          <div class="min-w-0">
+            <span class="text-xs sm:text-sm font-medium block ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${item.title}</span>
+            <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${item.meta}</span>
+          </div>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          saved[item.id] = e.target.checked;
+          localStorage.setItem(OPS_KEY, JSON.stringify(saved));
+          renderOps();
+        });
+        list.appendChild(row);
+      });
+
+      const pct = Math.round((done / OPS_ITEMS.length) * 100);
+      document.getElementById('opsPercent').textContent = `${pct}%`;
+      document.getElementById('opsCount').textContent = `${done} de ${OPS_ITEMS.length} concluídos`;
+      document.getElementById('opsBar').style.width = `${pct}%`;
+    }
+
+    // Mapa de prioridades
+    function renderPriorities() {
+      const container = document.getElementById('priorityBars');
+      const maxRef = 44;
+      container.innerHTML = '';
+
+      PRIORITIES.forEach(p => {
+        const width = Math.round((p.maxPts / maxRef) * 100);
+        const div = document.createElement('div');
+        div.className = 'space-y-1';
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold ${p.highlight ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}">${p.name}</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+              ${p.maxPts} pts ${p.extra ? `<span class="text-teal-600 dark:text-teal-400">${p.extra}</span>` : ''}
+            </span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full rounded-full ${p.highlight ? 'bg-gradient-to-r from-emerald-600 to-teal-500' : 'bg-slate-400 dark:bg-slate-600'}" style="width:${width}%"></div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Simulador
+    function updateSimulator() {
+      const basic = Number(document.getElementById('simBasic').value);
+      const specificHits = Number(document.getElementById('simSpecific').value);
+      const essay = Number(document.getElementById('simEssay').value);
+      const zeroSubject = document.getElementById('simZeroSubject').checked;
+
+      const specificPts = specificHits * 2;
+      const total = basic + specificPts + essay;
+
+      document.getElementById('simBasicVal').textContent = basic;
+      document.getElementById('simSpecificHits').textContent = specificHits;
+      document.getElementById('simSpecificPts').textContent = specificPts;
+      document.getElementById('simEssayVal').textContent = essay.toFixed(1).replace('.', ',');
+      document.getElementById('simTotal').textContent = `${total.toFixed(1).replace('.', ',')} / 250`;
+
+      const failures = [];
+      if (basic < 30) failures.push('Básicos abaixo de 50% (mín. 30)');
+      if (specificPts < 80) failures.push('Específicos abaixo de 50% (mín. 80)');
+      if (essay < 15) failures.push('Discursiva abaixo de 50% (mín. 15,0)');
+      if (zeroSubject) failures.push('Nota zero em disciplina');
+
+      const badge = document.getElementById('simBadge');
+      const reasons = document.getElementById('simReasons');
+
+      if (failures.length === 0) {
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        badge.textContent = 'Aprovado nos cortes mínimos';
+        reasons.textContent = 'Todos os critérios eliminatórios atendidos. Agora é competir por posição.';
+      } else {
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+        badge.textContent = 'Eliminado pelos cortes';
+        reasons.textContent = `Pendências: ${failures.join(' · ')}.`;
+      }
+    }
+
+    // Cronograma
+    let currentPhase = 'all';
+    function renderTimeline() {
+      document.querySelectorAll('.tl-btn').forEach(btn => {
+        const active = btn.dataset.phase === currentPhase;
+        btn.className = active
+          ? 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-emerald-600 text-white'
+          : 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+      });
+
+      const list = document.getElementById('timelineList');
+      list.innerHTML = '';
+
+      TIMELINE.filter(ev => currentPhase === 'all' || ev.phase === currentPhase).forEach(ev => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-1';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${ev.date}</span>
+            <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${ev.phase === 'pre' ? 'bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">
+              ${ev.phase === 'pre' ? 'Pré-Prova' : 'Pós-Prova'}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${ev.title}</p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // Módulos I e II (manual + import JSON do checklist)
+    function loadMods() {
+      let mods = { mod1: 0, mod2: 0 };
+      try { mods = { ...mods, ...JSON.parse(localStorage.getItem(MODS_KEY) || '{}') }; } catch (_) {}
+      applyModsUI(mods);
+    }
+
+    function applyModsUI(mods) {
+      const m1 = Math.max(0, Math.min(100, Number(mods.mod1) || 0));
+      const m2 = Math.max(0, Math.min(100, Number(mods.mod2) || 0));
+      document.getElementById('mod1Badge').textContent = `${m1}%`;
+      document.getElementById('mod1Bar').style.width = `${m1}%`;
+      document.getElementById('mod1Input').value = m1 || '';
+
+      document.getElementById('mod2Badge').textContent = `${m2}%`;
+      document.getElementById('mod2Bar').style.width = `${m2}%`;
+      document.getElementById('mod2Input').value = m2 || '';
+      localStorage.setItem(MODS_KEY, JSON.stringify({ mod1: m1, mod2: m2 }));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+      document.getElementById('heroThemeBtn').addEventListener('click', toggleTheme);
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isHidden = mobileNav?.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.getElementById('resetOpsBtn').addEventListener('click', () => {
+        localStorage.removeItem(OPS_KEY);
+        renderOps();
+        showToast('Checklist operacional limpo.');
+      });
+
+      ['simBasic', 'simSpecific', 'simEssay', 'simZeroSubject'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSimulator);
+        document.getElementById(id).addEventListener('change', updateSimulator);
+      });
+
+      document.querySelectorAll('.tl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPhase = btn.dataset.phase;
+          renderTimeline();
+        });
+      });
+
+      document.getElementById('mod1Input').addEventListener('input', (e) => {
+        const cur = JSON.parse(localStorage.getItem(MODS_KEY) || '{"mod1":0,"mod2":0}');
+        applyModsUI({ ...cur, mod1: e.target.value });
+      });
+
+      document.getElementById('mod2Input').addEventListener('input', (e) => {
+        const cur = JSON.parse(localStorage.getItem(MODS_KEY) || '{"mod1":0,"mod2":0}');
+        applyModsUI({ ...cur, mod2: e.target.value });
+      });
+
+      document.getElementById('mod2JsonInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const items = parsed?.items || {};
+            const keys = Object.keys(items);
+            const doneCount = keys.filter(k => items[k]?.done).length;
+            const totalRef = Math.max(keys.length, 193);
+            const pct = keys.length > 0 ? Math.round((doneCount / totalRef) * 100) : 0;
+            const cur = JSON.parse(localStorage.getItem(MODS_KEY) || '{"mod1":0,"mod2":0}');
+            applyModsUI({ ...cur, mod2: Math.min(100, pct) });
+            showToast(`Módulo II atualizado para ${Math.min(100, pct)}% via JSON.`);
+          } catch (_) {
+            showToast('Arquivo JSON inválido.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      startCountdown();
+      renderOps();
+      renderPriorities();
+      updateSimulator();
+      renderTimeline();
+      loadMods();
+    });
+  </script>
+</body>
+</html>
