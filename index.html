@@ -730,8 +730,13 @@
       function init() {
         applyInitialTheme();
 
-        document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
-        document.getElementById('heroThemeBtn')?.addEventListener('click', toggleTheme);
+        const on = (id, event, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(event, handler);
+      };
+
+      on('themeToggle', 'click', toggleTheme);
+      on('heroThemeBtn', 'click', toggleTheme);
 
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileNav = document.getElementById('mobileNav');
