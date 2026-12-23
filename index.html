@@ -356,25 +356,110 @@
     </section>
 
     <!-- 5. LINHA DO TEMPO / CRONOGRAMA ESSENCIAL -->
-    <section id="cronograma" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            Edital nº 1/2026
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-            Cronograma Essencial (18/12/2026 a 21/07/2027)
-          </h2>
-        </div>
+    <section id="cronograma" <!-- 5. LINHA DO TEMPO / CRONOGRAMA ESSENCIAL -->
+<section id="cronograma" class="scroll-mt-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Edital nº 1/2026
+      </span>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+        Cronograma Essencial (18/12/2026 a 21/07/2027)
+      </h2>
+    </div>
 
-        <div class="flex flex-wrap gap-1.5" id="timelineFilters">
-          <button data-phase="all" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Tudo</button>
-          <button data-phase="pre" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pré-Prova</button>
-          <button data-phase="post" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pós-Prova</button>
-        </div>
-      </div>
+    <div class="flex flex-wrap gap-1.5" id="timelineFilters">
+      <button type="button" data-phase="all" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Tudo</button>
+      <button type="button" data-phase="pre" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pré-Prova</button>
+      <button type="button" data-phase="post" class="tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors">Pós-Prova</button>
+    </div>
+  </div>
 
-      <div id="timelineList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+  <div id="timelineList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+</section>
+
+<script>
+  (() => {
+    const TIMELINE_EVENTS = [
+      { date: '18/12/2026', title: 'Publicação do Edital nº 1/2026', phase: 'pre' },
+      { date: '21/12/2026 a 05/01/2027', title: 'Pedido de isenção da taxa (até 16h)', phase: 'pre' },
+      { date: '21/12/2026 a 04/02/2027', title: 'Inscrições na FGV (até 16h)', phase: 'pre' },
+      { date: '01/02/2027', title: 'Resultado definitivo da isenção', phase: 'pre' },
+      { date: '05/02/2027', title: 'Prazo final pagamento DARF cód. 1571', phase: 'pre' },
+      { date: 'A partir de 15/03/2027', title: 'Consulta aos locais de prova', phase: 'pre' },
+      { date: '21/03/2027', title: 'Provas Objetiva e Discursiva (provável)', phase: 'pre' },
+      { date: '23/03/2027', title: 'Gabarito preliminar da objetiva', phase: 'post' },
+      { date: '17/05/2027', title: 'Resultado definitivo da objetiva', phase: 'post' },
+      { date: '21/07/2027', title: 'Resultado definitivo discursiva e convocações', phase: 'post' }
+    ];
+
+    let activePhase = 'all';
+
+    function renderTimeline() {
+      const list = document.getElementById('timelineList');
+      const buttons = document.querySelectorAll('#timelineFilters .tl-btn');
+      if (!list) return;
+
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.phase === activePhase;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = isActive
+          ? 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-emerald-600 text-white'
+          : 'tl-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+      });
+
+      list.innerHTML = '';
+
+      TIMELINE_EVENTS
+        .filter((ev) => activePhase === 'all' || ev.phase === activePhase)
+        .forEach((ev) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-1';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2';
+
+          const dateEl = document.createElement('span');
+          dateEl.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
+          dateEl.textContent = ev.date;
+
+          const badge = document.createElement('span');
+          badge.className = ev.phase === 'pre'
+            ? 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300'
+            : 'text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
+          badge.textContent = ev.phase === 'pre' ? 'Pré-Prova' : 'Pós-Prova';
+
+          const titleEl = document.createElement('p');
+          titleEl.className = 'text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100';
+          titleEl.textContent = ev.title;
+
+          top.append(dateEl, badge);
+          card.append(top, titleEl);
+          list.appendChild(card);
+        });
+    }
+
+    function initTimeline() {
+      const filters = document.getElementById('timelineFilters');
+      if (filters && !filters.dataset.bound) {
+        filters.dataset.bound = 'true';
+        filters.addEventListener('click', (e) => {
+          const btn = e.target.closest('.tl-btn');
+          if (!btn || !btn.dataset.phase) return;
+          activePhase = btn.dataset.phase;
+          renderTimeline();
+        });
+      }
+      renderTimeline();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTimeline, { once: true });
+    } else {
+      initTimeline();
+    }
+  })();
+</script>
     </section>
 
     <!-- 6. ALERTAS & NORMAS DE OURO + MÓDULOS DO SITE -->
