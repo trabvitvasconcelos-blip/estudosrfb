@@ -1,55 +1,57 @@
-<header id="site-header" class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-    <div class="flex items-center gap-4">
-      <a href="index.html" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-        RFB · Analista-Tributário
-      </a>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFB · Analista-Tributário — Estudos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class" };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          RFB · Analista-Tributário
+        </a>
 
-      <!-- Menu Desktop -->
-      <nav aria-label="Navegação principal" class="hidden items-center gap-1 text-xs font-medium md:flex">
-        <a href="index.html" class="rounded-lg bg-slate-900 px-2.5 py-1.5 text-white dark:bg-slate-100 dark:text-slate-900">Início</a>
-        <a href="modulo1.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo I</a>
-        <a href="modulo2.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
-        <a href="lei-seca.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
-        <a href="discursiva.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
-        <a href="timer.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
-      </nav>
+        <!-- Menu Desktop -->
+        <nav aria-label="Navegação principal" class="hidden items-center gap-1 text-xs font-medium md:flex">
+          <a href="index.html" class="rounded-lg bg-slate-900 px-2.5 py-1.5 text-white dark:bg-slate-100 dark:text-slate-900">Início</a>
+          <a href="modulo1.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo I</a>
+          <a href="modulo2.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
+          <a href="lei-seca.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
+          <a href="discursiva.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
+          <a href="timer.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="sync-badge" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 sm:inline-flex dark:bg-slate-800 dark:text-slate-300">
+          JSON + Local
+        </span>
+
+        <button id="btn-theme" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+          Tema
+        </button>
+
+        <!-- Botão Menu Mobile -->
+        <button
+          id="btn-mobile-menu"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-300 p-1.5 text-slate-700 hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="flex items-center gap-2">
-      <span id="sync-badge" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 sm:inline-flex dark:bg-slate-800 dark:text-slate-300">
-        JSON + Local
-      </span>
-
-      <button id="btn-theme" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
-        Tema
-      </button>
-
-      <!-- Botão Menu Mobile -->
-      <button
-        id="btn-mobile-menu"
-        type="button"
-        aria-label="Abrir menu de navegação"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        class="inline-flex items-center justify-center rounded-lg border border-slate-300 p-1.5 text-slate-700 hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-      >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Menu Mobile -->
-  <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden border-t border-slate-200/80 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
-    <div class="grid gap-1 text-sm font-medium">
-      <a href="index.html" class="rounded-lg bg-slate-900 px-3 py-2 text-white dark:bg-slate-100 dark:text-slate-900">Início</a>
-      <a href="modulo1.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo I</a>
-      <a href="modulo2.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
-      <a href="lei-seca.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
-      <a href="discursiva.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
-      <a href="timer.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
-    </div>
-  </nav>
-</header>
+    <!-- Menu Mobile -->
+    <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden border-t border-slate-200/80 bg-white px-4 py-3 md:hidden dark:border-slate
