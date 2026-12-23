@@ -54,4 +54,104 @@
     </div>
 
     <!-- Menu Mobile -->
-    <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden border-t border-slate-200/80 bg-white px-4 py-3 md:hidden dark:border-slate
+    <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden border-t border-slate-200/80 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+      <div class="grid gap-1 text-sm font-medium">
+        <a href="index.html" class="rounded-lg bg-slate-900 px-3 py-2 text-white dark:bg-slate-100 dark:text-slate-900">Início</a>
+        <a href="modulo1.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="modulo2.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="lei-seca.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="discursiva.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="timer.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8">
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <h1 class="text-xl font-bold">Painel ATRFB (FGV · Edital 1/2026)</h1>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        Hub estático no GitHub Pages com persistência local imediata e fonte de dados em <code>dados/*.json</code>.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="btn-test-json" type="button" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900">
+          Testar leitura dos JSONs
+        </button>
+      </div>
+      <pre id="json-status" class="mt-4 overflow-x-auto rounded-xl bg-slate-100 p-3 text-xs text-slate-700 dark:bg-slate-950 dark:text-slate-300">Aguardando teste...</pre>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <a href="modulo1.html" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="font-semibold">Módulo I</h2>
+        <p class="mt-1 text-xs text-slate-500">Conhecimentos Básicos · <code>dados/modulo1.json</code></p>
+      </a>
+      <a href="modulo2.html" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="font-semibold">Módulo II</h2>
+        <p class="mt-1 text-xs text-slate-500">Conhecimentos Específicos · <code>dados/modulo2.json</code></p>
+      </a>
+      <a href="lei-seca.html" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="font-semibold">Lei Seca</h2>
+        <p class="mt-1 text-xs text-slate-500">Legislação & Normas · <code>dados/leiseca.json</code></p>
+      </a>
+      <a href="discursiva.html" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="font-semibold">Discursiva</h2>
+        <p class="mt-1 text-xs text-slate-500">20–30 linhas & corte 50% · <code>dados/discursiva.json</code></p>
+      </a>
+      <a href="timer.html" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="font-semibold">Timer</h2>
+        <p class="mt-1 text-xs text-slate-500">Pomodoro & Questões · <code>dados/timer.json</code></p>
+      </a>
+    </section>
+  </main>
+
+  <script type="module">
+    const THEME_KEY = "rfb_theme";
+    const root = document.documentElement;
+
+    function aplicarTema(tema) {
+      root.classList.toggle("dark", tema === "dark");
+      localStorage.setItem(THEME_KEY, tema);
+    }
+
+    aplicarTema(localStorage.getItem(THEME_KEY) || "light");
+    document.getElementById("btn-theme")?.addEventListener("click", () => {
+      aplicarTema(root.classList.contains("dark") ? "light" : "dark");
+    });
+
+    const btnMobileMenu = document.getElementById("btn-mobile-menu");
+    const mobileNav = document.getElementById("mobile-nav");
+    btnMobileMenu?.addEventListener("click", () => {
+      const isHidden = mobileNav?.classList.toggle("hidden");
+      btnMobileMenu.setAttribute("aria-expanded", String(!isHidden));
+    });
+
+    const arquivos = [
+      "dados/modulo1.json",
+      "dados/modulo2.json",
+      "dados/leiseca.json",
+      "dados/discursiva.json",
+      "dados/timer.json",
+    ];
+
+    async function testarJsons() {
+      const saida = document.getElementById("json-status");
+      const resultados = await Promise.all(
+        arquivos.map(async (arq) => {
+          try {
+            const res = await fetch(`./${arq}?t=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) return `${arq}: ERRO HTTP ${res.status}`;
+            await res.json();
+            return `${arq}: OK (200)`;
+          } catch (e) {
+            return `${arq}: FALHA (${e.message})`;
+          }
+        })
+      );
+      if (saida) saida.textContent = resultados.join("\n");
+    }
+
+    document.getElementById("btn-test-json")?.addEventListener("click", testarJsons);
+    testarJsons();
+  </script>
+</body>
+</html>
