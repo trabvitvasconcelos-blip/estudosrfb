@@ -8,244 +8,104 @@
   <script>
     tailwind.config = { darkMode: "class" };
   </script>
-  <style>
-    /* Fallback base caso o Tailwind CDN seja bloqueado ou demore */
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0f172a;
-      --primary-text: #ffffff;
-    }
-    html.dark {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-2: #020617;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --primary: #f1f5f9;
-      --primary-text: #0f172a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    a { color: inherit; text-decoration: none; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.875em;
-    }
-    #site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      width: 100%;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .wrap {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 0;
-      flex-wrap: wrap;
-    }
-    .brand-nav {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-size: 0.875rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .nav-desktop {
-      display: none;
-      align-items: center;
-      gap: 0.25rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-    @media (min-width: 768px) {
-      .nav-desktop { display: flex; }
-      .btn-mobile { display: none !important; }
-      .nav-mobile.open { display: none !important; }
-    }
-    .nav-link {
-      padding: 0.375rem 0.625rem;
-      border-radius: 0.5rem;
-      color: var(--muted);
-    }
-    .nav-link:hover { background: var(--surface-2); color: var(--text); }
-    .nav-link.active { background: var(--primary); color: var(--primary-text); }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.25rem 0.625rem;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .btn {
-      padding: 0.375rem 0.75rem;
-      border-radius: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--surface-2); }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-text);
-      border-color: var(--primary);
-    }
-    .nav-mobile {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 0.75rem 1rem;
-    }
-    .nav-mobile.open { display: block; }
-    .nav-mobile-grid {
-      display: grid;
-      gap: 0.25rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-    .main-grid {
-      padding: 2rem 0;
-      display: grid;
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 1.5rem;
-    }
-    .cards-grid {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    }
-    .module-card {
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 1.25rem;
-    }
-    .module-card:hover { border-color: var(--muted); }
-    .muted { color: var(--muted); }
-    .status-box {
-      margin-top: 1rem;
-      padding: 0.75rem;
-      border-radius: 0.75rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 0.75rem;
-      overflow-x: auto;
-      white-space: pre-wrap;
-    }
-  </style>
 </head>
-<body>
-  <header id="site-header">
-    <div class="wrap header-inner">
-      <div class="brand-nav">
-        <a href="index.html" class="brand">RFB · Analista-Tributário</a>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          RFB · Analista-Tributário
+        </a>
 
-        <nav aria-label="Navegação principal" class="nav-desktop">
-          <a href="index.html" class="nav-link active">Início</a>
-          <a href="modulo1.html" class="nav-link">Módulo I</a>
-          <a href="modulo2.html" class="nav-link">Módulo II</a>
-          <a href="lei-seca.html" class="nav-link">Lei Seca</a>
-          <a href="discursiva.html" class="nav-link">Discursiva</a>
-          <a href="timer.html" class="nav-link">Timer</a>
+        <!-- Menu Desktop -->
+        <nav aria-label="Navegação principal" class="hidden items-center gap-1 text-xs font-medium md:flex">
+          <a href="index.html" class="rounded-lg bg-slate-900 px-2.5 py-1.5 text-white dark:bg-slate-100 dark:text-slate-900">Início</a>
+          <a href="modulo1.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo I</a>
+          <a href="modulo2.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
+          <a href="lei-seca.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
+          <a href="discursiva.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
+          <a href="timer.html" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
         </nav>
       </div>
 
-      <div class="header-actions">
-        <span id="sync-badge" class="badge">JSON + Local</span>
-        <button id="btn-theme" type="button" class="btn">Tema</button>
+      <div class="flex items-center gap-2">
+        <span id="sync-badge" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 sm:inline-flex dark:bg-slate-800 dark:text-slate-300">
+          JSON + Local
+        </span>
+
+        <button id="btn-theme" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+          Tema
+        </button>
+
+        <!-- Botão Menu Mobile -->
         <button
           id="btn-mobile-menu"
           type="button"
           aria-label="Abrir menu de navegação"
           aria-expanded="false"
           aria-controls="mobile-nav"
-          class="btn btn-mobile"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-300 p-1.5 text-slate-700 hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Menu
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
 
-    <nav id="mobile-nav" aria-label="Navegação móvel" class="nav-mobile">
-      <div class="wrap nav-mobile-grid">
-        <a href="index.html" class="nav-link active">Início</a>
-        <a href="modulo1.html" class="nav-link">Módulo I</a>
-        <a href="modulo2.html" class="nav-link">Módulo II</a>
-        <a href="lei-seca.html" class="nav-link">Lei Seca</a>
-        <a href="discursiva.html" class="nav-link">Discursiva</a>
-        <a href="timer.html" class="nav-link">Timer</a>
+    <!-- Menu Mobile -->
+    <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden border-t border-slate-200/80 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+      <div class="grid gap-1 text-sm font-medium">
+        <a href="index.html" class="rounded-lg bg-slate-900 px-3 py-2 text-white dark:bg-slate-100 dark:text-slate-900">Início</a>
+        <a href="modulo1.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="modulo2.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="lei-seca.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="discursiva.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="timer.html" class="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Timer</a>
       </div>
     </nav>
   </header>
 
-  <main class="wrap main-grid">
-    <section class="card">
-      <h1 style="margin:0;font-size:1.35rem;font-weight:700;">Painel ATRFB (FGV · Edital 1/2026)</h1>
-      <p class="muted" style="margin:0.35rem 0 0;font-size:0.9rem;">
-        Hub estático no GitHub Pages com persistência local imediata e fonte de dados em <code>data/*.json</code>.
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8">
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Receita Federal do Brasil · ATRFB
       </p>
-
-      <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-        <button id="btn-test-json" type="button" class="btn btn-primary">Testar leitura dos JSONs</button>
+      <h1 class="mt-1 text-2xl font-bold">Painel ATRFB (FGV · Edital 1/2026)</h1>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        Hub estático no GitHub Pages com persistência local imediata no navegador (<code>localStorage</code>), importação/exportação manual de backups e fonte de dados versionada em <code>data/*.json</code>.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="btn-test-json" type="button" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900">
+          Testar leitura dos JSONs
+        </button>
       </div>
-
-      <pre id="json-status" class="status-box">Aguardando teste...</pre>
+      <pre id="json-status" class="mt-4 overflow-x-auto rounded-xl bg-slate-100 p-3 text-xs text-slate-700 dark:bg-slate-950 dark:text-slate-300">Aguardando teste...</pre>
     </section>
 
-    <section class="cards-grid">
-      <a href="modulo1.html" class="module-card">
-        <h2 style="margin:0;font-size:1rem;font-weight:600;">Módulo I</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.8rem;">
-          Conhecimentos Básicos · <code>data/modulo1.json</code>
-        </p>
-        <p id="resumo-m1" class="muted" style="margin:0.5rem 0 0;font-size:0.8rem;">Cache local: sem dados</p>
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <a href="modulo1.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600">
+        <h2 class="font-semibold">Módulo I</h2>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Conhecimentos Básicos · <code>data/modulo1.json</code></p>
+        <p id="resumo-m1" class="mt-3 text-xs font-medium text-slate-600 dark:text-slate-300">Cache local: sem dados</p>
       </a>
 
-      <a href="modulo2.html" class="module-card">
-        <h2 style="margin:0;font-size:1rem;font-weight:600;">Módulo II</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.8rem;">
-          Conhecimentos Específicos · <code>data/modulo2.json</code>
-        </p>
+      <a href="modulo2.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600">
+        <h2 class="font-semibold">Módulo II</h2>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Conhecimentos Específicos · <code>data/modulo2.json</code></p>
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Checklist verticalizado por disciplina</p>
+      </a>
+
+      <a href="lei-seca.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600">
+        <h2 class="font-semibold">Lei Seca</h2>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Legislação &amp; Normas · <code>data/leiseca.json</code></p>
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Controle de leitura e atualizações normativas</p>
+      </a>
+
+      <a href="discursiva.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600">
+        <h2 class="font-semibold">Discursiva</h2>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">20–30 linhas &amp; corte 50% · <code>data/discursiva.json</code></p>
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Treino de estrutura, espelho e autoavaliação</p>
+      </a>
+
+      <a href="timer.html"
