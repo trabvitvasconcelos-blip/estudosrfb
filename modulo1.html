@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Módulo I — Conhecimentos Básicos · RFB ATRFB</title>
+  <title>Checklist de Revisão — Analista-Tributário (Módulo I)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,11 +13,9 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-        },
-      },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
     };
   </script>
   <style>
@@ -29,34 +27,56 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
-  <!-- Cabeçalho fixo -->
+  <!-- Cabeçalho fixo com navegação do hub + Auth Google + Tema -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-md shrink-0 font-extrabold text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shrink-0 font-extrabold text-sm">
           M1
-        </div>
+        </a>
         <div class="truncate">
-          <span class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate block">
-            Módulo I · Conhecimentos Básicos
-          </span>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate block">
-            60 questões (peso 1) · Edital nº 1/2026
-          </span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Checklist Analista-Tributário
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Módulo I — Conhecimentos Básicos (7 disciplinas · Peso 1)
+          </p>
         </div>
-      </a>
+      </div>
 
-      <!-- Menu Desktop -->
-      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1.5 text-xs font-semibold">
-        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Início</a>
-        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Módulo I</a>
-        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Módulo II</a>
-        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Lei Seca</a>
-        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Discursiva</a>
-        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Timer</a>
+      <nav aria-label="Navegação do hub" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button id="googleSignInBtn" type="button"
+          class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span class="hidden sm:inline">Entrar com Google</span>
+          <span class="sm:hidden">Entrar</span>
+        </button>
+
+        <div id="userProfileBox" class="hidden items-center gap-2 pl-1 pr-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <img id="userAvatar" src="" alt="Foto do perfil" referrerpolicy="no-referrer"
+            class="w-7 h-7 rounded-lg object-cover bg-indigo-100 dark:bg-indigo-900"
+            onerror="this.src='https://placehold.co/64x64/6366f1/ffffff?text=U'" />
+          <span id="userName" class="hidden sm:inline text-xs font-semibold text-slate-800 dark:text-slate-100 max-w-[120px] truncate"></span>
+          <button id="signOutBtn" type="button"
+            class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white hover:bg-rose-50 dark:bg-slate-900 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-slate-200 dark:border-slate-700 transition-colors">
+            Sair
+          </button>
+        </div>
+
         <button id="themeToggle" type="button" title="Alternar tema claro/escuro"
           class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
           <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -68,7 +88,7 @@
         </button>
 
         <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"
-          class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -76,11 +96,10 @@
       </div>
     </div>
 
-    <!-- Menu Mobile -->
-    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
-      <div class="grid gap-1 text-sm font-semibold">
+    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-semibold">
         <a href="./index.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
-        <a href="./modulo1.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Módulo I</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg bg-indigo-600 text-white">Módulo I</a>
         <a href="./modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
         <a href="./lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
         <a href="./discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
@@ -89,509 +108,857 @@
     </nav>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Resumo + Controles -->
-    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div class="space-y-1.5">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            Checklist Persistente · LocalStorage
+    <!-- Aviso não bloqueante -->
+    <div id="firebaseNotice" class="hidden p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-start justify-between gap-3">
+      <div class="space-y-1">
+        <strong class="font-bold">Aviso de Sincronização na Nuvem:</strong>
+        <p id="firebaseNoticeText" class="leading-relaxed"></p>
+      </div>
+      <button id="dismissNoticeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/60 text-xs font-semibold shrink-0">
+        Fechar
+      </button>
+    </div>
+
+    <!-- Dashboard de Progresso + Mini Barras de Status -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Progresso Geral · Módulo I</span>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span id="syncStatusText">Salvo localmente</span>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span id="overallPercent" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">0%</span>
+            <span id="overallCount" class="text-sm font-medium text-slate-500 dark:text-slate-400 tabular-nums">0 de 0 tópicos dominados</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs font-medium">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Não iniciado: <strong id="countNaoIniciado" class="ml-1 tabular-nums">0</strong>
           </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-            Módulo I — Conhecimentos Básicos
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Corte eliminatório: mínimo de <strong>30/60 pts (50%)</strong> e nota &gt; 0 em cada disciplina.
-          </p>
+          <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+            Estudando: <strong id="countEstudando" class="ml-1 tabular-nums">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+            Revisar: <strong id="countRevisar" class="ml-1 tabular-nums">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+            Dominado: <strong id="countDominado" class="ml-1 tabular-nums">0</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Barra geral segmentada por status -->
+      <div class="space-y-1.5">
+        <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+          <div id="segDominado" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+          <div id="segRevisar" class="h-full bg-amber-400 transition-all duration-300" style="width:0%"></div>
+          <div id="segEstudando" class="h-full bg-blue-500 transition-all duration-300" style="width:0%"></div>
+          <div id="segNaoIniciado" class="h-full bg-slate-300 dark:bg-slate-700 transition-all duration-300" style="width:100%"></div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Dominado</span>
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-amber-400"></i>Revisar</span>
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-blue-500"></i>Estudando</span>
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-700"></i>Não iniciado</span>
+        </div>
+      </div>
+
+      <!-- Cards por Disciplina -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Resumo por Disciplina (clique para filtrar e rolar)
+          </h2>
+          <button id="clearDisciplineFilterBtn" type="button" class="hidden text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Mostrar todas as disciplinas
+          </button>
+        </div>
+        <div id="subjectCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Controles -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Buscar tópico por palavra-chave ou número (ex: crase, SQL, LGPD)..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-900 dark:text-slate-100 placeholder-slate-400" />
+          <button id="clearSearchBtn" type="button" title="Limpar busca"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1.5 py-0.5">
+            ×
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="filterGroup">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Todos</button>
+          <button type="button" data-filter="none" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Não iniciado</button>
+          <button type="button" data-filter="studying" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Estudando</button>
+          <button type="button" data-filter="review" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Revisar</button>
+          <button type="button" data-filter="mastered" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Dominado</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button id="expandAllBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Expandir todas</button>
+          <button id="collapseAllBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Recolher todas</button>
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <button id="exportJsonBtn" type="button"
-            class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
-            Exportar JSON
-          </button>
-          <label class="cursor-pointer px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
+          <button id="exportBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors">Exportar JSON</button>
+          <label class="cursor-pointer px-3 py-1.5 text-xs font-medium rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors">
             Importar JSON
-            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+            <input id="importInput" type="file" accept="application/json" class="hidden" />
           </label>
-          <button id="copySummaryBtn" type="button"
-            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
-            Copiar Resumo
-          </button>
-          <button id="resetAllBtn" type="button"
-            class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 transition-colors">
-            Limpar Tudo
-          </button>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition-colors">Resetar progresso</button>
         </div>
       </div>
 
-      <!-- Barra geral -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center pt-2 border-t border-slate-100 dark:border-slate-800">
-        <div class="md:col-span-9 space-y-2">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-slate-700 dark:text-slate-200">Progresso Geral do Módulo I</span>
-            <span id="overallStats" class="text-emerald-600 dark:text-emerald-400">0 / 0 tópicos (0%)</span>
-          </div>
-          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div id="overallBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
-          </div>
-        </div>
-        <div class="md:col-span-3 text-xs text-slate-500 dark:text-slate-400 md:text-right">
-          Último salvamento: <strong id="lastSavedLabel" class="text-slate-800 dark:text-slate-200">—</strong>
-        </div>
-      </div>
-
-      <!-- Filtros -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
-        <div class="md:col-span-5">
-          <input id="searchInput" type="search" placeholder="Buscar tópico ou palavra-chave..."
-            class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div class="md:col-span-4">
-          <select id="subjectFilter"
-            class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <option value="all">Todas as disciplinas</option>
-          </select>
-        </div>
-        <div class="md:col-span-3 flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold" id="statusFilters">
-          <button type="button" data-status="all" class="st-btn flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">Todos</button>
-          <button type="button" data-status="pending" class="st-btn flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Pendentes</button>
-          <button type="button" data-status="done" class="st-btn flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Feitos</button>
+      <div id="confirmInlineBar" class="hidden flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm">
+        <span class="font-semibold text-rose-800 dark:text-rose-200">
+          Confirmar reset de todo o progresso, status e anotações do Módulo I?
+        </span>
+        <div class="flex gap-2">
+          <button id="cancelResetInlineBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold">Cancelar</button>
+          <button id="confirmResetInlineBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Sim, resetar tudo</button>
         </div>
       </div>
     </section>
 
-    <!-- Lista por disciplina -->
-    <section id="subjectsContainer" class="space-y-5 pb-12"></section>
+    <section id="syllabusContainer" class="space-y-4 pb-16"></section>
   </main>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
 
-  <script>
-    (() => {
-      const THEME_KEY = 'checklist_analista_m2_theme';
-      const M1_STATE_KEY = 'rfb_atrfb_m1_state_v1';
-      const MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      const SUBJECTS = [
-        {
-          id: 'portugues',
-          name: 'Língua Portuguesa',
-          weightLabel: '10 questões · peso 1',
-          topics: [
-            { id: 'pt-1', title: 'Interpretação e compreensão de textos (argumentação e coesão)' },
-            { id: 'pt-2', title: 'Sintaxe: coordenação, subordinação, regência e crase' },
-            { id: 'pt-3', title: 'Concordância verbal e nominal + colocação pronominal' },
-            { id: 'pt-4', title: 'Pontuação, ortografia oficial e semântica' }
-          ]
-        },
-        {
-          id: 'dados',
-          name: 'Fluência em Dados',
-          weightLabel: '10 questões · peso 1',
-          topics: [
-            { id: 'fd-1', title: 'Fundamentos de dados, governança e qualidade da informação' },
-            { id: 'fd-2', title: 'Leitura de gráficos, tabelas, indicadores e BI' },
-            { id: 'fd-3', title: 'Noções de SQL / consultas estruturadas e LGPD aplicada' }
-          ]
-        },
-        {
-          id: 'ingles',
-          name: 'Língua Inglesa',
-          weightLabel: '8 questões · peso 1',
-          topics: [
-            { id: 'en-1', title: 'Reading comprehension (textos técnicos e institucionais)' },
-            { id: 'en-2', title: 'Conectores, tempos verbais, voz passiva e vocabulário' }
-          ]
-        },
-        {
-          id: 'rlm',
-          name: 'Raciocínio Lógico-Matemático e Estatística',
-          weightLabel: '8 questões · peso 1',
-          topics: [
-            { id: 'rl-1', title: 'Lógica proposicional, argumentação e conjuntos' },
-            { id: 'rl-2', title: 'Probabilidade, análise combinatória e matemática financeira' },
-            { id: 'rl-3', title: 'Estatística descritiva: média, mediana, variância e desvio' }
-          ]
-        },
-        {
-          id: 'constitucional',
-          name: 'Direito Constitucional',
-          weightLabel: '8 questões · peso 1',
-          topics: [
-            { id: 'dc-1', title: 'Direitos e garantias fundamentais + controle de constitucionalidade' },
-            { id: 'dc-2', title: 'Organização do Estado, Administração Pública e Tributação na CF/88' }
-          ]
-        },
-        {
-          id: 'administrativo',
-          name: 'Direito Administrativo',
-          weightLabel: '8 questões · peso 1',
-          topics: [
-            { id: 'da-1', title: 'Atos administrativos, poderes e organização administrativa' },
-            { id: 'da-2', title: 'Licitações (Lei 14.133), improbidade e responsabilidade civil' }
-          ]
-        },
-        {
-          id: 'adm-publica',
-          name: 'Adm. Geral e Pública e Finanças Públicas',
-          weightLabel: '8 questões · peso 1',
-          topics: [
-            { id: 'ap-1', title: 'Planejamento, processos, gestão de projetos e governança' },
-            { id: 'ap-2', title: 'Orçamento público (PPA/LDO/LOA), LRF e dívida pública' }
-          ]
-        }
-      ];
+    const firebaseConfig = {
+      apiKey: "COLE_SUA_API_KEY_AQUI",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:0000000000000000000000"
+    };
 
-      const ALL_TOPICS = SUBJECTS.flatMap((s) => s.topics.map((t) => ({ ...t, subjectId: s.id })));
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes("COLE_SUA_API_KEY") &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.includes("SEU_PROJETO")
+    );
 
-      const state = {
-        search: '',
-        subject: 'all',
-        status: 'all',
-        data: { items: {}, updatedAt: null }
+    const SYLLABUS_DATA = [
+      {
+        id: 'sub-1', code: '1', title: 'Língua Portuguesa', shortTitle: 'Português', metaLabel: '10q · Peso 1 · 10 pts',
+        note: 'Observação: foco da banca FGV em interpretação inferencial, reescrita de frases, conectivos, regência e precisão vocabular.',
+        items: [
+          { code: '1.1.', text: 'Compreensão e interpretação de textos de gêneros variados.', level: 1 },
+          { code: '1.2.', text: 'Reconhecimento de tipos e gêneros textuais.', level: 1 },
+          { code: '1.3.', text: 'Domínio da ortografia oficial.', level: 1 },
+          { code: '1.4.', text: 'Domínio dos mecanismos de coesão textual.', level: 1 },
+          { code: '1.4.1.', text: 'Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual.', level: 2 },
+          { code: '1.4.2.', text: 'Emprego de tempos e modos verbais.', level: 2 },
+          { code: '1.5.', text: 'Domínio da estrutura morfossintática do período.', level: 1 },
+          { code: '1.5.1.', text: 'Emprego das classes de palavras.', level: 2 },
+          { code: '1.5.2.', text: 'Relações de coordenação entre orações e entre termos da oração.', level: 2 },
+          { code: '1.5.3.', text: 'Relações de subordinação entre orações e entre termos da oração.', level: 2 },
+          { code: '1.5.4.', text: 'Emprego dos sinais de pontuação.', level: 2 },
+          { code: '1.5.5.', text: 'Concordância verbal e nominal.', level: 2 },
+          { code: '1.5.6.', text: 'Regência verbal e nominal.', level: 2 },
+          { code: '1.5.7.', text: 'Emprego do sinal indicativo de crase.', level: 2 },
+          { code: '1.5.8.', text: 'Colocação dos pronomes átonos.', level: 2 },
+          { code: '1.6.', text: 'Reescrita de frases e parágrafos do texto.', level: 1 },
+          { code: '1.6.1.', text: 'Significação das palavras.', level: 2 },
+          { code: '1.6.2.', text: 'Substituição de palavras ou de trechos de texto.', level: 2 },
+          { code: '1.6.3.', text: 'Reorganização da estrutura de orações e de períodos do texto.', level: 2 },
+          { code: '1.6.4.', text: 'Reescrita de textos de diferentes gêneros e níveis de formalidade.', level: 2 }
+        ]
+      },
+      {
+        id: 'sub-2', code: '2', title: 'Língua Inglesa', shortTitle: 'Inglês', metaLabel: '8q · Peso 1 · 8 pts',
+        note: 'Observação: priorize leitura dinâmica (skimming/scanning) de artigos econômicos, tributários e aduaneiros, falsos cognatos e palavras de ligação.',
+        items: [
+          { code: '2.1.', text: 'Compreensão de textos em língua inglesa.', level: 1 },
+          { code: '2.2.', text: 'Estratégias de leitura: identificação da ideia principal, inferência e informações específicas.', level: 1 },
+          { code: '2.3.', text: 'Vocabulário, expressões idiomáticas, phrasal verbs e falsos cognatos.', level: 1 },
+          { code: '2.4.', text: 'Itens gramaticais relevantes para a compreensão de conteúdos semânticos.', level: 1 },
+          { code: '2.5.', text: 'Conectores (linking words), tempos verbais, voz passiva e orações condicionais.', level: 1 }
+        ]
+      },
+      {
+        id: 'sub-3', code: '3', title: 'Raciocínio Lógico-Matemático e Estatística', shortTitle: 'RLM e Estatística', metaLabel: '8q · Peso 1 · 8 pts', note: '',
+        items: [
+          { code: '3.1.', text: 'Estruturas lógicas: proposições, conectivos, tabelas-verdade, tautologias, contradições e contingências.', level: 1 },
+          { code: '3.2.', text: 'Lógica de argumentação: analogias, inferências, deduções, equivalências e negações.', level: 1 },
+          { code: '3.3.', text: 'Lógica de primeira ordem, diagramas lógicos e conjuntos.', level: 1 },
+          { code: '3.4.', text: 'Princípios de contagem: permutação, arranjo, combinação e princípio da casa dos pombos.', level: 1 },
+          { code: '3.5.', text: 'Probabilidade: probabilidade condicional, independência e Teorema de Bayes.', level: 1 },
+          { code: '3.6.', text: 'Matemática básica e financeira: razão, proporção, porcentagem, juros simples e compostos.', level: 1 },
+          { code: '3.7.', text: 'Estatística descritiva: média, mediana, moda, variância, desvio-padrão e coeficiente de variação.', level: 1 },
+          { code: '3.8.', text: 'Distribuições de probabilidade: binomial, Poisson e normal.', level: 1 },
+          { code: '3.9.', text: 'Amostragem, estimação, intervalos de confiança, testes de hipóteses e regressão linear simples.', level: 1 }
+        ]
+      },
+      {
+        id: 'sub-4', code: '4', title: 'Direito Constitucional', shortTitle: 'Dir. Constitucional', metaLabel: '8q · Peso 1 · 8 pts', note: '',
+        items: [
+          { code: '4.1.', text: 'Constituição: conceito, classificações, supremacia, aplicabilidade das normas e poder constituinte.', level: 1 },
+          { code: '4.2.', text: 'Princípios fundamentais da República Federativa do Brasil.', level: 1 },
+          { code: '4.3.', text: 'Direitos e garantias fundamentais: direitos individuais, coletivos, sociais, nacionalidade e direitos políticos.', level: 1 },
+          { code: '4.4.', text: 'Organização do Estado: União, Estados, DF, Municípios e repartição de competências.', level: 1 },
+          { code: '4.5.', text: 'Administração Pública na Constituição: princípios, servidores públicos e responsabilidade civil.', level: 1 },
+          { code: '4.6.', text: 'Organização dos Poderes: Legislativo (processo legislativo), Executivo e Judiciário.', level: 1 },
+          { code: '4.7.', text: 'Funções essenciais à Justiça: Ministério Público, Advocacia Pública e Defensoria Pública.', level: 1 },
+          { code: '4.8.', text: 'Controle de constitucionalidade: difuso e concentrado (ADI, ADC, ADPF).', level: 1 }
+        ]
+      },
+      {
+        id: 'sub-5', code: '5', title: 'Direito Administrativo', shortTitle: 'Dir. Administrativo', metaLabel: '10q · Peso 1 · 10 pts', note: '',
+        items: [
+          { code: '5.1.', text: 'Princípios expressos e implícitos da Administração Pública e regime jurídico-administrativo.', level: 1 },
+          { code: '5.2.', text: 'Organização administrativa: administração direta e indireta, centralização, descentralização e desconcentração.', level: 1 },
+          { code: '5.3.', text: 'Atos administrativos: conceito, requisitos, atributos, classificação, invalidação, revogação e convalidação.', level: 1 },
+          { code: '5.4.', text: 'Poderes administrativos: vinculado, discricionário, hierárquico, disciplinar, regulamentar e de polícia.', level: 1 },
+          { code: '5.5.', text: 'Agentes públicos e Lei nº 8.112/1990: provimento, vacância, direitos, deveres, acumulação e PAD.', level: 1 },
+          { code: '5.6.', text: 'Carreira da Receita Federal: Lei nº 10.593/2002 e alterações (Lei nº 15.367/2026).', level: 1 },
+          { code: '5.7.', text: 'Licitações e Contratos Administrativos (Lei nº 14.133/2021).', level: 1 },
+          { code: '5.8.', text: 'Responsabilidade civil do Estado e Improbidade Administrativa (Lei nº 8.429/1992 atualizada).', level: 1 },
+          { code: '5.9.', text: 'Processo Administrativo Federal (Lei nº 9.784/1999), LAI (Lei nº 12.527/2011) e LGPD (Lei nº 13.709/2018).', level: 1 }
+        ]
+      },
+      {
+        id: 'sub-6', code: '6', title: 'Administração Geral e Pública e Finanças Públicas', shortTitle: 'Adm. e Finanças', metaLabel: '8q · Peso 1 · 8 pts', note: '',
+        items: [
+          { code: '6.1.', text: 'Teorias da administração, processo administrativo (planejamento, organização, direção e controle).', level: 1 },
+          { code: '6.2.', text: 'Gestão de pessoas, liderança, motivação, gestão por competências e gestão de projetos.', level: 1 },
+          { code: '6.3.', text: 'Evolução da Administração Pública no Brasil: patrimonialista, burocrática e gerencial.', level: 1 },
+          { code: '6.4.', text: 'Governança, governabilidade, accountability, transparência e gestão por resultados.', level: 1 },
+          { code: '6.5.', text: 'Orçamento público: PPA, LDO, LOA, princípios orçamentários e ciclo orçamentário.', level: 1 },
+          { code: '6.6.', text: 'Receita e despesa pública: classificações, estágios e créditos adicionais.', level: 1 },
+          { code: '6.7.', text: 'Lei de Responsabilidade Fiscal (LC nº 101/2000): metas fiscais, limites, renúncia de receita e transparência.', level: 1 }
+        ]
+      },
+      {
+        id: 'sub-7', code: '7', title: 'Fluência em Dados', shortTitle: 'Fluência em Dados', metaLabel: '8q · Peso 1 · 8 pts',
+        note: 'Observação: atenção especial à Portaria RFB nº 647/2026 (Política de IA da RFB — supervisão humana, governança e sigilo legal).',
+        items: [
+          { code: '7.1.', text: 'Conceitos de dados, informação, conhecimento, qualidade de dados e governança de dados.', level: 1 },
+          { code: '7.2.', text: 'Bancos de dados relacionais, modelagem (MER), chaves, normalização e linguagem SQL.', level: 1 },
+          { code: '7.3.', text: 'Business Intelligence (BI): Data Warehouse, Data Mart, ETL/ELT, OLAP e visualização de dados.', level: 1 },
+          { code: '7.4.', text: 'Análise exploratória de dados, indicadores, dashboards e interpretação de gráficos.', level: 1 },
+          { code: '7.5.', text: 'Noções de Big Data, Ciência de Dados, Machine Learning (supervisionado e não supervisionado).', level: 1 },
+          { code: '7.6.', text: 'Inteligência Artificial generativa, ética, explicabilidade, vieses e Portaria RFB nº 647/2026.', level: 1 },
+          { code: '7.7.', text: 'Segurança da informação, proteção de dados pessoais (LGPD aplicada a dados) e sigilo fiscal.', level: 1 }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'checklist_analista_m1_v1';
+    const THEME_KEY = 'checklist_analista_m2_theme';
+    const LEGACY_THEME_KEY = 'rfb_theme';
+    const HUB_MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+
+    const STATUS_ORDER = ['none', 'studying', 'review', 'mastered'];
+    const STATUS_META = {
+      none:     { label: 'Não iniciado', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700' },
+      studying: { label: 'Estudando',    cls: 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border-blue-200 dark:border-blue-800' },
+      review:   { label: 'Revisar',      cls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
+      mastered: { label: 'Dominado',     cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' }
+    };
+
+    const LEGACY_STATUS_MAP = { nao_iniciado: 'none', estudando: 'studying', revisar: 'review', dominado: 'mastered' };
+
+    let state = { items: {}, subjectNotes: {}, expanded: {}, updatedAt: null };
+    let currentFilter = 'all';
+    let currentDiscipline = 'all';
+    let searchQuery = '';
+
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let saveDebounceTimer = null;
+    let isApplyingRemoteSnapshot = false;
+
+    const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function showNotice(msg) {
+      const box = document.getElementById('firebaseNotice');
+      const txt = document.getElementById('firebaseNoticeText');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function setSyncStatus(type, label) {
+      const badge = document.getElementById('syncStatusBadge');
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncStatusText');
+      if (!badge || !dot || !text) return;
+      text.textContent = label;
+      const styles = {
+        synced:  ['bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800', 'bg-emerald-500'],
+        syncing: ['bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800', 'bg-blue-500 animate-pulse'],
+        error:   ['bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800', 'bg-rose-500'],
+        local:   ['bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700', 'bg-slate-400']
       };
+      const [bCls, dCls] = styles[type] || styles.local;
+      badge.className = `inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${bCls}`;
+      dot.className = `w-1.5 h-1.5 rounded-full ${dCls}`;
+    }
 
-      const on = (id, event, handler) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener(event, handler);
+    function normalizeStatus(rawStatus, done) {
+      if (STATUS_ORDER.includes(rawStatus)) return rawStatus;
+      if (LEGACY_STATUS_MAP[rawStatus]) return LEGACY_STATUS_MAP[rawStatus];
+      return done ? 'mastered' : 'none';
+    }
+
+    function normalizeStateObject(raw) {
+      const src = raw?.modulo1 || raw || {};
+      const normalizedItems = {};
+      Object.entries(src.items || {}).forEach(([code, val]) => {
+        const status = normalizeStatus(val?.status, Boolean(val?.done));
+        normalizedItems[code] = { done: status === 'mastered' || Boolean(val?.done), status, note: String(val?.note || '') };
+      });
+      const expanded = (src.expanded && Object.keys(src.expanded).length > 0)
+        ? src.expanded
+        : Object.fromEntries(SYLLABUS_DATA.map((s, i) => [s.id, i === 0]));
+      return {
+        items: normalizedItems,
+        subjectNotes: src.subjectNotes && typeof src.subjectNotes === 'object' ? src.subjectNotes : {},
+        expanded,
+        updatedAt: src.updatedAt || null
       };
+    }
 
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.remove('hidden');
-        clearTimeout(window.__m1Toast);
-        window.__m1Toast = setTimeout(() => toast.classList.add('hidden'), 2600);
-      }
+    function getItemState(code) {
+      return state.items[code] || { done: false, status: 'none', note: '' };
+    }
 
-      function readStorage(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return parsed && typeof parsed === 'object' ? parsed : fallback;
-        } catch {
-          return fallback;
-        }
-      }
+    function countStatuses(itemsList) {
+      const counts = { none: 0, studying: 0, review: 0, mastered: 0 };
+      itemsList.forEach((item) => {
+        const st = getItemState(item.code);
+        counts[normalizeStatus(st.status, st.done)]++;
+      });
+      return counts;
+    }
 
-      function writeStorage(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-          return true;
-        } catch {
-          return false;
-        }
-      }
+    function renderMiniStatusBar(counts, total, heightClass = 'h-1.5') {
+      const pct = (n) => total > 0 ? (n / total) * 100 : 0;
+      return `
+        <div class="w-full ${heightClass} bg-slate-200/80 dark:bg-slate-700/80 rounded-full overflow-hidden flex" title="Dominado: ${counts.mastered} · Revisar: ${counts.review} · Estudando: ${counts.studying} · Não iniciado: ${counts.none}">
+          <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${pct(counts.mastered)}%"></div>
+          <div class="h-full bg-amber-400 transition-all duration-300" style="width:${pct(counts.review)}%"></div>
+          <div class="h-full bg-blue-500 transition-all duration-300" style="width:${pct(counts.studying)}%"></div>
+        </div>
+      `;
+    }
 
-      function syncHubMod1Percent(pct) {
-        const current = readStorage(MODS_KEY, { mod1: 0, mod2: 0 });
-        writeStorage(MODS_KEY, {
-          mod1: Math.max(0, Math.min(100, Number(pct) || 0)),
-          mod2: Math.max(0, Math.min(100, Number(current.mod2) || 0))
-        });
-      }
+    function syncHubPercent(masteredCount, totalCount) {
+      const pct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+      try {
+        const cur = JSON.parse(localStorage.getItem(HUB_MODS_KEY) || '{"mod1":0,"mod2":0}');
+        localStorage.setItem(HUB_MODS_KEY, JSON.stringify({ ...cur, mod1: pct }));
+      } catch {}
+    }
 
-      function saveState() {
-        state.data.updatedAt = new Date().toISOString();
-        writeStorage(M1_STATE_KEY, state.data);
-        const doneCount = ALL_TOPICS.filter((t) => Boolean(state.data.items[t.id]?.done)).length;
-        const pct = ALL_TOPICS.length ? Math.round((doneCount / ALL_TOPICS.length) * 100) : 0;
-        syncHubMod1Percent(pct);
-        updateSavedLabel();
-      }
-
-      function updateSavedLabel() {
-        const el = document.getElementById('lastSavedLabel');
-        if (!el) return;
-        if (!state.data.updatedAt) {
-          el.textContent = '—';
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = normalizeStateObject(JSON.parse(raw));
           return;
         }
-        const dt = new Date(state.data.updatedAt);
-        el.textContent = Number.isNaN(dt.getTime())
-          ? 'Salvo'
-          : dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (e) { console.error('Erro ao ler localStorage:', e); }
+      SYLLABUS_DATA.forEach((s, i) => { state.expanded[s.id] = i === 0; });
+    }
+
+    function persistLocalOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          module: 'M1', updatedAt: state.updatedAt,
+          items: state.items, subjectNotes: state.subjectNotes, expanded: state.expanded
+        }));
+      } catch {}
+    }
+
+    function saveState({ immediate = false } = {}) {
+      state.updatedAt = new Date().toISOString();
+      persistLocalOnly();
+      const allItems = SYLLABUS_DATA.flatMap((s) => s.items);
+      const counts = countStatuses(allItems);
+      syncHubPercent(counts.mastered, allItems.length);
+
+      if (!currentUser || !db || isApplyingRemoteSnapshot) {
+        if (!currentUser) setSyncStatus('local', 'Salvo localmente');
+        return;
       }
 
-      function applyTheme() {
+      setSyncStatus('syncing', 'Sincronizando...');
+      clearTimeout(saveDebounceTimer);
+      const writeToCloud = async () => {
         try {
-          const saved = localStorage.getItem(THEME_KEY);
-          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefersDark));
-        } catch {}
-      }
-
-      function toggleTheme() {
-        const isDark = document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
-      }
-
-      function populateSubjectFilter() {
-        const select = document.getElementById('subjectFilter');
-        if (!select) return;
-        SUBJECTS.forEach((s) => {
-          const opt = document.createElement('option');
-          opt.value = s.id;
-          opt.textContent = s.name;
-          select.appendChild(opt);
-        });
-      }
-
-      function updateStatusButtons() {
-        document.querySelectorAll('#statusFilters .st-btn').forEach((btn) => {
-          const active = btn.dataset.status === state.status;
-          btn.className = active
-            ? 'st-btn flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-            : 'st-btn flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
-        });
-      }
-
-      function render() {
-        updateStatusButtons();
-
-        const container = document.getElementById('subjectsContainer');
-        if (!container) return;
-        container.innerHTML = '';
-
-        const query = state.search.trim().toLowerCase();
-        let totalDone = 0;
-
-        ALL_TOPICS.forEach((t) => {
-          if (state.data.items[t.id]?.done) totalDone++;
-        });
-
-        const totalCount = ALL_TOPICS.length;
-        const overallPct = totalCount ? Math.round((totalDone / totalCount) * 100) : 0;
-
-        const statsEl = document.getElementById('overallStats');
-        const barEl = document.getElementById('overallBar');
-        if (statsEl) statsEl.textContent = `${totalDone} / ${totalCount} tópicos (${overallPct}%)`;
-        if (barEl) barEl.style.width = `${overallPct}%`;
-
-        let visibleCards = 0;
-
-        SUBJECTS.forEach((subj) => {
-          if (state.subject !== 'all' && state.subject !== subj.id) return;
-
-          const filteredTopics = subj.topics.filter((topic) => {
-            const item = state.data.items[topic.id] || {};
-            const isDone = Boolean(item.done);
-            if (state.status === 'done' && !isDone) return false;
-            if (state.status === 'pending' && isDone) return false;
-            if (query) {
-              const hay = `${topic.title} ${item.note || ''} ${subj.name}`.toLowerCase();
-              if (!hay.includes(query)) return false;
-            }
-            return true;
-          });
-
-          if (!filteredTopics.length) return;
-          visibleCards++;
-
-          const subjDone = subj.topics.filter((t) => Boolean(state.data.items[t.id]?.done)).length;
-          const subjPct = subj.topics.length ? Math.round((subjDone / subj.topics.length) * 100) : 0;
-
-          const card = document.createElement('article');
-          card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4';
-
-          const header = document.createElement('div');
-          header.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800';
-          header.innerHTML = `
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${subj.name}</h2>
-              <span class="text-xs text-slate-500 dark:text-slate-400">${subj.weightLabel}</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-28 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-600 rounded-full" style="width:${subjPct}%"></div>
-              </div>
-              <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">${subjDone}/${subj.topics.length} (${subjPct}%)</span>
-            </div>
-          `;
-          card.appendChild(header);
-
-          const list = document.createElement('div');
-          list.className = 'space-y-2.5';
-
-          filteredTopics.forEach((topic) => {
-            const entry = state.data.items[topic.id] || { done: false, note: '' };
-            const row = document.createElement('div');
-            row.className = 'p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 space-y-2';
-
-            const top = document.createElement('label');
-            top.className = 'flex items-start gap-3 cursor-pointer';
-
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.checked = Boolean(entry.done);
-            checkbox.className = 'mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0';
-            checkbox.addEventListener('change', () => {
-              state.data.items[topic.id] = {
-                done: checkbox.checked,
-                note: state.data.items[topic.id]?.note || ''
-              };
-              saveState();
-              render();
-            });
-
-            const title = document.createElement('span');
-            title.className = `text-xs sm:text-sm font-medium ${entry.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}`;
-            title.textContent = topic.title;
-
-            top.append(checkbox, title);
-
-            const noteInput = document.createElement('input');
-            noteInput.type = 'text';
-            noteInput.value = entry.note || '';
-            noteInput.placeholder = 'Nota rápida (ex.: revisão pendente, artigo/lei, % de questões)...';
-            noteInput.className = 'w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500';
-            noteInput.addEventListener('change', () => {
-              state.data.items[topic.id] = {
-                done: Boolean(state.data.items[topic.id]?.done),
-                note: noteInput.value.trim()
-              };
-              saveState();
-              showToast('Nota salva.');
-            });
-
-            row.append(top, noteInput);
-            list.appendChild(row);
-          });
-
-          card.appendChild(list);
-          container.appendChild(card);
-        });
-
-        if (visibleCards === 0) {
-          container.innerHTML = `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-              Nenhum tópico encontrado para o filtro atual.
-            </div>
-          `;
+          await setDoc(doc(db, 'usuarios', currentUser.uid, 'estudos', 'modulo1'), {
+            module: 'M1', updatedAt: state.updatedAt,
+            items: state.items, subjectNotes: state.subjectNotes, expanded: state.expanded
+          }, { merge: true });
+          setSyncStatus('synced', 'Sincronizado na nuvem');
+        } catch (err) {
+          console.error('Erro ao salvar no Firestore:', err);
+          setSyncStatus('error', 'Erro ao sincronizar');
+          showNotice('Não foi possível salvar na nuvem. Seu progresso continua salvo localmente.');
         }
+      };
+      if (immediate) writeToCloud();
+      else saveDebounceTimer = setTimeout(writeToCloud, 650);
+    }
+
+    function attachCloudListener(user) {
+      if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+      const docRef = doc(db, 'usuarios', user.uid, 'estudos', 'modulo1');
+      setSyncStatus('syncing', 'Sincronizando...');
+      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+        if (snap.exists()) {
+          isApplyingRemoteSnapshot = true;
+          state = normalizeStateObject(snap.data());
+          persistLocalOnly();
+          updateDashboard();
+          renderSyllabus();
+          isApplyingRemoteSnapshot = false;
+          setSyncStatus('synced', 'Sincronizado na nuvem');
+        } else {
+          saveState({ immediate: true });
+        }
+      }, () => {
+        setSyncStatus('error', 'Sem acesso à nuvem');
+        showNotice('Erro ao ler seus dados no Firestore.');
+      });
+    }
+
+    function initFirebase() {
+      if (!isFirebaseConfigured) { setSyncStatus('local', 'Salvo localmente'); return; }
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          const signInBtn = document.getElementById('googleSignInBtn');
+          const profileBox = document.getElementById('userProfileBox');
+          if (user) {
+            signInBtn?.classList.add('hidden');
+            profileBox?.classList.remove('hidden');
+            profileBox?.classList.add('flex');
+            const avatar = document.getElementById('userAvatar');
+            const name = document.getElementById('userName');
+            if (avatar) avatar.src = user.photoURL || 'https://placehold.co/64x64/6366f1/ffffff?text=U';
+            if (name) name.textContent = user.displayName || user.email || 'Usuário';
+            attachCloudListener(user);
+          } else {
+            if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+            signInBtn?.classList.remove('hidden');
+            profileBox?.classList.add('hidden');
+            profileBox?.classList.remove('flex');
+            setSyncStatus('local', 'Salvo localmente');
+          }
+        });
+      } catch {
+        setSyncStatus('error', 'Erro Firebase');
+        showNotice('Credenciais em firebaseConfig inválidas.');
       }
+    }
 
-      function init() {
-        try { applyTheme(); } catch (e) { console.error('[M1:theme]', e); }
+    function updateDashboard() {
+      const allItems = SYLLABUS_DATA.flatMap((s) => s.items);
+      const totalCounts = countStatuses(allItems);
+      const total = allItems.length;
+      const pct = (n) => total > 0 ? Math.round((n / total) * 100) : 0;
 
-        try {
-          on('themeToggle', 'click', toggleTheme);
-          on('mobileMenuBtn', 'click', () => {
-            const btn = document.getElementById('mobileMenuBtn');
-            const nav = document.getElementById('mobileNav');
-            const isHidden = nav?.classList.toggle('hidden');
-            btn?.setAttribute('aria-expanded', String(!isHidden));
-          });
-        } catch (e) { console.error('[M1:nav]', e); }
+      document.getElementById('overallPercent').textContent = `${pct(totalCounts.mastered)}%`;
+      document.getElementById('overallCount').textContent = `${totalCounts.mastered} de ${total} tópicos dominados`;
+      document.getElementById('countNaoIniciado').textContent = totalCounts.none;
+      document.getElementById('countEstudando').textContent = totalCounts.studying;
+      document.getElementById('countRevisar').textContent = totalCounts.review;
+      document.getElementById('countDominado').textContent = totalCounts.mastered;
 
-        try {
-          const loaded = readStorage(M1_STATE_KEY, { items: {}, updatedAt: null });
-          state.data = {
-            items: loaded.items && typeof loaded.items === 'object' ? loaded.items : {},
-            updatedAt: loaded.updatedAt || null
-          };
-          updateSavedLabel();
-          populateSubjectFilter();
+      const share = (n) => total > 0 ? (n / total) * 100 : 0;
+      document.getElementById('segDominado').style.width = `${share(totalCounts.mastered)}%`;
+      document.getElementById('segRevisar').style.width = `${share(totalCounts.review)}%`;
+      document.getElementById('segEstudando').style.width = `${share(totalCounts.studying)}%`;
+      document.getElementById('segNaoIniciado').style.width = `${share(totalCounts.none)}%`;
 
-          on('searchInput', 'input', (e) => {
-            state.search = e.target.value || '';
-            render();
-          });
+      const cards = document.getElementById('subjectCards');
+      cards.innerHTML = '';
 
-          on('subjectFilter', 'change', (e) => {
-            state.subject = e.target.value || 'all';
-            render();
-          });
+      SYLLABUS_DATA.forEach((sub) => {
+        const subTotal = sub.items.length;
+        const c = countStatuses(sub.items);
+        const subPct = subTotal > 0 ? Math.round((c.mastered / subTotal) * 100) : 0;
+        const isSelected = currentDiscipline === sub.id;
 
-          const statusWrap = document.getElementById('statusFilters');
-          if (statusWrap && !statusWrap.dataset.bound) {
-            statusWrap.dataset.bound = 'true';
-            statusWrap.addEventListener('click', (e) => {
-              const btn = e.target.closest('.st-btn');
-              if (!btn?.dataset.status) return;
-              state.status = btn.dataset.status;
-              render();
-            });
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `text-left p-3.5 rounded-xl border transition-all group space-y-2 ${
+          isSelected
+            ? 'border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/50 ring-2 ring-indigo-500/30'
+            : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">${sub.code}. ${sub.shortTitle}</span>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 tabular-nums">${subPct}%</span>
+          </div>
+          ${renderMiniStatusBar(c, subTotal, 'h-2')}
+          <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+            <span>${c.mastered}/${subTotal} dom. · ${c.review} rev. · ${c.studying} est.</span>
+            <span>${sub.metaLabel.split(' · ')[0]}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          currentDiscipline = currentDiscipline === sub.id ? 'all' : sub.id;
+          state.expanded[sub.id] = true;
+          saveState();
+          updateDashboard();
+          renderSyllabus();
+          document.getElementById(sub.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        cards.appendChild(btn);
+      });
+
+      document.getElementById('clearDisciplineFilterBtn')?.classList.toggle('hidden', currentDiscipline === 'all');
+      syncHubPercent(totalCounts.mastered, total);
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === currentFilter;
+        btn.className = active
+          ? 'filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors bg-indigo-600 text-white shadow-sm'
+          : 'filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+      });
+    }
+
+    function itemMatchesFilter(item) {
+      const st = getItemState(item.code);
+      const norm = normalizeStatus(st.status, st.done);
+      if (currentFilter !== 'all' && norm !== currentFilter) return false;
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.trim().toLowerCase();
+        if (!`${item.code} ${item.text} ${st.note || ''}`.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderSyllabus() {
+      const container = document.getElementById('syllabusContainer');
+      container.innerHTML = '';
+      let anyVisible = false;
+
+      SYLLABUS_DATA.forEach((sub) => {
+        if (currentDiscipline !== 'all' && sub.id !== currentDiscipline) return;
+        const visibleItems = sub.items.filter(itemMatchesFilter);
+        if (!visibleItems.length && (searchQuery.trim() !== '' || currentFilter !== 'all')) return;
+        anyVisible = true;
+
+        const c = countStatuses(sub.items);
+        const subTotal = sub.items.length;
+        const subPct = subTotal > 0 ? Math.round((c.mastered / subTotal) * 100) : 0;
+        const isOpen = searchQuery.trim() !== '' ? true : Boolean(state.expanded[sub.id]);
+
+        const section = document.createElement('article');
+        section.id = sub.id;
+        section.className = 'scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden';
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left';
+        header.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-2">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${sub.code}</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${sub.title}</h2>
+              <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">${c.mastered}/${subTotal} (${subPct}%)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sub.metaLabel}</span>
+            </div>
+            <div class="max-w-md space-y-1">
+              ${renderMiniStatusBar(c, subTotal, 'h-2')}
+              <div class="flex flex-wrap gap-3 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                <span>Não iniciado: ${c.none}</span>
+                <span class="text-blue-600 dark:text-blue-400">Estudando: ${c.studying}</span>
+                <span class="text-amber-600 dark:text-amber-400">Revisar: ${c.review}</span>
+                <span class="text-emerald-600 dark:text-emerald-400">Dominado: ${c.mastered}</span>
+              </div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        `;
+        header.addEventListener('click', () => {
+          state.expanded[sub.id] = !state.expanded[sub.id];
+          saveState();
+          renderSyllabus();
+        });
+        section.appendChild(header);
+
+        if (isOpen) {
+          const body = document.createElement('div');
+          body.className = 'border-t border-slate-100 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80';
+
+          if (sub.note) {
+            const noteBox = document.createElement('div');
+            noteBox.className = 'px-5 py-3 bg-amber-50/70 dark:bg-amber-950/20 text-xs text-amber-800 dark:text-amber-300 leading-relaxed';
+            noteBox.innerHTML = `<strong class="font-semibold">Nota do edital:</strong> ${sub.note.replace('Observação: ', '')}`;
+            body.appendChild(noteBox);
           }
 
-          on('exportJsonBtn', 'click', () => {
-            const payload = {
-              module: 'modulo1',
-              exportedAt: new Date().toISOString(),
-              items: state.data.items
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'rfb-atrfb-modulo1.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('JSON do Módulo I exportado.');
-          });
-
-          on('importJsonInput', 'change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              try {
-                const parsed = JSON.parse(String(reader.result || '{}'));
-                const incoming = parsed?.items && typeof parsed.items === 'object' ? parsed.items : parsed;
-                if (!incoming || typeof incoming !== 'object') throw new Error('Formato inválido');
-                const merged = { ...state.data.items };
-                Object.keys(incoming).forEach((key) => {
-                  const val = incoming[key];
-                  if (val && typeof val === 'object') {
-                    merged[key] = { done: Boolean(val.done), note: String(val.note || '') };
-                  }
-                });
-                state.data.items = merged;
-                saveState();
-                render();
-                showToast('Progresso do Módulo I importado e salvo.');
-              } catch {
-                showToast('Arquivo JSON inválido.');
-              }
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-          });
-
-          on('copySummaryBtn', 'click', async () => {
-            const done = ALL_TOPICS.filter((t) => Boolean(state.data.items[t.id]?.done)).length;
-            const pct = ALL_TOPICS.length ? Math.round((done / ALL_TOPICS.length) * 100) : 0;
-            const text = `Módulo I (ATRFB): ${done}/${ALL_TOPICS.length} tópicos concluídos (${pct}%).`;
-            try {
-              await navigator.clipboard.writeText(text);
-              showToast('Resumo copiado.');
-            } catch {
-              showToast(text);
-            }
-          });
-
-          on('resetAllBtn', 'click', () => {
-            state.data = { items: {}, updatedAt: new Date().toISOString() };
+          const subNoteWrap = document.createElement('div');
+          subNoteWrap.className = 'px-5 py-3 bg-slate-50/60 dark:bg-slate-800/30';
+          const subNoteVal = state.subjectNotes[sub.id] || '';
+          subNoteWrap.innerHTML = `
+            <details ${subNoteVal ? 'open' : ''}>
+              <summary class="cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 select-none">
+                Anotações gerais / links de ${sub.shortTitle} ${subNoteVal ? '• (contém nota)' : ''}
+              </summary>
+              <textarea rows="2" placeholder="Adicione links de PDFs, cadernos de questões ou observações..."
+                class="mt-2 w-full rounded-xl p-2.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100">${subNoteVal}</textarea>
+            </details>
+          `;
+          subNoteWrap.querySelector('textarea').addEventListener('input', (e) => {
+            state.subjectNotes[sub.id] = e.target.value;
             saveState();
-            render();
-            showToast('Checklist do Módulo I limpo.');
+          });
+          body.appendChild(subNoteWrap);
+
+          visibleItems.forEach((item) => {
+            const st = getItemState(item.code);
+            const norm = normalizeStatus(st.status, st.done);
+            const meta = STATUS_META[norm];
+            const isMastered = norm === 'mastered';
+
+            const row = document.createElement('div');
+            row.className = `${item.level === 2 ? 'pl-8 sm:pl-11' : 'pl-4 sm:pl-5'} pr-4 sm:pr-5 py-3 flex flex-col gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors`;
+
+            const topLine = document.createElement('div');
+            topLine.className = 'flex items-start gap-3 justify-between flex-wrap sm:flex-nowrap';
+
+            const label = document.createElement('label');
+            label.className = 'flex items-start gap-3 cursor-pointer flex-1 min-w-0';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = isMastered;
+            checkbox.className = 'mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer';
+            checkbox.addEventListener('change', () => {
+              const nextStatus = checkbox.checked ? 'mastered' : 'none';
+              state.items[item.code] = { ...getItemState(item.code), status: nextStatus, done: checkbox.checked };
+              saveState();
+              updateDashboard();
+              renderSyllabus();
+            });
+
+            const textSpan = document.createElement('span');
+            textSpan.className = `text-sm leading-snug ${item.level === 1 ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-200'} ${isMastered ? 'line-through text-slate-400 dark:text-slate-500' : ''}`;
+            textSpan.innerHTML = `<span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 mr-1.5">${item.code}</span>${item.text}`;
+            label.append(checkbox, textSpan);
+
+            const controls = document.createElement('div');
+            controls.className = 'flex items-center gap-1.5 shrink-0';
+
+            const statusBtn = document.createElement('button');
+            statusBtn.type = 'button';
+            statusBtn.title = 'Clique para alternar o status';
+            statusBtn.className = `px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-all whitespace-nowrap ${meta.cls}`;
+            statusBtn.textContent = meta.label;
+            statusBtn.addEventListener('click', () => {
+              const nextStatus = STATUS_ORDER[(STATUS_ORDER.indexOf(norm) + 1) % STATUS_ORDER.length];
+              state.items[item.code] = { ...getItemState(item.code), status: nextStatus, done: nextStatus === 'mastered' };
+              saveState();
+              updateDashboard();
+              renderSyllabus();
+            });
+
+            const noteBtn = document.createElement('button');
+            noteBtn.type = 'button';
+            noteBtn.title = 'Anotação do item';
+            noteBtn.className = `p-1.5 rounded-lg border transition-colors ${st.note ? 'bg-indigo-50 text-indigo-600 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' : 'text-slate-400 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+            noteBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`;
+
+            controls.append(statusBtn, noteBtn);
+            topLine.append(label, controls);
+            row.appendChild(topLine);
+
+            const noteWrap = document.createElement('div');
+            noteWrap.className = st.note ? 'pl-7' : 'pl-7 hidden';
+            const textarea = document.createElement('textarea');
+            textarea.rows = 2;
+            textarea.placeholder = `Anotação rápida ou link para ${item.code}`;
+            textarea.value = st.note || '';
+            textarea.className = 'w-full rounded-xl p-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100';
+            textarea.addEventListener('input', (e) => {
+              state.items[item.code] = { ...getItemState(item.code), note: e.target.value };
+              saveState();
+            });
+            noteWrap.appendChild(textarea);
+            row.appendChild(noteWrap);
+
+            noteBtn.addEventListener('click', () => {
+              noteWrap.classList.toggle('hidden');
+              if (!noteWrap.classList.contains('hidden')) textarea.focus();
+            });
+
+            body.appendChild(row);
           });
 
-          render();
-        } catch (e) { console.error('[M1:app]', e); }
-      }
+          section.appendChild(body);
+        }
+        container.appendChild(section);
+      });
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init, { once: true });
-      } else {
-        init();
+      if (!anyVisible) {
+        container.innerHTML = `<div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"><p class="text-slate-500 dark:text-slate-400 text-sm">Nenhum tópico encontrado para os filtros atuais.</p></div>`;
       }
-    })();
+    }
+
+    function boot() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+      const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+
+      on('themeToggle', 'click', () => {
+        const nextDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light'); } catch {}
+      });
+
+      on('mobileMenuBtn', 'click', () => {
+        const btn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('mobileNav');
+        const isHidden = nav?.classList.toggle('hidden');
+        btn?.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      on('dismissNoticeBtn', 'click', () => document.getElementById('firebaseNotice')?.classList.add('hidden'));
+
+      on('googleSignInBtn', 'click', async () => {
+        if (!isFirebaseConfigured || !auth) {
+          showNotice('Preencha firebaseConfig antes de entrar com o Google.');
+          return;
+        }
+        try {
+          await signInWithPopup(auth, new GoogleAuthProvider());
+          showToast('Conectado com Google!');
+        } catch (err) {
+          showNotice(err?.code === 'auth/popup-closed-by-user' ? 'Login cancelado.' : 'Falha ao entrar com Google.');
+        }
+      });
+
+      on('signOutBtn', 'click', async () => {
+        if (!auth) return;
+        await signOut(auth);
+        showToast('Sessão encerrada. Dados locais mantidos.');
+      });
+
+      on('clearDisciplineFilterBtn', 'click', () => { currentDiscipline = 'all'; updateDashboard(); renderSyllabus(); });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput?.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn?.classList.toggle('hidden', !searchQuery);
+        renderSyllabus();
+      });
+      on('clearSearchBtn', 'click', () => {
+        if (searchInput) searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn?.classList.add('hidden');
+        renderSyllabus();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          updateFilterButtons();
+          renderSyllabus();
+        });
+      });
+
+      on('expandAllBtn', 'click', () => { SYLLABUS_DATA.forEach((s) => { state.expanded[s.id] = true; }); saveState(); renderSyllabus(); });
+      on('collapseAllBtn', 'click', () => { SYLLABUS_DATA.forEach((s) => { state.expanded[s.id] = false; }); saveState(); renderSyllabus(); });
+
+      on('exportBtn', 'click', () => {
+        const blob = new Blob([JSON.stringify({ hub: 'rfb-atrfb', module: 'M1', exportedAt: new Date().toISOString(), ...state }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `progresso-analista-tributario-mod1-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON exportado!');
+      });
+
+      on('importInput', 'change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = normalizeStateObject(JSON.parse(reader.result));
+            saveState({ immediate: true });
+            updateDashboard();
+            renderSyllabus();
+            showToast('JSON importado!');
+          } catch { showToast('Arquivo JSON inválido.'); }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      const confirmBar = document.getElementById('confirmInlineBar');
+      on('resetBtn', 'click', () => confirmBar?.classList.remove('hidden'));
+      on('cancelResetInlineBtn', 'click', () => confirmBar?.classList.add('hidden'));
+      on('confirmResetInlineBtn', 'click', () => {
+        state = { items: {}, subjectNotes: {}, expanded: state.expanded, updatedAt: new Date().toISOString() };
+        currentDiscipline = 'all';
+        saveState({ immediate: true });
+        updateDashboard();
+        renderSyllabus();
+        confirmBar?.classList.add('hidden');
+        showToast('Progresso do Módulo I resetado.');
+      });
+
+      loadLocalState();
+      updateFilterButtons();
+      updateDashboard();
+      renderSyllabus();
+      initFirebase();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
   </script>
 </body>
 </html>
