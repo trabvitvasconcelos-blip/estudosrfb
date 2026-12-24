@@ -1,1 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lei Seca &amp; Atualizações Normativas — RFB ATRFB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
+  <!-- Cabeçalho fixo com navegação das abas do hub -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Lei Seca &amp; Atualizações Normativas — RFB ATRFB
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            Edital nº 1/2026 · FGV Conhecimento · Checagem rápida de diplomas
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação do hub" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="saveStatusBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          Salvo automaticamente
+        </span>
+
+        <button id="themeToggle" type="button" title="Alternar tema claro/escuro"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"
+          class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- KPIs de acompanhamento -->
+    <section aria-label="Indicadores de Lei Seca" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total de diplomas</span>
+        <div id="kpiTotal" class="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">12</div>
+        <p id="kpiSubsSub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 de 0 sub-itens checados</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Checados (%)</span>
+        <div id="kpiCheckedPct" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0%</div>
+        <p id="kpiCheckedSub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 de 12 concluídos</p>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2">
+          <div id="kpiBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pendentes</span>
+        <div id="kpiPending" class="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">12</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Aguardando revisão ou sub-itens</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Prioridade crítica</span>
+        <div id="kpiCriticalPending" class="text-3xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0</div>
+        <p id="kpiCriticalSub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">críticos pendentes</p>
+      </div>
+    </section>
+
+    <!-- Barra de busca, filtros e ferramentas de gestão -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[240px]">
+          <input id="searchInput" type="search" placeholder="Buscar diploma, número, artigo, palavra-chave (ex.: Confia, OEA, PAD)..."
+            class="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="markAllBtn" type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-colors">
+            Marcar filtrados
+          </button>
+          <button id="unmarkAllBtn" type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            Desmarcar filtrados
+          </button>
+          <button id="exportJsonBtn" type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            Exportar JSON
+          </button>
+          <label class="cursor-pointer px-3 py-2 text-xs font-semibold rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 transition-colors">
+            Importar JSON
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="resetBtn" type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition-colors">
+            Resetar
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirmação inline para reset -->
+      <div id="confirmResetBar" class="hidden flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm">
+        <span class="font-semibold text-rose-800 dark:text-rose-200">
+          Confirmar reset de todas as marcações e anotações de Lei Seca?
+        </span>
+        <div class="flex gap-2">
+          <button id="confirmResetYes" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Sim, resetar</button>
+          <button id="confirmResetNo" type="button" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Filtros por categoria e status -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+        <div id="categoryFilters" class="flex flex-wrap gap-1.5"></div>
+        <div id="statusFilters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Lista de Diplomas -->
+    <section id="lawsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-12"></section>
+  </main>
+
+  <!-- Modal: Resumo Rápido & Armadilhas -->
+  <div id="lawModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 mb-1"></span>
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"></h2>
+          <p id="modalMeta" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button id="closeModalBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+          Fechar
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900/70 space-y-1">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">Pegadinha de Prova</h3>
+        <p id="modalTrap" class="text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed"></p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Armadilhas que mais derrubam</h3>
+        <ul id="modalPitfalls" class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed"></ul>
+      </div>
+
+      <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Sua anotação rápida</h3>
+        <p id="modalNote" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'checklist_analista_m2_theme';
+      const LEGACY_THEME_KEY = 'rfb_theme';
+      const STORAGE_KEY = 'rfb_atrfb_leiseca_v1';
+      const HUB_MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+
+      const CATEGORIES = [
+        'Todas',
+        'Novas Leis 2026',
+        'Carreira & Atribuições',
+        'Reforma Tributária & Aduaneira',
+        'Base Clássica & Contábil',
+        'Cotas & Normas do Certame',
+      ];
+
+      const STATUSES = [
+        { id: 'all', label: 'Todos' },
+        { id: 'pending', label: 'Pendentes' },
+        { id: 'done', label: 'Concluídos' },
+        { id: 'critical', label: 'Críticos' },
+      ];
+
+      const LAWS = [
+        {
+          id: 'lc-225-2026',
+          title: 'LC nº 225/2026',
+          numberDate: 'Lei Complementar nº 225/2026',
+          moduleDiscipline: 'Módulo II · Direito Tributário e Legislação Tributária',
+          category: 'Novas Leis 2026',
+          critical: true,
+          trap: 'Devedor contumaz não se confunde com simples inadimplência pontual; Confia e Sintonia exigem requisitos objetivos e não afastam o lançamento de ofício em fraude.',
+          summary: 'Código de Defesa do Contribuinte — devedor contumaz, Confia, Sintonia, segurança jurídica e boa-fé.',
+          subItems: [
+            'Critérios objetivos e garantias do devedor contumaz',
+            'Programas Confia e Sintonia (contrapartidas e incentivos)',
+            'Segurança jurídica, boa-fé e limites ao lançamento',
+          ],
+          pitfalls: [
+            'Confundir inadimplência eventual com caracterização de devedor contumaz.',
+            'Supor que adesão a programas cooperativos impede fiscalização por indício de fraude.',
+            'Ignorar a exigência de contraditório e prazos de regularização previstos na LC.',
+          ],
+        },
+        {
+          id: 'portaria-rfb-647-2026',
+          title: 'Portaria RFB nº 647/2026',
+          numberDate: 'Portaria RFB nº 647/2026',
+          moduleDiscipline: 'Módulo I · Fluência em Dados & Adm. Pública',
+          category: 'Novas Leis 2026',
+          critical: true,
+          trap: 'Sistemas de IA na RFB são de apoio: decisões administrativas com efeitos jurídicos mantêm supervisão humana e responsabilidade funcional.',
+          summary: 'Política de IA da RFB — supervisão humana, governança, sigilo legal, responsabilidade funcional.',
+          subItems: [
+            'Supervisão humana obrigatória e rastreabilidade',
+            'Governança algorítmica e prevenção a vieses',
+            'Sigilo fiscal/legal e responsabilidade funcional do agente',
+          ],
+          pitfalls: [
+            'Afirmar que triagem automatizada substitui ato motivado da autoridade competente.',
+            'Desconsiderar deveres de sigilo fiscal ao alimentar modelos ou bases externas.',
+          ],
+        },
+        {
+          id: 'decreto-13195-2026',
+          title: 'Decreto nº 13.195/2026',
+          numberDate: 'Decreto nº 13.195/2026',
+          moduleDiscipline: 'Módulo II · Legislação Tributária e Aduaneira',
+          category: 'Carreira & Atribuições',
+          critical: true,
+          trap: 'Altera o Decreto nº 6.641/2008: renomeia para Carreira Tributária e Aduaneira e detalha atribuições concorrentes/privativas do ATRFB.',
+          summary: 'Altera Decreto nº 6.641/2008 — renomeia para Carreira Tributária e Aduaneira e detalha atribuições concorrentes/privativas do ATRFB.',
+          subItems: [
+            'Nova denominação da carreira e estrutura de cargos',
+            'Atribuições concorrentes do ATRFB com o AFRFB',
+            'Limites de competência em fiscalização e controle aduaneiro',
+          ],
+          pitfalls: [
+            'Tratar o Decreto nº 6.641/2008 como revogado integralmente em vez de alterado.',
+            'Trocar competências privativas de constituição do crédito por atividades concorrentes.',
+          ],
+        },
+        {
+          id: 'lei-15367-2026',
+          title: 'Lei nº 15.367/2026',
+          numberDate: 'Lei nº 15.367/2026',
+          moduleDiscipline: 'Módulo I · Direito Administrativo & Carreira',
+          category: 'Carreira & Atribuições',
+          critical: false,
+          trap: 'Remuneração inicial de referência do ATRFB é R$ 12.735,99; atenção a parcelas indenizatórias vs. remuneratórias em questões de teto.',
+          summary: 'Remuneração e estrutura da carreira — R$ 12.735,99 ATRFB.',
+          subItems: [
+            'Tabela remuneratória e subsídio/vencimento inicial (R$ 12.735,99)',
+            'Regras de enquadramento e progressão funcional',
+          ],
+          pitfalls: [
+            'Confundir valores de ATRFB e AFRFB ou incluir vantagens transitórias no padrão inicial.',
+          ],
+        },
+        {
+          id: 'reforma-tributaria-cbs-is',
+          title: 'Reforma Tributária (CBS / IS / IPI Vinculado)',
+          numberDate: 'EC nº 132/2023 & LCs regulamentadoras',
+          moduleDiscipline: 'Módulo II · Legislação Tributária e Aduaneira',
+          category: 'Reforma Tributária & Aduaneira',
+          critical: true,
+          trap: 'Na importação, CBS e IS incidem conforme regras próprias e o IPI mantém vinculação/exceções específicas durante a transição.',
+          summary: 'Não cumulatividade, regimes, impactos aduaneiros e transição.',
+          subItems: [
+            'Não cumulatividade plena e crédito financeiro na CBS',
+            'Imposto Seletivo (IS): extrafiscalidade e hipóteses de incidência',
+            'Impactos aduaneiros, regimes especiais e cronograma de transição',
+          ],
+          pitfalls: [
+            'Assumir extinção imediata de todos os tributos anteriores sem observar o período de transição.',
+            'Ignorar particularidades do despacho aduaneiro e regimes suspensivos.',
+          ],
+        },
+        {
+          id: 'decreto-70235-1972',
+          title: 'Decreto nº 70.235/1972',
+          numberDate: 'Decreto nº 70.235/1972',
+          moduleDiscipline: 'Módulo II · Legislação Tributária (PAF)',
+          category: 'Base Clássica & Contábil',
+          critical: true,
+          trap: 'Contagem de prazos no PAF é em dias corridos (não úteis), iniciando no primeiro dia útil seguinte à ciência.',
+          summary: 'Processo Administrativo Fiscal — prazos, intimações, nulidades e competências.',
+          subItems: [
+            'Intimação pessoal, postal e eletrônica (presunção de ciência)',
+            'Impugnação (30 dias), recurso e contagem em dias corridos',
+            'Nulidades (incompetência e preterição do direito de defesa)',
+          ],
+          pitfalls: [
+            'Aplicar contagem em dias úteis do CPC ao Decreto nº 70.235/1972.',
+            'Confundir erro material ou vício sanável com nulidade absoluta.',
+          ],
+        },
+        {
+          id: 'lei-8212-1991',
+          title: 'Lei nº 8.212/1991',
+          numberDate: 'Lei nº 8.212/1991',
+          moduleDiscipline: 'Módulo II · Direito Tributário e Previdenciário',
+          category: 'Base Clássica & Contábil',
+          critical: true,
+          trap: 'Prazo decadencial/prescricional de contribuições previdenciárias é de 5 anos (Súmula Vinculante 8 do STF), não 10 anos.',
+          summary: 'Plano de Custeio da Seguridade Social — salário de contribuição, segurados, decadência/prescrição.',
+          subItems: [
+            'Salário de contribuição: parcelas integrantes vs. não integrantes',
+            'Segurados obrigatórios, empregador e retenção (11%)',
+            'Decadência e prescrição (CTN / SV 8 STF)',
+          ],
+          pitfalls: [
+            'Repetir o prazo decenal revogado da redação originária da lei.',
+            'Errar incidência sobre aviso prévio indenizado ou verbas rescisórias.',
+          ],
+        },
+        {
+          id: 'lei-6404-nbcs',
+          title: 'Lei nº 6.404/1976 & NBCs (TG 04, 16, 25, 27)',
+          numberDate: 'Lei nº 6.404/1976 · CPC/NBC TG',
+          moduleDiscipline: 'Módulo II · Contabilidade Geral',
+          category: 'Base Clássica & Contábil',
+          critical: false,
+          trap: 'Provisão (TG 25) exige obrigação presente e saída provável; passivo contingente apenas se divulga em nota (salvo se remoto).',
+          summary: 'Demonstrações, depreciação, provisões, intangíveis, reservas/JCP.',
+          subItems: [
+            'Intangível (TG 04): pesquisa (despesa) vs. desenvolvimento',
+            'Estoque (TG 16) e Ativo Imobilizado / Depreciação (TG 27)',
+            'Provisões (TG 25), reservas de lucros e JCP',
+          ],
+          pitfalls: [
+            'Capitalizar gastos de fase de pesquisa em intangível.',
+            'Confundir depreciação contábil (vida útil econômica) com aceleração fiscal.',
+          ],
+        },
+        {
+          id: 'lei-10593-8112',
+          title: 'Lei nº 10.593/2002 & Lei nº 8.112/1990',
+          numberDate: 'Leis nº 10.593/2002 e nº 8.112/1990',
+          moduleDiscipline: 'Módulo I · Direito Administrativo',
+          category: 'Carreira & Atribuições',
+          critical: false,
+          trap: 'No PAD (Lei 8.112), o excesso de prazo para conclusão não gera nulidade automática do processo.',
+          summary: 'Regime da carreira, PAD, acumulação, licenças, provimento/vacância.',
+          subItems: [
+            'Provimento, vacância, recondução, reversão e disponibilidade',
+            'Acumulação de cargos e compatibilidade de horários',
+            'Sindicância, PAD, rito sumário e penalidades',
+          ],
+          pitfalls: [
+            'Trocar reintegração (decisão judicial/adm. inválida) por recondução (servidor estável).',
+          ],
+        },
+        {
+          id: 'lgpd-lai',
+          title: 'LGPD (Lei nº 13.709/2018) & LAI (Lei nº 12.527/2011)',
+          numberDate: 'Leis nº 13.709/2018 e nº 12.527/2011',
+          moduleDiscipline: 'Módulo I · Direito Administrativo & Dados',
+          category: 'Cotas & Normas do Certame',
+          critical: false,
+          trap: 'No setor público, o tratamento de dados para políticas públicas/competência legal dispensa consentimento do titular na regra geral.',
+          summary: 'Bases legais, sigilo, transparência ativa/passiva.',
+          subItems: [
+            'Hipóteses de tratamento pelo Poder Público (art. 7º, III e art. 23 LGPD)',
+            'Transparência ativa vs. passiva e prazos da LAI',
+            'Sigilo fiscal e proteção de dados pessoais',
+          ],
+          pitfalls: [
+            'Exigir consentimento expresso do contribuinte para atividade fiscal legalmente atribuída.',
+          ],
+        },
+        {
+          id: 'lei-15142-decreto-9508',
+          title: 'Lei nº 15.142/2025 & Decreto nº 9.508/2018',
+          numberDate: 'Lei nº 15.142/2025 · Decreto nº 9.508/2018',
+          moduleDiscipline: 'Módulo I · Normas do Certame',
+          category: 'Cotas & Normas do Certame',
+          critical: false,
+          trap: 'As ações afirmativas (cotas) e procedimentos de heteroidentificação/avaliação biopsicossocial seguem regras próprias sem alterar a reserva legal.',
+          summary: 'Cotas raciais/quilombolas/indígenas, PcD e procedimentos complementares.',
+          subItems: [
+            'Percentuais e critérios de reserva de vagas (negros, quilombolas, indígenas, PcD)',
+            'Procedimentos complementares (heteroidentificação e junta médica)',
+            'Concorrência em ampla disputa quando aplicável',
+          ],
+          pitfalls: [
+            'Confundir critérios de avaliação biopsicossocial de PcD com bancas de heteroidentificação.',
+          ],
+        },
+        {
+          id: 'afc-quioto-oea-prc',
+          title: 'AFC/OMC & Convenção de Quioto Revisada / OEA / PRC',
+          numberDate: 'Acordos Internacionais Aduaneiros',
+          moduleDiscipline: 'Módulo II · Legislação Aduaneira',
+          category: 'Reforma Tributária & Aduaneira',
+          critical: true,
+          trap: 'OEA (Operador Econômico Autorizado) reduz controles físicos e agiliza desembaraço, mas não elimina fiscalização posterior baseada em risco.',
+          summary: 'Facilitação do comércio e conformidade aduaneira.',
+          subItems: [
+            'Acordo sobre Facilitação do Comércio (AFC/OMC) e gestão de riscos',
+            'Convenção de Quioto Revisada: princípios e padronização',
+            'Programa OEA, declaração antecipada e PRC',
+          ],
+          pitfalls: [
+            'Afirmar que empresa certificada OEA é imune a auditoria aduaneira ou retenção por fraude.',
+          ],
+        },
+      ];
+
+      let state = { items: {}, updatedAt: null };
+      let activeCategory = 'Todas';
+      let activeStatus = 'all';
+      let saveBadgeTimer = null;
+
+      const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__lsToast);
+        window.__lsToast = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function loadState() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          const src = raw?.leiSeca?.items || raw?.items || (typeof raw === 'object' ? raw : {});
+          state.items = src && typeof src === 'object' ? src : {};
+          state.updatedAt = raw?.updatedAt || null;
+        } catch {
+          state.items = {};
+        }
+
+        LAWS.forEach((law) => {
+          const cur = state.items[law.id] || {};
+          const subs = {};
+          if (cur.subs && typeof cur.subs === 'object') {
+            Object.entries(cur.subs).forEach(([k, v]) => { subs[String(k)] = Boolean(v); });
+          }
+          state.items[law.id] = {
+            done: Boolean(cur.done),
+            note: String(cur.note || ''),
+            subs
+          };
+        });
+      }
+
+      function syncHubPercent(doneCount, totalCount) {
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+        try {
+          const cur = JSON.parse(localStorage.getItem(HUB_MODS_KEY) || '{"mod1":0,"mod2":0}');
+          localStorage.setItem(HUB_MODS_KEY, JSON.stringify({ ...cur, leiSeca: pct }));
+        } catch {}
+      }
+
+      function saveState() {
+        state.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            section: 'lei-seca',
+            updatedAt: state.updatedAt,
+            items: state.items
+          }));
+        } catch (e) {
+          console.error('Erro ao salvar Lei Seca:', e);
+          showToast('Falha ao salvar no navegador.');
+        }
+
+        const doneCount = LAWS.filter((l) => state.items[l.id]?.done).length;
+        syncHubPercent(doneCount, LAWS.length);
+
+        const badge = document.getElementById('saveStatusBadge');
+        if (badge) {
+          badge.textContent = 'Salvo agora';
+          clearTimeout(saveBadgeTimer);
+          saveBadgeTimer = setTimeout(() => { badge.textContent = 'Salvo automaticamente'; }, 1500);
+        }
+      }
+
+      function getFilteredLaws() {
+        const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+        return LAWS.filter((law) => {
+          if (activeCategory !== 'Todas' && law.category !== activeCategory) return false;
+          const item = state.items[law.id] || { done: false, note: '' };
+          if (activeStatus === 'pending' && item.done) return false;
+          if (activeStatus === 'done' && !item.done) return false;
+          if (activeStatus === 'critical' && !law.critical) return false;
+          if (q) {
+            const hay = [
+              law.title, law.numberDate, law.moduleDiscipline, law.category,
+              law.summary, law.trap, ...law.subItems, ...law.pitfalls, item.note || ''
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderKPIs() {
+        const total = LAWS.length;
+        const doneCount = LAWS.filter((l) => state.items[l.id]?.done).length;
+        const pendingCount = total - doneCount;
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        const criticalLaws = LAWS.filter((l) => l.critical);
+        const criticalPending = criticalLaws.filter((l) => !state.items[l.id]?.done).length;
+
+        let totalSubs = 0;
+        let doneSubs = 0;
+        LAWS.forEach((l) => {
+          totalSubs += l.subItems.length;
+          const subs = state.items[l.id]?.subs || {};
+          l.subItems.forEach((_, idx) => { if (subs[String(idx)]) doneSubs++; });
+        });
+
+        document.getElementById('kpiTotal').textContent = String(total);
+        document.getElementById('kpiSubsSub').textContent = `${doneSubs} de ${totalSubs} sub-itens checados`;
+        document.getElementById('kpiCheckedPct').textContent = `${pct}%`;
+        document.getElementById('kpiCheckedSub').textContent = `${doneCount} de ${total} concluídos`;
+        document.getElementById('kpiBar').style.width = `${pct}%`;
+        document.getElementById('kpiPending').textContent = String(pendingCount);
+        document.getElementById('kpiCriticalPending').textContent = String(criticalPending);
+        document.getElementById('kpiCriticalSub').textContent = `${criticalPending} de ${criticalLaws.length} críticos pendentes`;
+
+        syncHubPercent(doneCount, total);
+      }
+
+      function renderFilterButtons() {
+        const catWrap = document.getElementById('categoryFilters');
+        catWrap.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const active = activeCategory === cat;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = cat;
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition-colors'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors';
+          btn.addEventListener('click', () => { activeCategory = cat; renderAll(); });
+          catWrap.appendChild(btn);
+        });
+
+        const stWrap = document.getElementById('statusFilters');
+        stWrap.innerHTML = '';
+        STATUSES.forEach((st) => {
+          const active = activeStatus === st.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = st.label;
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition-colors'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors';
+          btn.addEventListener('click', () => { activeStatus = st.id; renderAll(); });
+          stWrap.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        const grid = document.getElementById('lawsGrid');
+        const filtered = getFilteredLaws();
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2">
+              <p class="text-sm font-bold text-slate-800 dark:text-white">Nenhum diploma encontrado</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ajuste a busca, a categoria ou o filtro de status.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((law) => {
+          const item = state.items[law.id] || { done: false, note: '', subs: {} };
+          const subTotal = law.subItems.length;
+          const subDone = law.subItems.filter((_, idx) => Boolean(item.subs?.[String(idx)])).length;
+          const subPct = subTotal > 0 ? Math.round((subDone / subTotal) * 100) : 0;
+
+          const card = document.createElement('article');
+          card.className = `bg-white dark:bg-slate-900 rounded-2xl border p-5 shadow-sm flex flex-col justify-between gap-4 transition-colors ${
+            item.done
+              ? 'border-emerald-300 dark:border-emerald-800/80'
+              : law.critical
+                ? 'border-rose-200 dark:border-rose-900/70'
+                : 'border-slate-200 dark:border-slate-800'
+          }`;
+
+          const subHtml = law.subItems.map((sub, idx) => {
+            const checked = Boolean(item.subs?.[String(idx)]);
+            return `
+              <label class="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" data-sub-law="${escapeHtml(law.id)}" data-sub-idx="${idx}" ${checked ? 'checked' : ''}
+                  class="mt-0.5 w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+                <span class="${checked ? 'line-through opacity-70' : ''}">${escapeHtml(sub)}</span>
+              </label>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <label class="flex items-start gap-3 cursor-pointer min-w-0">
+                  <input type="checkbox" data-done-id="${escapeHtml(law.id)}" ${item.done ? 'checked' : ''}
+                    class="mt-1 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+                  <div class="min-w-0">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug ${item.done ? 'line-through opacity-75' : ''}">
+                      ${escapeHtml(law.title)}
+                    </h2>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      ${escapeHtml(law.numberDate)} · ${escapeHtml(law.moduleDiscipline)}
+                    </p>
+                  </div>
+                </label>
+
+                <button type="button" data-modal-id="${escapeHtml(law.id)}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0 transition-colors">
+                  Resumo &amp; Armadilhas
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  ${escapeHtml(law.category)}
+                </span>
+                ${law.critical
+                  ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Prioridade Crítica</span>'
+                  : ''}
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                  Pegadinha de Prova
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${escapeHtml(law.summary)}
+              </p>
+
+              <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
+                <strong class="font-bold">Atenção:</strong> ${escapeHtml(law.trap)}
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Sub-itens de Lei Seca
+                  </span>
+                  <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                    ${subDone}/${subTotal} (${subPct}%)
+                  </span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-1">
+                  <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${subPct}%"></div>
+                </div>
+                ${subHtml}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                Anotação rápida (artigos, súmulas, data de revisão)
+              </label>
+              <input type="text" data-note-id="${escapeHtml(law.id)}" value="${escapeHtml(item.note)}"
+                placeholder="Ex.: Revisar arts. 4º–9º · Súmula Vinculante 8 · 28/12"
+                class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        renderFilterButtons();
+        renderKPIs();
+        renderCards();
+      }
+
+      function openModal(lawId) {
+        const law = LAWS.find((l) => l.id === lawId);
+        if (!law) return;
+        const item = state.items[law.id] || { note: '' };
+
+        document.getElementById('modalBadge').textContent = `${law.category}${law.critical ? ' · Crítico' : ''}`;
+        document.getElementById('modalTitle').textContent = law.title;
+        document.getElementById('modalMeta').textContent = `${law.numberDate} — ${law.moduleDiscipline}`;
+        document.getElementById('modalTrap').textContent = law.trap;
+        document.getElementById('modalNote').textContent = item.note ? item.note : 'Nenhuma anotação registrada para este diploma.';
+
+        const ul = document.getElementById('modalPitfalls');
+        ul.innerHTML = law.pitfalls.map((p) => `<li>${escapeHtml(p)}</li>`).join('');
+
+        const modal = document.getElementById('lawModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function boot() {
+        const savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+        const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+
+        on('themeToggle', 'click', () => {
+          const nextDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light'); } catch {}
+        });
+
+        on('mobileMenuBtn', 'click', () => {
+          const btn = document.getElementById('mobileMenuBtn');
+          const nav = document.getElementById('mobileNav');
+          const isHidden = nav?.classList.toggle('hidden');
+          btn?.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        loadState();
+        renderAll();
+
+        on('searchInput', 'input', renderCards);
+
+        const grid = document.getElementById('lawsGrid');
+        grid?.addEventListener('change', (e) => {
+          const doneId = e.target.dataset.doneId;
+          if (doneId && state.items[doneId]) {
+            state.items[doneId].done = e.target.checked;
+            saveState();
+            renderAll();
+            return;
+          }
+          const subLaw = e.target.dataset.subLaw;
+          const subIdx = e.target.dataset.subIdx;
+          if (subLaw && subIdx !== undefined && state.items[subLaw]) {
+            state.items[subLaw].subs[String(subIdx)] = e.target.checked;
+            saveState();
+            renderKPIs();
+            renderCards();
+          }
+        });
+
+        grid?.addEventListener('input', (e) => {
+          const noteId = e.target.dataset.noteId;
+          if (noteId && state.items[noteId]) {
+            state.items[noteId].note = e.target.value;
+            saveState();
+          }
+        });
+
+        grid?.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-modal-id]');
+          if (btn) openModal(btn.dataset.modalId);
+        });
+
+        const closeModal = () => {
+          const modal = document.getElementById('lawModal');
+          modal?.classList.add('hidden');
+          modal?.classList.remove('flex');
+        };
+        on('closeModalBtn', 'click', closeModal);
+        on('lawModal', 'click', (e) => { if (e.target.id === 'lawModal') closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        on('markAllBtn', 'click', () => {
+          const filtered = getFilteredLaws();
+          filtered.forEach((l) => { state.items[l.id].done = true; });
+          saveState();
+          renderAll();
+          showToast(`${filtered.length} diploma(s) marcado(s).`);
+        });
+
+        on('unmarkAllBtn', 'click', () => {
+          const filtered = getFilteredLaws();
+          filtered.forEach((l) => { state.items[l.id].done = false; });
+          saveState();
+          renderAll();
+          showToast(`${filtered.length} diploma(s) desmarcado(s).`);
+        });
+
+        on('exportJsonBtn', 'click', () => {
+          const payload = {
+            hub: 'rfb-atrfb',
+            section: 'lei-seca',
+            storageKey: STORAGE_KEY,
+            exportedAt: new Date().toISOString(),
+            items: state.items,
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `rfb-atrfb-leiseca-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('JSON de Lei Seca exportado.');
+        });
+
+        on('importJsonInput', 'change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              const incoming = parsed?.leiSeca?.items || parsed?.items || (typeof parsed === 'object' ? parsed : null);
+              if (!incoming || typeof incoming !== 'object') throw new Error('Formato inválido');
+
+              LAWS.forEach((law) => {
+                if (incoming[law.id]) {
+                  const subs = {};
+                  Object.entries(incoming[law.id].subs || {}).forEach(([k, v]) => { subs[String(k)] = Boolean(v); });
+                  state.items[law.id] = {
+                    done: Boolean(incoming[law.id].done),
+                    note: String(incoming[law.id].note || ''),
+                    subs,
+                  };
+                }
+              });
+              saveState();
+              renderAll();
+              showToast('Dados de Lei Seca importados.');
+            } catch {
+              showToast('Arquivo JSON inválido.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        on('resetBtn', 'click', () => document.getElementById('confirmResetBar')?.classList.remove('hidden'));
+        on('confirmResetNo', 'click', () => document.getElementById('confirmResetBar')?.classList.add('hidden'));
+        on('confirmResetYes', 'click', () => {
+          state.items = {};
+          loadState();
+          saveState();
+          document.getElementById('confirmResetBar')?.classList.add('hidden');
+          renderAll();
+          showToast('Checklist de Lei Seca resetado.');
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+      else boot();
+    })();
+  </script>
+</body>
+</html>
