@@ -1,1 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist de Revisão — Analista-Tributário (Módulo II)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
+  <!-- Cabeçalho fixo com navegação do hub + Tema -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shrink-0 font-extrabold text-sm">
+          M2
+        </a>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Checklist Analista-Tributário
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Módulo II — Conhecimentos Específicos (4 disciplinas · Peso 2)
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação do hub" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" type="button" title="Alternar tema claro/escuro"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"
+          class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-2 rounded-lg bg-indigo-600 text-white">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Dashboard de Progresso + Mini Barras de Status -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Progresso Geral · Módulo II</span>
+            <span id="lastSavedBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900">
+              Salvo automaticamente
+            </span>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span id="overallPercent" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">0%</span>
+            <span id="overallCount" class="text-sm font-medium text-slate-500 dark:text-slate-400 tabular-nums">0 de 0 tópicos dominados</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs font-medium">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Não iniciado: <strong id="countNaoIniciado" class="ml-1 tabular-nums">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+            Estudando: <strong id="countEstudando" class="ml-1 tabular-nums">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+            Revisar: <strong id="countRevisar" class="ml-1 tabular-nums">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+            Dominado: <strong id="countDominado" class="ml-1 tabular-nums">0</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Barra geral segmentada por status -->
+      <div class="space-y-1.5">
+        <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+          <div id="segDominado" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+          <div id="segRevisar" class="h-full bg-amber-400 transition-all duration-300" style="width:0%"></div>
+          <div id="segEstudando" class="h-full bg-blue-500 transition-all duration-300" style="width:0%"></div>
+          <div id="segNaoIniciado" class="h-full bg-slate-300 dark:bg-slate-700 transition-all duration-300" style="width:100%"></div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>Dominado</span>
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-amber-400"></i>Revisar</span>
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-blue-500"></i>Estudando</span>
+          <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-700"></i>Não iniciado</span>
+        </div>
+      </div>
+
+      <!-- Resumo por Disciplina -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Resumo por Disciplina (clique para filtrar e rolar até a disciplina)
+          </h2>
+          <button id="clearDisciplineFilterBtn" type="button" class="hidden text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Mostrar todas as disciplinas
+          </button>
+        </div>
+        <div id="subjectCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Barra de Controles -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Buscar tópico por palavra-chave ou número (ex: NBC, 8.212, Confia, OEA)..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-900 dark:text-slate-100 placeholder-slate-400" />
+          <button id="clearSearchBtn" type="button" title="Limpar busca"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1.5 py-0.5">
+            ×
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="filterGroup">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Todos</button>
+          <button type="button" data-filter="none" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Não iniciado</button>
+          <button type="button" data-filter="studying" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Estudando</button>
+          <button type="button" data-filter="review" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Revisar</button>
+          <button type="button" data-filter="mastered" class="filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors">Dominado</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button id="expandAllBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Expandir todas</button>
+          <button id="collapseAllBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Recolher todas</button>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="exportBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors">Exportar JSON</button>
+          <label class="cursor-pointer px-3 py-1.5 text-xs font-medium rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors">
+            Importar JSON
+            <input id="importInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition-colors">Resetar progresso</button>
+        </div>
+      </div>
+
+      <div id="confirmInlineBar" class="hidden flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm">
+        <span class="font-semibold text-rose-800 dark:text-rose-200">
+          Confirmar reset de todo o progresso, status e anotações do Módulo II?
+        </span>
+        <div class="flex gap-2">
+          <button id="cancelResetInlineBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold">Cancelar</button>
+          <button id="confirmResetInlineBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Sim, resetar tudo</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="syllabusContainer" class="space-y-4 pb-16"></section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (() => {
+      const SYLLABUS_DATA = [
+        {
+          id: 'sub-1', code: '1', title: 'Contabilidade Geral', shortTitle: 'Contabilidade', metaLabel: '16q · Peso 2 · 32 pts',
+          note: 'Observação: atenção à Lei nº 6.404/1976, CPCs/NBCs TG (00, 01, 04, 16, 23, 24, 25, 27, 32, 47) e ajustes contábeis na transição da Reforma Tributária.',
+          items: [
+            { code: '1.1.', text: 'Estrutura Conceitual para Relatório Financeiro (NBC TG Estrutura Conceitual / CPC 00 R2).', level: 1 },
+            { code: '1.1.1.', text: 'Características qualitativas úteis (fundamentais e de melhoria).', level: 2 },
+            { code: '1.1.2.', text: 'Elementos das demonstrações contábeis, reconhecimento e desreconhecimento.', level: 2 },
+            { code: '1.1.3.', text: 'Bases de mensuração: custo histórico e custo corrente (valor justo, valor em uso, valor realizável).', level: 2 },
+            { code: '1.2.', text: 'Demonstrações contábeis obrigatórias (Lei nº 6.404/1976 e NBCs).', level: 1 },
+            { code: '1.2.1.', text: 'Balanço Patrimonial: ativo circulante e não circulante, passivo e patrimônio líquido.', level: 2 },
+            { code: '1.2.2.', text: 'Demonstração do Resultado do Exercício (DRE) e Demonstração do Resultado Abrangente (DRA).', level: 2 },
+            { code: '1.2.3.', text: 'Demonstração dos Fluxos de Caixa (DFC — métodos direto e indireto).', level: 2 },
+            { code: '1.2.4.', text: 'Demonstração das Mutações do Patrimônio Líquido (DMPL) e notas explicativas.', level: 2 },
+            { code: '1.3.', text: 'Políticas contábeis, mudança de estimativa, retificação de erro (NBC TG 23) e eventos subsequentes (NBC TG 24).', level: 1 },
+            { code: '1.4.', text: 'Caixa, equivalentes de caixa, aplicações financeiras, créditos e perdas estimadas (PCLD).', level: 1 },
+            { code: '1.5.', text: 'Estoques (NBC TG 16): mensuração, critérios de avaliação e valor realizável líquido.', level: 1 },
+            { code: '1.6.', text: 'Ativo Imobilizado (NBC TG 27): depreciação, exaustão, amortização, vida útil e baixas.', level: 1 },
+            { code: '1.7.', text: 'Ativo Intangível (NBC TG 04): pesquisa vs. desenvolvimento e goodwill.', level: 1 },
+            { code: '1.8.', text: 'Redução ao valor recuperável de ativos (Teste de Impairment — NBC TG 01).', level: 1 },
+            { code: '1.9.', text: 'Provisões, passivos contingentes e ativos contingentes (NBC TG 25).', level: 1 },
+            { code: '1.10.', text: 'Patrimônio Líquido: capital social, reservas de capital e de lucros, ações em tesouraria, dividendos e JCP.', level: 1 },
+            { code: '1.11.', text: 'Receitas de contratos com clientes (NBC TG 47) e tributos sobre o lucro (NBC TG 32).', level: 1 },
+            { code: '1.12.', text: 'Operações com mercadorias e serviços e análise econômico-financeira de balanços.', level: 1 }
+          ]
+        },
+        {
+          id: 'sub-2', code: '2', title: 'Direito Tributário e Previdenciário', shortTitle: 'Trib. e Previd.', metaLabel: '20q · Peso 2 · 40 pts',
+          note: 'Observação: eixo base da prova discursiva (30 pts, corte de 50%). Priorize CTN, EC nº 132/2023, LC nº 225/2026, Lei nº 8.212/1991 e súmulas vinculantes.',
+          items: [
+            { code: '2.1.', text: 'Sistema Tributário Nacional: competência tributária, espécies tributárias e capacidade ativa.', level: 1 },
+            { code: '2.2.', text: 'Limitações constitucionais ao poder de tributar: legalidade, anterioridade, irretroatividade, isonomia e confisco.', level: 1 },
+            { code: '2.3.', text: 'Imunidades tributárias: recíproca, templos, partidos, entidades educacionais/assistenciais, livros e fonogramas.', level: 1 },
+            { code: '2.4.', text: 'Reforma Tributária (EC nº 132/2023): CBS, IBS, Imposto Seletivo (IS), cashback e transição.', level: 1 },
+            { code: '2.5.', text: 'Legislação tributária (CTN): fontes, vigência, aplicação, interpretação e integração.', level: 1 },
+            { code: '2.6.', text: 'Obrigação tributária principal e acessória, fato gerador e sujeição passiva.', level: 1 },
+            { code: '2.7.', text: 'Responsabilidade tributária: sucessores, terceiros, infrações e denúncia espontânea (art. 138).', level: 1 },
+            { code: '2.8.', text: 'Crédito tributário: constituição, modalidades de lançamento, revisão e arbitramento.', level: 1 },
+            { code: '2.9.', text: 'Suspensão, extinção e exclusão do crédito: parcelamento, compensação, decadência, prescrição, isenção e anistia.', level: 1 },
+            { code: '2.10.', text: 'Garantias, privilégios do crédito, sigilo fiscal e dívida ativa.', level: 1 },
+            { code: '2.11.', text: 'Seguridade Social: princípios constitucionais, organização e financiamento tripartite.', level: 1 },
+            { code: '2.12.', text: 'Lei nº 8.212/1991: segurados obrigatórios e facultativos, matrícula e obrigações acessórias.', level: 1 },
+            { code: '2.13.', text: 'Salário de contribuição: limites, verbas integrantes e não integrantes, retenção (11%) e solidariedade.', level: 1 },
+            { code: '2.14.', text: 'Contribuições sociais das empresas, RAT/FAP, terceiros e decadência/prescrição (Súmula Vinculante 8).', level: 1 }
+          ]
+        },
+        {
+          id: 'sub-3', code: '3', title: 'Legislação Tributária', shortTitle: 'Leg. Tributária', metaLabel: '22q · Peso 2 · 44 pts',
+          note: 'Observação: atenção redobrada à LC nº 225/2026 (Código de Defesa do Contribuinte), Decreto nº 70.235/1972 (PAF) e Decreto nº 13.195/2026.',
+          items: [
+            { code: '3.1.', text: 'IRPJ, IRRF e CSLL: lucro real, presumido, arbitrado, compensação de prejuízos e retenções.', level: 1 },
+            { code: '3.2.', text: 'PIS/PASEP e COFINS: regimes cumulativo e não cumulativo, créditos, alíquotas diferenciadas e regimes especiais.', level: 1 },
+            { code: '3.3.', text: 'IPI, IOF, ITR e contribuições de intervenção no domínio econômico (CIDE).', level: 1 },
+            { code: '3.4.', text: 'CBS e Imposto Seletivo (IS) na legislação federal: apuração, regimes favorecidos e transição.', level: 1 },
+            { code: '3.5.', text: 'LC nº 225/2026: devedor contumaz, programas Confia e Sintonia, garantias e segurança jurídica.', level: 1 },
+            { code: '3.6.', text: 'Decreto nº 70.235/1972 (PAF): intimações, prazos em dias corridos, impugnação, recurso e nulidades.', level: 1 },
+            { code: '3.7.', text: 'Consulta fiscal, transação tributária, parcelamentos especiais e autorregularização.', level: 1 },
+            { code: '3.8.', text: 'Decreto nº 13.195/2026 (altera Decreto nº 6.641/2008): carreira e atribuições do ATRFB.', level: 1 }
+          ]
+        },
+        {
+          id: 'sub-4', code: '4', title: 'Legislação Aduaneira', shortTitle: 'Leg. Aduaneira', metaLabel: '22q · Peso 2 · 44 pts',
+          note: 'Observação: combine Regulamento Aduaneiro (Decreto nº 6.759/2009) com OEA, PRC, AFC/OMC, Quioto Revisada e impactos aduaneiros da CBS/IS.',
+          items: [
+            { code: '4.1.', text: 'Regulamento Aduaneiro (Decreto nº 6.759/2009): território aduaneiro, zona primária e secundária e recintos alfandegados.', level: 1 },
+            { code: '4.2.', text: 'Imposto de Importação (II) e Imposto de Exportação (IE): fato gerador, base de cálculo, alíquotas e valor aduaneiro.', level: 1 },
+            { code: '4.3.', text: 'NCM, Sistema Harmonizado (SH), regras gerais de interpretação e regras de origem.', level: 1 },
+            { code: '4.4.', text: 'Impactos aduaneiros da Reforma Tributária: CBS, IS e tratamento de operações de comércio exterior.', level: 1 },
+            { code: '4.5.', text: 'Despacho aduaneiro: manifesto, declaração de importação/exportação, conferência e canais de parametrização.', level: 1 },
+            { code: '4.6.', text: 'Regimes aduaneiros especiais e áreas especiais: drawback, admissão/exportação temporária, entreposto, ZFM e RECOF.', level: 1 },
+            { code: '4.7.', text: 'Acordos internacionais e conformidade: AFC/OMC, Convenção de Quioto Revisada, OEA e PRC.', level: 1 },
+            { code: '4.8.', text: 'Infrações e penalidades aduaneiras: multa, perdimento, abandono e processo administrativo aduaneiro.', level: 1 }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = 'checklist_analista_m2_v1';
+      const THEME_KEY = 'checklist_analista_m2_theme';
+      const LEGACY_THEME_KEY = 'rfb_theme';
+      const HUB_MODS_KEY = 'rfb_atrfb_hub_mods_v1';
+
+      const STATUS_ORDER = ['none', 'studying', 'review', 'mastered'];
+      const STATUS_META = {
+        none:     { label: 'Não iniciado', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700' },
+        studying: { label: 'Estudando',    cls: 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border-blue-200 dark:border-blue-800' },
+        review:   { label: 'Revisar',      cls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
+        mastered: { label: 'Dominado',     cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' }
+      };
+
+      const LEGACY_STATUS_MAP = { nao_iniciado: 'none', estudando: 'studying', revisar: 'review', dominado: 'mastered' };
+
+      let state = { items: {}, subjectNotes: {}, expanded: {}, updatedAt: null };
+      let currentFilter = 'all';
+      let currentDiscipline = 'all';
+      let searchQuery = '';
+      let saveBadgeTimer = null;
+
+      const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+
+      function normalizeStatus(rawStatus, done) {
+        if (STATUS_ORDER.includes(rawStatus)) return rawStatus;
+        if (LEGACY_STATUS_MAP[rawStatus]) return LEGACY_STATUS_MAP[rawStatus];
+        return done ? 'mastered' : 'none';
+      }
+
+      function normalizeStateObject(raw) {
+        const src = raw?.modulo2 || raw || {};
+        const normalizedItems = {};
+        Object.entries(src.items || {}).forEach(([code, val]) => {
+          const status = normalizeStatus(val?.status, Boolean(val?.done));
+          normalizedItems[code] = { done: status === 'mastered' || Boolean(val?.done), status, note: String(val?.note || '') };
+        });
+        const expanded = (src.expanded && Object.keys(src.expanded).length > 0)
+          ? src.expanded
+          : Object.fromEntries(SYLLABUS_DATA.map((s, i) => [s.id, i === 0]));
+        return {
+          items: normalizedItems,
+          subjectNotes: src.subjectNotes && typeof src.subjectNotes === 'object' ? src.subjectNotes : {},
+          expanded,
+          updatedAt: src.updatedAt || null
+        };
+      }
+
+      function getItemState(code) {
+        return state.items[code] || { done: false, status: 'none', note: '' };
+      }
+
+      function countStatuses(itemsList) {
+        const counts = { none: 0, studying: 0, review: 0, mastered: 0 };
+        itemsList.forEach((item) => {
+          const st = getItemState(item.code);
+          counts[normalizeStatus(st.status, st.done)]++;
+        });
+        return counts;
+      }
+
+      function renderMiniStatusBar(counts, total, heightClass = 'h-1.5') {
+        const pct = (n) => total > 0 ? (n / total) * 100 : 0;
+        return `
+          <div class="w-full ${heightClass} bg-slate-200/80 dark:bg-slate-700/80 rounded-full overflow-hidden flex" title="Dominado: ${counts.mastered} · Revisar: ${counts.review} · Estudando: ${counts.studying} · Não iniciado: ${counts.none}">
+            <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${pct(counts.mastered)}%"></div>
+            <div class="h-full bg-amber-400 transition-all duration-300" style="width:${pct(counts.review)}%"></div>
+            <div class="h-full bg-blue-500 transition-all duration-300" style="width:${pct(counts.studying)}%"></div>
+          </div>
+        `;
+      }
+
+      function syncHubPercent(masteredCount, totalCount) {
+        const pct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+        try {
+          const cur = JSON.parse(localStorage.getItem(HUB_MODS_KEY) || '{"mod1":0,"mod2":0}');
+          localStorage.setItem(HUB_MODS_KEY, JSON.stringify({ ...cur, mod2: pct }));
+        } catch {}
+      }
+
+      function persistUiState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            module: 'M2',
+            updatedAt: state.updatedAt,
+            items: state.items,
+            subjectNotes: state.subjectNotes,
+            expanded: state.expanded
+          }));
+        } catch (e) { console.error('Erro ao salvar UI do Módulo II:', e); }
+      }
+
+      function saveState() {
+        state.updatedAt = new Date().toISOString();
+        persistUiState();
+        const allItems = SYLLABUS_DATA.flatMap((s) => s.items);
+        const counts = countStatuses(allItems);
+        syncHubPercent(counts.mastered, allItems.length);
+
+        const badge = document.getElementById('lastSavedBadge');
+        if (badge) {
+          badge.textContent = 'Salvo agora';
+          clearTimeout(saveBadgeTimer);
+          saveBadgeTimer = setTimeout(() => { badge.textContent = 'Salvo automaticamente'; }, 1500);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            state = normalizeStateObject(JSON.parse(raw));
+            return;
+          }
+        } catch (e) { console.error('Erro ao carregar progresso do Módulo II:', e); }
+        SYLLABUS_DATA.forEach((s, i) => { state.expanded[s.id] = i === 0; });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__m2Toast);
+        window.__m2Toast = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function updateDashboard() {
+        const allItems = SYLLABUS_DATA.flatMap((s) => s.items);
+        const totalCounts = countStatuses(allItems);
+        const total = allItems.length;
+        const pct = (n) => total > 0 ? Math.round((n / total) * 100) : 0;
+
+        document.getElementById('overallPercent').textContent = `${pct(totalCounts.mastered)}%`;
+        document.getElementById('overallCount').textContent = `${totalCounts.mastered} de ${total} tópicos dominados`;
+        document.getElementById('countNaoIniciado').textContent = totalCounts.none;
+        document.getElementById('countEstudando').textContent = totalCounts.studying;
+        document.getElementById('countRevisar').textContent = totalCounts.review;
+        document.getElementById('countDominado').textContent = totalCounts.mastered;
+
+        const share = (n) => total > 0 ? (n / total) * 100 : 0;
+        document.getElementById('segDominado').style.width = `${share(totalCounts.mastered)}%`;
+        document.getElementById('segRevisar').style.width = `${share(totalCounts.review)}%`;
+        document.getElementById('segEstudando').style.width = `${share(totalCounts.studying)}%`;
+        document.getElementById('segNaoIniciado').style.width = `${share(totalCounts.none)}%`;
+
+        const cards = document.getElementById('subjectCards');
+        cards.innerHTML = '';
+
+        SYLLABUS_DATA.forEach((sub) => {
+          const subTotal = sub.items.length;
+          const c = countStatuses(sub.items);
+          const subPct = subTotal > 0 ? Math.round((c.mastered / subTotal) * 100) : 0;
+          const isSelected = currentDiscipline === sub.id;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left p-3.5 rounded-xl border transition-all group space-y-2 ${
+            isSelected
+              ? 'border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/50 ring-2 ring-indigo-500/30'
+              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">${sub.code}. ${sub.shortTitle}</span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 tabular-nums">${subPct}%</span>
+            </div>
+            ${renderMiniStatusBar(c, subTotal, 'h-2')}
+            <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+              <span>${c.mastered}/${subTotal} dom. · ${c.review} rev. · ${c.studying} est.</span>
+              <span>${sub.metaLabel.split(' · ')[0]}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            currentDiscipline = currentDiscipline === sub.id ? 'all' : sub.id;
+            state.expanded[sub.id] = true;
+            persistUiState();
+            updateDashboard();
+            renderSyllabus();
+            document.getElementById(sub.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          cards.appendChild(btn);
+        });
+
+        document.getElementById('clearDisciplineFilterBtn')?.classList.toggle('hidden', currentDiscipline === 'all');
+        syncHubPercent(totalCounts.mastered, total);
+      }
+
+      function updateFilterButtons() {
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          const active = btn.dataset.filter === currentFilter;
+          btn.className = active
+            ? 'filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors bg-indigo-600 text-white shadow-sm'
+            : 'filter-btn px-3 py-2 text-xs font-semibold rounded-xl transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+        });
+      }
+
+      function itemMatchesFilter(item) {
+        const st = getItemState(item.code);
+        const norm = normalizeStatus(st.status, st.done);
+        if (currentFilter !== 'all' && norm !== currentFilter) return false;
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.trim().toLowerCase();
+          if (!`${item.code} ${item.text} ${st.note || ''}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      }
+
+      function renderSyllabus() {
+        const container = document.getElementById('syllabusContainer');
+        container.innerHTML = '';
+        let anyVisible = false;
+
+        SYLLABUS_DATA.forEach((sub) => {
+          if (currentDiscipline !== 'all' && sub.id !== currentDiscipline) return;
+          const visibleItems = sub.items.filter(itemMatchesFilter);
+          if (!visibleItems.length && (searchQuery.trim() !== '' || currentFilter !== 'all')) return;
+          anyVisible = true;
+
+          const c = countStatuses(sub.items);
+          const subTotal = sub.items.length;
+          const subPct = subTotal > 0 ? Math.round((c.mastered / subTotal) * 100) : 0;
+          const isOpen = searchQuery.trim() !== '' ? true : Boolean(state.expanded[sub.id]);
+
+          const section = document.createElement('article');
+          section.id = sub.id;
+          section.className = 'scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden';
+
+          const header = document.createElement('button');
+          header.type = 'button';
+          header.className = 'w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left';
+          header.innerHTML = `
+            <div class="min-w-0 flex-1 space-y-2">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${sub.code}</span>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${sub.title}</h2>
+                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">${c.mastered}/${subTotal} (${subPct}%)</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sub.metaLabel}</span>
+              </div>
+              <div class="max-w-md space-y-1">
+                ${renderMiniStatusBar(c, subTotal, 'h-2')}
+                <div class="flex flex-wrap gap-3 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  <span>Não iniciado: ${c.none}</span>
+                  <span class="text-blue-600 dark:text-blue-400">Estudando: ${c.studying}</span>
+                  <span class="text-amber-600 dark:text-amber-400">Revisar: ${c.review}</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">Dominado: ${c.mastered}</span>
+                </div>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          `;
+          header.addEventListener('click', () => {
+            state.expanded[sub.id] = !state.expanded[sub.id];
+            persistUiState();
+            renderSyllabus();
+          });
+          section.appendChild(header);
+
+          if (isOpen) {
+            const body = document.createElement('div');
+            body.className = 'border-t border-slate-100 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80';
+
+            if (sub.note) {
+              const noteBox = document.createElement('div');
+              noteBox.className = 'px-5 py-3 bg-amber-50/70 dark:bg-amber-950/20 text-xs text-amber-800 dark:text-amber-300 leading-relaxed';
+              noteBox.innerHTML = `<strong class="font-semibold">Nota do edital:</strong> ${sub.note.replace('Observação: ', '')}`;
+              body.appendChild(noteBox);
+            }
+
+            const subNoteWrap = document.createElement('div');
+            subNoteWrap.className = 'px-5 py-3 bg-slate-50/60 dark:bg-slate-800/30';
+            const subNoteVal = state.subjectNotes[sub.id] || '';
+            subNoteWrap.innerHTML = `
+              <details ${subNoteVal ? 'open' : ''}>
+                <summary class="cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 select-none">
+                  Anotações gerais / links de ${sub.shortTitle} ${subNoteVal ? '• (contém nota)' : ''}
+                </summary>
+                <textarea rows="2" placeholder="Adicione links de PDFs, cadernos de questões ou observações..."
+                  class="mt-2 w-full rounded-xl p-2.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100">${subNoteVal}</textarea>
+              </details>
+            `;
+            subNoteWrap.querySelector('textarea').addEventListener('input', (e) => {
+              state.subjectNotes[sub.id] = e.target.value;
+              saveState();
+            });
+            body.appendChild(subNoteWrap);
+
+            visibleItems.forEach((item) => {
+              const st = getItemState(item.code);
+              const norm = normalizeStatus(st.status, st.done);
+              const meta = STATUS_META[norm];
+              const isMastered = norm === 'mastered';
+
+              const row = document.createElement('div');
+              row.className = `${item.level === 2 ? 'pl-8 sm:pl-11' : 'pl-4 sm:pl-5'} pr-4 sm:pr-5 py-3 flex flex-col gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors`;
+
+              const topLine = document.createElement('div');
+              topLine.className = 'flex items-start gap-3 justify-between flex-wrap sm:flex-nowrap';
+
+              const label = document.createElement('label');
+              label.className = 'flex items-start gap-3 cursor-pointer flex-1 min-w-0';
+              const checkbox = document.createElement('input');
+              checkbox.type = 'checkbox';
+              checkbox.checked = isMastered;
+              checkbox.className = 'mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer';
+              checkbox.addEventListener('change', () => {
+                const nextStatus = checkbox.checked ? 'mastered' : 'none';
+                state.items[item.code] = { ...getItemState(item.code), status: nextStatus, done: checkbox.checked };
+                saveState();
+                updateDashboard();
+                renderSyllabus();
+              });
+
+              const textSpan = document.createElement('span');
+              textSpan.className = `text-sm leading-snug ${item.level === 1 ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-200'} ${isMastered ? 'line-through text-slate-400 dark:text-slate-500' : ''}`;
+              textSpan.innerHTML = `<span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 mr-1.5">${item.code}</span>${item.text}`;
+              label.append(checkbox, textSpan);
+
+              const controls = document.createElement('div');
+              controls.className = 'flex items-center gap-1.5 shrink-0';
+
+              const statusBtn = document.createElement('button');
+              statusBtn.type = 'button';
+              statusBtn.title = 'Clique para alternar o status';
+              statusBtn.className = `px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-all whitespace-nowrap ${meta.cls}`;
+              statusBtn.textContent = meta.label;
+              statusBtn.addEventListener('click', () => {
+                const nextStatus = STATUS_ORDER[(STATUS_ORDER.indexOf(norm) + 1) % STATUS_ORDER.length];
+                state.items[item.code] = { ...getItemState(item.code), status: nextStatus, done: nextStatus === 'mastered' };
+                saveState();
+                updateDashboard();
+                renderSyllabus();
+              });
+
+              const noteBtn = document.createElement('button');
+              noteBtn.type = 'button';
+              noteBtn.title = 'Anotação do item';
+              noteBtn.className = `p-1.5 rounded-lg border transition-colors ${st.note ? 'bg-indigo-50 text-indigo-600 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' : 'text-slate-400 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+              noteBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`;
+
+              controls.append(statusBtn, noteBtn);
+              topLine.append(label, controls);
+              row.appendChild(topLine);
+
+              const noteWrap = document.createElement('div');
+              noteWrap.className = st.note ? 'pl-7' : 'pl-7 hidden';
+              const textarea = document.createElement('textarea');
+              textarea.rows = 2;
+              textarea.placeholder = `Anotação rápida ou link para ${item.code}`;
+              textarea.value = st.note || '';
+              textarea.className = 'w-full rounded-xl p-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100';
+              textarea.addEventListener('input', (e) => {
+                state.items[item.code] = { ...getItemState(item.code), note: e.target.value };
+                saveState();
+              });
+              noteWrap.appendChild(textarea);
+              row.appendChild(noteWrap);
+
+              noteBtn.addEventListener('click', () => {
+                noteWrap.classList.toggle('hidden');
+                if (!noteWrap.classList.contains('hidden')) textarea.focus();
+              });
+
+              body.appendChild(row);
+            });
+
+            section.appendChild(body);
+          }
+          container.appendChild(section);
+        });
+
+        if (!anyVisible) {
+          container.innerHTML = `<div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"><p class="text-slate-500 dark:text-slate-400 text-sm">Nenhum tópico encontrado para os filtros atuais.</p></div>`;
+        }
+      }
+
+      function boot() {
+        const savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || localStorage.getItem('rfb_atrfb_theme');
+        const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+
+        on('themeToggle', 'click', () => {
+          const nextDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light'); } catch {}
+        });
+
+        on('mobileMenuBtn', 'click', () => {
+          const btn = document.getElementById('mobileMenuBtn');
+          const nav = document.getElementById('mobileNav');
+          const isHidden = nav?.classList.toggle('hidden');
+          btn?.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        on('clearDisciplineFilterBtn', 'click', () => { currentDiscipline = 'all'; updateDashboard(); renderSyllabus(); });
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput?.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          clearSearchBtn?.classList.toggle('hidden', !searchQuery);
+          renderSyllabus();
+        });
+        on('clearSearchBtn', 'click', () => {
+          if (searchInput) searchInput.value = '';
+          searchQuery = '';
+          clearSearchBtn?.classList.add('hidden');
+          renderSyllabus();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentFilter = btn.dataset.filter;
+            updateFilterButtons();
+            renderSyllabus();
+          });
+        });
+
+        on('expandAllBtn', 'click', () => { SYLLABUS_DATA.forEach((s) => { state.expanded[s.id] = true; }); persistUiState(); renderSyllabus(); });
+        on('collapseAllBtn', 'click', () => { SYLLABUS_DATA.forEach((s) => { state.expanded[s.id] = false; }); persistUiState(); renderSyllabus(); });
+
+        on('exportBtn', 'click', () => {
+          const blob = new Blob([JSON.stringify({
+            hub: 'rfb-atrfb',
+            module: 'M2',
+            storageKey: STORAGE_KEY,
+            exportedAt: new Date().toISOString(),
+            ...state
+          }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `progresso-analista-tributario-mod2-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Progresso do Módulo II exportado em JSON!');
+        });
+
+        on('importInput', 'change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              state = normalizeStateObject(JSON.parse(reader.result));
+              saveState();
+              updateDashboard();
+              renderSyllabus();
+              showToast('Progresso do Módulo II importado com sucesso!');
+            } catch { showToast('Arquivo JSON inválido.'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        const confirmBar = document.getElementById('confirmInlineBar');
+        on('resetBtn', 'click', () => confirmBar?.classList.remove('hidden'));
+        on('cancelResetInlineBtn', 'click', () => confirmBar?.classList.add('hidden'));
+        on('confirmResetInlineBtn', 'click', () => {
+          state = { items: {}, subjectNotes: {}, expanded: state.expanded, updatedAt: new Date().toISOString() };
+          currentDiscipline = 'all';
+          saveState();
+          updateDashboard();
+          renderSyllabus();
+          confirmBar?.classList.add('hidden');
+          showToast('Progresso do Módulo II resetado.');
+        });
+
+        loadState();
+        updateFilterButtons();
+        updateDashboard();
+        renderSyllabus();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+      else boot();
+    })();
+  </script>
+</body>
+</html>
