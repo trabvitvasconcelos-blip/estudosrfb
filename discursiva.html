@@ -1,1 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Discursiva — ATRFB | RFB Edital nº 1/2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
+  <!-- Cabeçalho fixo com navegação do hub -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </a>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
+              Painel de Discursiva — ATRFB
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              1 questão · 20–30 linhas · 30/250 pts · corte 50% = 15,0 pts
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            FGV Edital nº 1/2026 · Treino, anexos, dicionário de conceitos e gerador de temas
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação do hub" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span id="saveBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          Salvo automaticamente
+        </span>
+        <button id="exportBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          Exportar JSON
+        </button>
+        <label class="cursor-pointer px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-colors">
+          Importar JSON
+          <input id="importInput" type="file" accept="application/json" class="hidden" />
+        </label>
+        <button id="resetBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition-colors">
+          Resetar
+        </button>
+        <button id="themeToggle" type="button" title="Alternar tema claro/escuro" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav" class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Confirmação inline para Resetar -->
+    <div id="confirmResetBar" class="hidden flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm">
+      <span class="font-semibold text-rose-800 dark:text-rose-200">
+        Confirmar exclusão de treinos, anexos, dicionário e temas salvos neste navegador?
+      </span>
+      <div class="flex gap-2">
+        <button id="confirmResetYes" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Sim, resetar</button>
+        <button id="confirmResetNo" type="button" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- KPIs de Resumo -->
+    <section aria-label="Resumo de desempenho" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Redações treinadas</span>
+        <div id="statCount" class="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Meta sugerida: 12 treinos até a prova</p>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2">
+          <div id="goalBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Média das notas</span>
+        <div id="statAvgScore" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">—</div>
+        <p id="statAvgPct" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0,0% de 30,0 pts (corte 50%)</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tempo médio de escrita</span>
+        <div id="statAvgTime" class="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">—</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Referência de treino: 45–60 min</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Taxa de aprovação</span>
+        <div id="statPassRate" class="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">—</div>
+        <p id="statPassDetail" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 de 0 com nota ≥ 15,0 pts</p>
+      </div>
+    </section>
+
+    <!-- Abas principais do Painel de Discursiva -->
+    <div class="flex flex-wrap gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm" role="tablist">
+      <button type="button" data-tab="treinos" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">Treinos &amp; Anexos</button>
+      <button type="button" data-tab="dicionario" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Dicionário de Conceitos</button>
+      <button type="button" data-tab="temas" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Gerador &amp; Pesquisa de Temas</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 1: TREINOS, ANEXOS E TABELA                                       -->
+    <!-- ===================================================================== -->
+    <div id="tab-treinos" class="space-y-6">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="essayForm" class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Registro Rápido</span>
+              <h2 id="formTitle" class="text-xl font-bold text-slate-900 dark:text-white">Registrar treino de discursiva</h2>
+            </div>
+            <button id="cancelEditBtn" type="button" class="hidden px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              Cancelar edição
+            </button>
+          </div>
+
+          <input id="editId" type="hidden" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="dateInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Data</label>
+              <input id="dateInput" type="date" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="axisSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Eixo temático</label>
+              <select id="axisSelect" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="Direito Tributário">Direito Tributário</option>
+                <option value="Direito Previdenciário">Direito Previdenciário</option>
+                <option value="Integrado / Custeio">Integrado / Custeio</option>
+                <option value="Reforma Tributária / LC 225/2026">Reforma Tributária / LC 225/2026</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="topicInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Tema / Enunciado</label>
+            <input id="topicInput" type="text" required placeholder="Ex.: Responsabilidade tributária de terceiros e decadência no CTN"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <div>
+                <label for="timeInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Tempo de escrita (min)</label>
+                <input id="timeInput" type="number" min="1" max="300" step="1" value="50" required class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="linesInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Quantidade de linhas</label>
+                <input id="linesInput" type="number" min="0" max="60" value="26" required class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="scoreInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Nota do espelho (0–30)</label>
+                <input id="scoreInput" type="number" min="0" max="30" step="0.5" value="18.0" required class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="linesAlert" class="px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Dentro do limite (20–30 linhas)</span>
+              <span id="scoreBadge" class="px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Aprovado (≥ 15,0 pts)</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-semibold text-slate-600 dark:text-slate-300">Cronômetro de redação:</span>
+                <span id="writerClock" class="font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">00:00</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button id="writerToggleBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Iniciar</button>
+                <button id="writerApplyBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Aplicar min</button>
+                <button id="writerResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline">Zerar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold text-slate-700 dark:text-slate-200">Erros recorrentes (clique para marcar)</span>
+            <div id="errorChips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <label for="notesInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Observação livre / espelho</label>
+            <input id="notesInput" type="text" placeholder="Ex.: Esqueci de citar o art. 173, I do CTN e perdi 1,5 pt na conclusão."
+              class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3.5">
+            <summary class="cursor-pointer text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
+              Rascunho / Texto ou pontos-chave (opcional)
+            </summary>
+            <textarea id="draftInput" rows="5" placeholder="Cole seu texto de 20–30 linhas ou os tópicos do espelho para consulta futura..."
+              class="mt-3 w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </details>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors">
+              Salvar treino
+            </button>
+          </div>
+        </form>
+
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Diagnóstico</span>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Top erros recorrentes</h2>
+            </div>
+            <div id="topErrorsList" class="space-y-3 text-xs"></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Estrutura sugerida (20–30 linhas)</h2>
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li><strong class="text-slate-900 dark:text-white">1. Introdução (3–5 linhas):</strong> delimite o instituto e a tese central.</li>
+              <li><strong class="text-slate-900 dark:text-white">2. Desenvolvimento (15–20 linhas):</strong> responda cada comando com lei seca, súmulas e LC 225/2026.</li>
+              <li><strong class="text-slate-900 dark:text-white">3. Conclusão (3–5 linhas):</strong> feche o desfecho sem argumento novo.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900/70 space-y-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">Lembretes do Edital (Prova)</h2>
+            <ul class="space-y-1.5 text-xs text-amber-900/90 dark:text-amber-100/85">
+              <li>• <strong>Sem assinatura, rubrica ou marca</strong> na folha definitiva.</li>
+              <li>• <strong>Caneta azul ou preta transparente</strong>; sem consulta.</li>
+              <li>• Intervalo obrigatório: <strong>20 a 30 linhas</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção de Anexos de Redações Treinadas -->
+      <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Arquivo de Treinos</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Anexos das redações treinadas</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Anexe PDFs, fotos/scans da folha pautada, DOCX ou TXT. Salvo localmente no navegador (recomendado até ~2 MB por arquivo).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="attachEssaySelect" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="">Sem vínculo com treino específico</option>
+            </select>
+            <label class="cursor-pointer px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+              Anexar arquivos
+              <input id="attachmentInput" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.webp" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div id="attachmentsList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- Tabela de Treinos -->
+      <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Treinos registrados</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Clique em "Espelho" para ler o rascunho ou em "Editar" para atualizar.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filterAxis" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="all">Todos os eixos</option>
+              <option value="Direito Tributário">Direito Tributário</option>
+              <option value="Direito Previdenciário">Direito Previdenciário</option>
+              <option value="Integrado / Custeio">Integrado / Custeio</option>
+              <option value="Reforma Tributária / LC 225/2026">Reforma Tributária / LC 225/2026</option>
+            </select>
+            <select id="filterStatus" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="all">Todos os status</option>
+              <option value="pass">Aprovado (≥ 15,0)</option>
+              <option value="fail">Abaixo do corte (&lt; 15,0)</option>
+            </select>
+            <input id="searchInput" type="search" placeholder="Buscar tema ou erro..." class="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-52 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 pr-3">Data</th>
+                <th class="py-2.5 px-3">Eixo / Tema</th>
+                <th class="py-2.5 px-3 text-center">Tempo</th>
+                <th class="py-2.5 px-3 text-center">Linhas</th>
+                <th class="py-2.5 px-3 text-center">Nota</th>
+                <th class="py-2.5 px-3">Erros</th>
+                <th class="py-2.5 pl-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="essaysBody" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 2: DICIONÁRIO DE CONCEITOS                                      -->
+    <!-- ===================================================================== -->
+    <div id="tab-dicionario" class="hidden space-y-6">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="dictForm" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Glossário Jurídico</span>
+            <h2 id="dictFormTitle" class="text-lg font-bold text-slate-900 dark:text-white">Novo conceito</h2>
+          </div>
+          <input id="dictEditId" type="hidden" />
+          <div>
+            <label for="dictTerm" class="block text-xs font-semibold mb-1">Conceito / Instituto</label>
+            <input id="dictTerm" type="text" required placeholder="Ex.: Devedor contumaz (LC 225/2026)" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label for="dictAxis" class="block text-xs font-semibold mb-1">Eixo</label>
+            <select id="dictAxis" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="Direito Tributário">Direito Tributário</option>
+              <option value="Direito Previdenciário">Direito Previdenciário</option>
+              <option value="Integrado / Custeio">Integrado / Custeio</option>
+              <option value="Reforma Tributária / LC 225/2026">Reforma Tributária / LC 225/2026</option>
+            </select>
+          </div>
+          <div>
+            <label for="dictBase" class="block text-xs font-semibold mb-1">Fundamento legal / Súmula</label>
+            <input id="dictBase" type="text" placeholder="Ex.: LC 225/2026 · SV 8 STF · Art. 173, I CTN" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label for="dictDef" class="block text-xs font-semibold mb-1">Definição objetiva para discursiva</label>
+            <textarea id="dictDef" rows="4" required placeholder="Escreva uma definição curta, técnica e pronta para adaptar em 2–3 linhas..." class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+          </div>
+          <div class="flex gap-2 justify-end">
+            <button id="dictCancelBtn" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">Cancelar</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Salvar conceito</button>
+          </div>
+        </form>
+
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Conceitos salvos (<span id="dictCount" class="tabular-nums">0</span>)</h2>
+            <input id="dictSearch" type="search" placeholder="Buscar conceito, lei ou definição..." class="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-64" />
+          </div>
+          <div id="dictList" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 3: GERADOR DE TEMAS & PESQUISA NA INTERNET                        -->
+    <!-- ===================================================================== -->
+    <div id="tab-temas" class="hidden space-y-6">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Gerador de temas -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Banco de Questões</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Gerador de temas de discursiva</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <select id="genAxis" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="all">Todos os eixos</option>
+              <option value="Direito Tributário">Direito Tributário</option>
+              <option value="Direito Previdenciário">Direito Previdenciário</option>
+              <option value="Integrado / Custeio">Integrado / Custeio</option>
+              <option value="Reforma Tributária / LC 225/2026">Reforma Tributária / LC 225/2026</option>
+            </select>
+            <button id="generateTopicBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+              Sortear tema
+            </button>
+          </div>
+
+          <div id="generatedTopicCard" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="genTopicAxis" class="text-xs font-bold text-emerald-600 dark:text-emerald-400"></span>
+              <span id="genTopicBase" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <h3 id="genTopicTitle" class="text-base font-bold text-slate-900 dark:text-white"></h3>
+            <ul id="genTopicCommands" class="list-disc pl-5 space-y-1 text-xs text-slate-600 dark:text-slate-300"></ul>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button id="useTopicInFormBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+                Enviar para o formulário de treino
+              </button>
+              <button id="saveTopicBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                Salvar no banco
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Temas salvos pelo usuário</h3>
+            <div id="savedTopicsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Pesquisa na internet -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">Referências Externas</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Pesquisa na internet sobre temas</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Abre buscas direcionadas em nova aba (o navegador bloqueia scraping direto em páginas estáticas).</p>
+          </div>
+
+          <div>
+            <label for="webQueryInput" class="block text-xs font-semibold mb-1">Termo ou tema de pesquisa</label>
+            <input id="webQueryInput" type="text" placeholder="Ex.: devedor contumaz LC 225/2026 espelho discursiva" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+
+          <div id="webSearchLinks" class="grid grid-cols-1 gap-2"></div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+            <strong class="text-slate-900 dark:text-white block">Dica de pesquisa rápida</strong>
+            Combine o tema com <code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700">FGV</code>, <code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700">súmula vinculante</code> ou <code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700">planalto.gov.br</code> para localizar espelhos e redações oficiais.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Espelho / Rascunho -->
+  <div id="draftModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalMeta" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400"></span>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">Fechar</button>
+      </div>
+      <p id="modalNotes" class="text-xs text-slate-600 dark:text-slate-300 italic"></p>
+      <pre id="modalDraft" class="whitespace-pre-wrap font-sans text-xs sm:text-sm p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto leading-relaxed"></pre>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'checklist_analista_m2_theme';
+      const LEGACY_THEME_KEY = 'rfb_theme';
+      const STORAGE_KEY = 'rfb_atrfb_discursiva_v1';
+      const CUTOFF_SCORE = 15.0;
+      const MAX_SCORE = 30.0;
+      const GOAL_ESSAYS = 12;
+      const MAX_FILE_BYTES = 2.5 * 1024 * 1024;
+
+      const ERROR_CHIPS = [
+        'Fundamentação legal', 'Jurisprudência/Súmula', 'Limite de linhas',
+        'Coesão/Clareza', 'Fuga parcial do tema', 'Erro de cálculo/prazo', 'Norma nova/LC 225'
+      ];
+
+      const DEFAULT_DICT = [
+        { id: 'd1', term: 'Devedor contumaz (LC 225/2026)', axis: 'Reforma Tributária / LC 225/2026', base: 'LC nº 225/2026', def: 'Contribuinte com inadimplência reiterada, substancial e injustificada, exigindo critérios objetivos, contraditório e garantias procedimentais.' },
+        { id: 'd2', term: 'Decadência previdenciária', axis: 'Direito Previdenciário', base: 'SV 8 STF · Art. 173 CTN', def: 'Prazo quinquenal para constituição do crédito previdenciário, afastando o prazo decenal da redação original da Lei nº 8.212/1991.' },
+        { id: 'd3', term: 'Denúncia espontânea', axis: 'Direito Tributário', base: 'Art. 138 CTN', def: 'Exclui a responsabilidade por infrações quando acompanhada do pagamento do tributo e juros antes de qualquer procedimento fiscal.' }
+      ];
+
+      const TOPIC_BANK = [
+        { axis: 'Reforma Tributária / LC 225/2026', title: 'Programas de conformidade cooperativa (Confia e Sintonia) e limites ao lançamento de ofício', base: 'LC nº 225/2026 · CTN', commands: ['Diferencie conformidade cooperativa de dispensa de fiscalização.', 'Aponte os requisitos de contraditório em casos de indício de fraude.', 'Indique o efeito sobre multas e garantias.'] },
+        { axis: 'Direito Tributário', title: 'Responsabilidade tributária de terceiros e redirecionamento na execução fiscal', base: 'Arts. 134 e 135 CTN · Súmula 430 STJ', commands: ['Distinga mera inadimplência de infração à lei ou estatuto.', 'Explique a posição do diretor/gerente no momento do fato gerador.', 'Relacione com o termo inicial da prescrição intercorrente.'] },
+        { axis: 'Direito Previdenciário', title: 'Salário de contribuição, verbas indenizatórias e retenção de 11%', base: 'Lei nº 8.212/1991 · SV 8 STF', commands: ['Delimite o conceito de salário de contribuição e seus limites.', 'Analise a incidência em verbas rescisórias/indenizatórias.', 'Aborde a responsabilidade solidária e a retenção na cessão de mão de obra.'] },
+        { axis: 'Integrado / Custeio', title: 'Decadência, prescrição e compensação tributária no PAF', base: 'CTN · Decreto nº 70.235/1972', commands: ['Contraste contagem de prazos no PAF (dias corridos) e efeitos da impugnação.', 'Explique o marco interruptivo/suspensivo do crédito.', 'Trate da homologação tácita da compensação.'] }
+      ];
+
+      let store = { essays: [], attachments: [], dictionary: [], savedTopics: [] };
+      let selectedErrors = new Set();
+      let currentGenerated = TOPIC_BANK[0];
+      let writerRunning = false;
+      let writerSec = 0;
+      let writerInterval = null;
+      let saveBadgeTimer = null;
+
+      const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+      const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__discToast);
+        window.__discToast = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function loadStore() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (Array.isArray(raw)) {
+            store.essays = raw;
+          } else if (raw && typeof raw === 'object') {
+            store.essays = Array.isArray(raw.essays) ? raw.essays : [];
+            store.attachments = Array.isArray(raw.attachments) ? raw.attachments : [];
+            store.dictionary = Array.isArray(raw.dictionary) && raw.dictionary.length ? raw.dictionary : [...DEFAULT_DICT];
+            store.savedTopics = Array.isArray(raw.savedTopics) ? raw.savedTopics : [];
+          } else {
+            store.dictionary = [...DEFAULT_DICT];
+          }
+        } catch {
+          store = { essays: [], attachments: [], dictionary: [...DEFAULT_DICT], savedTopics: [] };
+        }
+        if (!store.dictionary.length) store.dictionary = [...DEFAULT_DICT];
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            ...store
+          }));
+          const badge = document.getElementById('saveBadge');
+          if (badge) {
+            badge.textContent = 'Salvo agora';
+            clearTimeout(saveBadgeTimer);
+            saveBadgeTimer = setTimeout(() => { badge.textContent = 'Salvo automaticamente'; }, 1500);
+          }
+        } catch (e) {
+          console.error('Erro ao salvar discursiva:', e);
+          showToast('Limite do navegador atingido (remova anexos grandes ou exporte JSON).');
+        }
+      }
+
+      function switchTab(tab) {
+        ['treinos', 'dicionario', 'temas'].forEach((t) => {
+          document.getElementById(`tab-${t}`)?.classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.className = active
+            ? 'tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white'
+            : 'tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        });
+      }
+
+      function renderErrorChips() {
+        const wrap = document.getElementById('errorChips');
+        wrap.innerHTML = '';
+        ERROR_CHIPS.forEach((chip) => {
+          const active = selectedErrors.has(chip);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = chip;
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200';
+          btn.addEventListener('click', () => {
+            if (selectedErrors.has(chip)) selectedErrors.delete(chip); else selectedErrors.add(chip);
+            renderErrorChips();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateFormIndicators() {
+        const lines = Number(document.getElementById('linesInput').value) || 0;
+        const score = Math.max(0, Math.min(MAX_SCORE, Number(document.getElementById('scoreInput').value) || 0));
+        const linesAlert = document.getElementById('linesAlert');
+        if (lines < 20) {
+          linesAlert.className = 'px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+          linesAlert.textContent = `Abaixo do mínimo (${lines} < 20 linhas)`;
+        } else if (lines > 30) {
+          linesAlert.className = 'px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+          linesAlert.textContent = `Acima do máximo (${lines} > 30 linhas)`;
+        } else {
+          linesAlert.className = 'px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+          linesAlert.textContent = `Dentro do limite (${lines}/20–30 linhas)`;
+        }
+
+        const scoreBadge = document.getElementById('scoreBadge');
+        if (score >= CUTOFF_SCORE) {
+          scoreBadge.className = 'px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+          scoreBadge.textContent = `Aprovado (${score.toFixed(1).replace('.', ',')} ≥ 15,0 pts)`;
+        } else {
+          scoreBadge.className = 'px-2.5 py-1 rounded-full font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+          scoreBadge.textContent = `Reprovado (${score.toFixed(1).replace('.', ',')} < 15,0 pts)`;
+        }
+      }
+
+      function renderWriterClock() {
+        const m = Math.floor(writerSec / 60);
+        const s = writerSec % 60;
+        document.getElementById('writerClock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        document.getElementById('writerToggleBtn').textContent = writerRunning ? 'Pausar' : 'Iniciar';
+      }
+
+      function renderStats() {
+        const essays = store.essays;
+        const count = essays.length;
+        document.getElementById('statCount').textContent = String(count);
+        document.getElementById('goalBar').style.width = `${Math.min(100, Math.round((count / GOAL_ESSAYS) * 100))}%`;
+
+        if (!count) {
+          document.getElementById('statAvgScore').textContent = '—';
+          document.getElementById('statAvgPct').textContent = '0,0% de 30,0 pts (corte 50%)';
+          document.getElementById('statAvgTime').textContent = '—';
+          document.getElementById('statPassRate').textContent = '—';
+          document.getElementById('statPassDetail').textContent = '0 de 0 com nota ≥ 15,0 pts';
+          return;
+        }
+        const avgScore = essays.reduce((a, e) => a + (Number(e.score) || 0), 0) / count;
+        const avgTime = essays.reduce((a, e) => a + (Number(e.timeMin) || 0), 0) / count;
+        const passed = essays.filter((e) => (Number(e.score) || 0) >= CUTOFF_SCORE).length;
+        document.getElementById('statAvgScore').textContent = `${avgScore.toFixed(1).replace('.', ',')} pts`;
+        document.getElementById('statAvgPct').textContent = `${((avgScore / MAX_SCORE) * 100).toFixed(1).replace('.', ',')}% de 30,0 pts (corte 50%)`;
+        document.getElementById('statAvgTime').textContent = `${Math.round(avgTime)} min`;
+        document.getElementById('statPassRate').textContent = `${Math.round((passed / count) * 100)}%`;
+        document.getElementById('statPassDetail').textContent = `${passed} de ${count} com nota ≥ 15,0 pts`;
+      }
+
+      function renderTopErrors() {
+        const counts = Object.fromEntries(ERROR_CHIPS.map((c) => [c, 0]));
+        store.essays.forEach((e) => (e.errors || []).forEach((err) => { counts[err] = (counts[err] || 0) + 1; }));
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const maxVal = Math.max(1, sorted[0]?.[1] || 1);
+        const wrap = document.getElementById('topErrorsList');
+        wrap.innerHTML = '';
+        if (!store.essays.length) {
+          wrap.innerHTML = '<p class="text-slate-500 dark:text-slate-400">Registre treinos para ver os erros mais frequentes.</p>';
+          return;
+        }
+        sorted.slice(0, 5).forEach(([label, n]) => {
+          const row = document.createElement('div');
+          row.className = 'space-y-1';
+          row.innerHTML = `<div class="flex justify-between font-semibold"><span>${escapeHtml(label)}</span><span class="text-amber-600 dark:text-amber-400 tabular-nums">${n}</span></div><div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((n / maxVal) * 100)}%"></div></div>`;
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderAttachmentEssaySelect() {
+        const sel = document.getElementById('attachEssaySelect');
+        if (!sel) return;
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">Sem vínculo com treino específico</option>';
+        store.essays.forEach((e) => {
+          const opt = document.createElement('option');
+          opt.value = String(e.id);
+          opt.textContent = `${e.date} — ${e.topic}`;
+          sel.appendChild(opt);
+        });
+        sel.value = cur;
+      }
+
+      function renderAttachments() {
+        const wrap = document.getElementById('attachmentsList');
+        wrap.innerHTML = '';
+        if (!store.attachments.length) {
+          wrap.innerHTML = '<p class="md:col-span-2 xl:col-span-3 text-xs text-slate-500 dark:text-slate-400 py-4">Nenhuma redação anexada ainda.</p>';
+          return;
+        }
+        store.attachments.forEach((att) => {
+          const linked = store.essays.find((e) => String(e.id) === String(att.essayId));
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="min-w-0 space-y-1">
+              <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(att.name)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${(att.size / 1024).toFixed(1)} KB · ${att.uploadedAt || ''}</p>
+              ${linked ? `<p class="text-[11px] text-emerald-600 dark:text-emerald-400 truncate">Treino: ${escapeHtml(linked.topic)}</p>` : ''}
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <a href="${att.dataUrl}" download="${escapeHtml(att.name)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Baixar</a>
+              <button type="button" data-del-att="${att.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">Excluir</button>
+            </div>
+          `;
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderTable() {
+        const axisFilter = document.getElementById('filterAxis').value;
+        const statusFilter = document.getElementById('filterStatus').value;
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+        const filtered = store.essays.filter((e) => {
+          if (axisFilter !== 'all' && e.axis !== axisFilter) return false;
+          const passed = (Number(e.score) || 0) >= CUTOFF_SCORE;
+          if (statusFilter === 'pass' && !passed) return false;
+          if (statusFilter === 'fail' && passed) return false;
+          if (q && !`${e.topic} ${e.axis} ${e.notes || ''} ${(e.errors || []).join(' ')}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('essaysBody');
+        tbody.innerHTML = '';
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500 dark:text-slate-400">Nenhum treino encontrado com os filtros atuais.</td></tr>';
+          return;
+        }
+
+        filtered.forEach((e) => {
+          const score = Number(e.score) || 0;
+          const passed = score >= CUTOFF_SCORE;
+          const lines = Number(e.lines) || 0;
+          const linesOut = lines < 20 || lines > 30;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-3 pr-3 whitespace-nowrap text-slate-600 dark:text-slate-300">${escapeHtml(e.date || '')}</td>
+            <td class="py-3 px-3"><span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 block">${escapeHtml(e.axis)}</span><span class="font-semibold text-slate-900 dark:text-white">${escapeHtml(e.topic)}</span></td>
+            <td class="py-3 px-3 text-center whitespace-nowrap">${e.timeMin} min</td>
+            <td class="py-3 px-3 text-center whitespace-nowrap font-semibold ${linesOut ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${lines}</td>
+            <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">${score.toFixed(1).replace('.', ',')}</span></td>
+            <td class="py-3 px-3"><div class="flex flex-wrap gap-1 max-w-[220px]">${(e.errors || []).map((err) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800">${escapeHtml(err)}</span>`).join('')}</div></td>
+            <td class="py-3 pl-3 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" data-action="view" data-id="${e.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800">Espelho</button>
+              <button type="button" data-action="edit" data-id="${e.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Editar</button>
+              <button type="button" data-action="delete" data-id="${e.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">Excluir</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderDictionary() {
+        const q = (document.getElementById('dictSearch')?.value || '').trim().toLowerCase();
+        const items = store.dictionary.filter((d) => !q || `${d.term} ${d.axis} ${d.base} ${d.def}`.toLowerCase().includes(q));
+        document.getElementById('dictCount').textContent = String(items.length);
+        const wrap = document.getElementById('dictList');
+        wrap.innerHTML = '';
+        if (!items.length) {
+          wrap.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">Nenhum conceito encontrado.</p>';
+          return;
+        }
+        items.forEach((d) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 space-y-2';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(d.term)}</h3>
+                <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${escapeHtml(d.axis)} · ${escapeHtml(d.base || 'Sem base informada')}</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" data-dict-copy="${d.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Copiar</button>
+                <button type="button" data-dict-edit="${d.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Editar</button>
+                <button type="button" data-dict-del="${d.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">Excluir</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(d.def)}</p>
+          `;
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderGeneratedTopic() {
+        document.getElementById('genTopicAxis').textContent = currentGenerated.axis;
+        document.getElementById('genTopicBase').textContent = currentGenerated.base;
+        document.getElementById('genTopicTitle').textContent = currentGenerated.title;
+        document.getElementById('genTopicCommands').innerHTML = (currentGenerated.commands || []).map((c) => `<li>${escapeHtml(c)}</li>`).join('');
+      }
+
+      function renderSavedTopics() {
+        const wrap = document.getElementById('savedTopicsList');
+        wrap.innerHTML = '';
+        if (!store.savedTopics.length) {
+          wrap.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">Nenhum tema salvo ainda.</p>';
+          return;
+        }
+        store.savedTopics.forEach((t) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <span class="font-semibold text-emerald-600 dark:text-emerald-400 block">${escapeHtml(t.axis)}</span>
+              <span class="font-bold text-slate-900 dark:text-white truncate block">${escapeHtml(t.title)}</span>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" data-use-saved="${t.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">Treinar</button>
+              <button type="button" data-del-saved="${t.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold">×</button>
+            </div>
+          `;
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderWebSearchLinks() {
+        const q = encodeURIComponent((document.getElementById('webQueryInput')?.value || currentGenerated.title || 'direito tributario discursiva FGV').trim());
+        const sources = [
+          { label: 'Google — Temas & Espelhos', url: `https://www.google.com/search?q=${q}` },
+          { label: 'Planalto — Legislação Federal', url: `https://www.google.com/search?q=site:planalto.gov.br+${q}` },
+          { label: 'STF — Jurisprudência & Súmulas', url: `https://portal.stf.jus.br/jurisprudencia/` },
+          { label: 'STJ — Jurisprudência', url: `https://scon.stj.jus.br/SCON/` }
+        ];
+        document.getElementById('webSearchLinks').innerHTML = sources.map((s) => `
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-emerald-500 text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <span>${escapeHtml(s.label)}</span>
+            <span class="text-emerald-600 dark:text-emerald-400">Abrir ↗</span>
+          </a>
+        `).join('');
+      }
+
+      function resetForm() {
+        document.getElementById('editId').value = '';
+        document.getElementById('formTitle').textContent = 'Registrar treino de discursiva';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+        document.getElementById('dateInput').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('topicInput').value = '';
+        document.getElementById('timeInput').value = '50';
+        document.getElementById('linesInput').value = '26';
+        document.getElementById('scoreInput').value = '18.0';
+        document.getElementById('notesInput').value = '';
+        document.getElementById('draftInput').value = '';
+        selectedErrors.clear();
+        renderErrorChips();
+        updateFormIndicators();
+      }
+
+      function refreshAll() {
+        renderStats();
+        renderTopErrors();
+        renderAttachmentEssaySelect();
+        renderAttachments();
+        renderTable();
+        renderDictionary();
+        renderSavedTopics();
+      }
+
+      function boot() {
+        const savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+        const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+
+        on('themeToggle', 'click', () => {
+          const nextDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light'); } catch {}
+        });
+
+        on('mobileMenuBtn', 'click', () => {
+          const btn = document.getElementById('mobileMenuBtn');
+          const nav = document.getElementById('mobileNav');
+          const isHidden = nav?.classList.toggle('hidden');
+          btn?.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        loadStore();
+        resetForm();
+        renderGeneratedTopic();
+        renderWebSearchLinks();
+        refreshAll();
+
+        ['linesInput', 'scoreInput'].forEach((id) => on(id, 'input', updateFormIndicators));
+
+        on('writerToggleBtn', 'click', () => {
+          if (writerRunning) { writerRunning = false; clearInterval(writerInterval); writerInterval = null; }
+          else { writerRunning = true; writerInterval = setInterval(() => { writerSec++; renderWriterClock(); }, 1000); }
+          renderWriterClock();
+        });
+        on('writerApplyBtn', 'click', () => {
+          const mins = Math.max(1, Math.round(writerSec / 60));
+          document.getElementById('timeInput').value = String(mins);
+          showToast(`Tempo aplicado: ${mins} min.`);
+        });
+        on('writerResetBtn', 'click', () => {
+          writerRunning = false; clearInterval(writerInterval); writerInterval = null; writerSec = 0; renderWriterClock();
+        });
+
+        on('essayForm', 'submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('editId').value;
+          const entry = {
+            id: editId ? Number(editId) : Date.now(),
+            date: document.getElementById('dateInput').value,
+            axis: document.getElementById('axisSelect').value,
+            topic: document.getElementById('topicInput').value.trim(),
+            timeMin: Math.max(1, Number(document.getElementById('timeInput').value) || 0),
+            lines: Math.max(0, Number(document.getElementById('linesInput').value) || 0),
+            score: Math.max(0, Math.min(MAX_SCORE, Number(document.getElementById('scoreInput').value) || 0)),
+            errors: Array.from(selectedErrors),
+            notes: document.getElementById('notesInput').value.trim(),
+            draft: document.getElementById('draftInput').value,
+          };
+          store.essays = editId ? store.essays.map((x) => x.id === entry.id ? entry : x) : [entry, ...store.essays];
+          saveStore();
+          resetForm();
+          refreshAll();
+          showToast(editId ? 'Treino atualizado.' : 'Treino registrado.');
+        });
+
+        on('cancelEditBtn', 'click', resetForm);
+
+        on('attachmentInput', 'change', (e) => {
+          const files = Array.from(e.target.files || []);
+          const essayId = document.getElementById('attachEssaySelect').value;
+          files.forEach((file) => {
+            if (file.size > MAX_FILE_BYTES) {
+              showToast(`"${file.name}" excede 2,5 MB e foi ignorado.`);
+              return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+              store.attachments.unshift({
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                essayId,
+                uploadedAt: new Date().toLocaleDateString('pt-BR'),
+                dataUrl: String(reader.result || '')
+              });
+              saveStore();
+              renderAttachments();
+              showToast(`Anexo "${file.name}" salvo.`);
+            };
+            reader.readAsDataURL(file);
+          });
+          e.target.value = '';
+        });
+
+        on('attachmentsList', 'click', (e) => {
+          const id = e.target.closest('[data-del-att]')?.dataset.delAtt;
+          if (!id) return;
+          store.attachments = store.attachments.filter((a) => a.id !== id);
+          saveStore();
+          renderAttachments();
+          showToast('Anexo removido.');
+        });
+
+        ['filterAxis', 'filterStatus', 'searchInput'].forEach((id) => {
+          on(id, 'input', renderTable);
+          on(id, 'change', renderTable);
+        });
+
+        on('essaysBody', 'click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const id = Number(btn.dataset.id);
+          const item = store.essays.find((x) => x.id === id);
+          if (!item) return;
+          const action = btn.dataset.action;
+          if (action === 'view') {
+            document.getElementById('modalMeta').textContent = `${item.date} · ${item.axis} · ${item.lines} linhas · ${Number(item.score).toFixed(1).replace('.', ',')}/30 pts`;
+            document.getElementById('modalTitle').textContent = item.topic;
+            document.getElementById('modalNotes').textContent = item.notes ? `Observação: ${item.notes}` : 'Sem observação adicional.';
+            document.getElementById('modalDraft').textContent = item.draft || 'Nenhum rascunho ou ponto-chave salvo neste treino.';
+            const modal = document.getElementById('draftModal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+          } else if (action === 'edit') {
+            document.getElementById('editId').value = String(item.id);
+            document.getElementById('formTitle').textContent = 'Editar treino de discursiva';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.getElementById('dateInput').value = item.date || '';
+            document.getElementById('axisSelect').value = item.axis || 'Direito Tributário';
+            document.getElementById('topicInput').value = item.topic || '';
+            document.getElementById('timeInput').value = String(item.timeMin || 50);
+            document.getElementById('linesInput').value = String(item.lines || 25);
+            document.getElementById('scoreInput').value = String(item.score ?? 15);
+            document.getElementById('notesInput').value = item.notes || '';
+            document.getElementById('draftInput').value = item.draft || '';
+            selectedErrors = new Set(item.errors || []);
+            renderErrorChips(); updateFormIndicators(); switchTab('treinos');
+          } else if (action === 'delete') {
+            store.essays = store.essays.filter((x) => x.id !== id);
+            saveStore(); refreshAll(); showToast('Treino excluído.');
+          }
+        });
+
+        const closeModal = () => {
+          const modal = document.getElementById('draftModal');
+          modal?.classList.add('hidden'); modal?.classList.remove('flex');
+        };
+        on('closeModalBtn', 'click', closeModal);
+        on('draftModal', 'click', (e) => { if (e.target.id === 'draftModal') closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // Dicionário
+        on('dictForm', 'submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('dictEditId').value;
+          const entry = {
+            id: editId || `d-${Date.now()}`,
+            term: document.getElementById('dictTerm').value.trim(),
+            axis: document.getElementById('dictAxis').value,
+            base: document.getElementById('dictBase').value.trim(),
+            def: document.getElementById('dictDef').value.trim(),
+          };
+          store.dictionary = editId ? store.dictionary.map((d) => d.id === editId ? entry : d) : [entry, ...store.dictionary];
+          saveStore();
+          document.getElementById('dictEditId').value = '';
+          document.getElementById('dictFormTitle').textContent = 'Novo conceito';
+          document.getElementById('dictCancelBtn').classList.add('hidden');
+          e.target.reset();
+          renderDictionary();
+          showToast('Conceito salvo no dicionário.');
+        });
+        on('dictCancelBtn', 'click', () => {
+          document.getElementById('dictEditId').value = '';
+          document.getElementById('dictFormTitle').textContent = 'Novo conceito';
+          document.getElementById('dictCancelBtn').classList.add('hidden');
+          document.getElementById('dictForm').reset();
+        });
+        on('dictSearch', 'input', renderDictionary);
+        on('dictList', 'click', (e) => {
+          const copyId = e.target.closest('[data-dict-copy]')?.dataset.dictCopy;
+          const editId = e.target.closest('[data-dict-edit]')?.dataset.dictEdit;
+          const delId = e.target.closest('[data-dict-del]')?.dataset.dictDel;
+          if (copyId) {
+            const d = store.dictionary.find((x) => x.id === copyId);
+            if (d) navigator.clipboard?.writeText(`${d.term} (${d.base}): ${d.def}`).then(() => showToast('Conceito copiado.'));
+          } else if (editId) {
+            const d = store.dictionary.find((x) => x.id === editId);
+            if (!d) return;
+            document.getElementById('dictEditId').value = d.id;
+            document.getElementById('dictFormTitle').textContent = 'Editar conceito';
+            document.getElementById('dictCancelBtn').classList.remove('hidden');
+            document.getElementById('dictTerm').value = d.term;
+            document.getElementById('dictAxis').value = d.axis;
+            document.getElementById('dictBase').value = d.base || '';
+            document.getElementById('dictDef').value = d.def;
+          } else if (delId) {
+            store.dictionary = store.dictionary.filter((x) => x.id !== delId);
+            saveStore(); renderDictionary(); showToast('Conceito removido.');
+          }
+        });
+
+        // Gerador de temas & pesquisa
+        on('generateTopicBtn', 'click', () => {
+          const axis = document.getElementById('genAxis').value;
+          const pool = axis === 'all' ? TOPIC_BANK : TOPIC_BANK.filter((t) => t.axis === axis);
+          const candidates = pool.filter((t) => t.title !== currentGenerated.title);
+          currentGenerated = (candidates.length ? candidates : pool)[Math.floor(Math.random() * (candidates.length ? candidates.length : pool.length))];
+          renderGeneratedTopic();
+          document.getElementById('webQueryInput').value = `${currentGenerated.title} discursiva`;
+          renderWebSearchLinks();
+        });
+        on('useTopicInFormBtn', 'click', () => {
+          document.getElementById('axisSelect').value = currentGenerated.axis;
+          document.getElementById('topicInput').value = currentGenerated.title;
+          document.getElementById('draftInput').value = `Comandos:\n- ${(currentGenerated.commands || []).join('\n- ')}`;
+          switchTab('treinos');
+          showToast('Tema enviado para o formulário.');
+        });
+        on('saveTopicBtn', 'click', () => {
+          store.savedTopics.unshift({ id: `t-${Date.now()}`, ...currentGenerated });
+          saveStore(); renderSavedTopics(); showToast('Tema salvo no banco.');
+        });
+        on('savedTopicsList', 'click', (e) => {
+          const useId = e.target.closest('[data-use-saved]')?.dataset.useSaved;
+          const delId = e.target.closest('[data-del-saved]')?.dataset.delSaved;
+          if (useId) {
+            const t = store.savedTopics.find((x) => x.id === useId);
+            if (!t) return;
+            currentGenerated = t; renderGeneratedTopic();
+            document.getElementById('axisSelect').value = t.axis;
+            document.getElementById('topicInput').value = t.title;
+            switchTab('treinos');
+          } else if (delId) {
+            store.savedTopics = store.savedTopics.filter((x) => x.id !== delId);
+            saveStore(); renderSavedTopics();
+          }
+        });
+        on('webQueryInput', 'input', renderWebSearchLinks);
+
+        // Exportar / Importar / Reset
+        on('exportBtn', 'click', () => {
+          const blob = new Blob([JSON.stringify({ storageKey: STORAGE_KEY, exportedAt: new Date().toISOString(), ...store }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = `rfb-atrfb-discursiva-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+          URL.revokeObjectURL(url);
+          showToast('JSON exportado.');
+        });
+        on('importInput', 'change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (Array.isArray(parsed)) store.essays = [...parsed, ...store.essays];
+              else {
+                if (Array.isArray(parsed.essays)) store.essays = [...parsed.essays, ...store.essays];
+                if (Array.isArray(parsed.attachments)) store.attachments = [...parsed.attachments, ...store.attachments];
+                if (Array.isArray(parsed.dictionary)) store.dictionary = [...parsed.dictionary, ...store.dictionary];
+                if (Array.isArray(parsed.savedTopics)) store.savedTopics = [...parsed.savedTopics, ...store.savedTopics];
+              }
+              saveStore(); refreshAll(); showToast('Dados importados.');
+            } catch { showToast('Arquivo JSON inválido.'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        on('resetBtn', 'click', () => document.getElementById('confirmResetBar')?.classList.remove('hidden'));
+        on('confirmResetNo', 'click', () => document.getElementById('confirmResetBar')?.classList.add('hidden'));
+        on('confirmResetYes', 'click', () => {
+          store = { essays: [], attachments: [], dictionary: [...DEFAULT_DICT], savedTopics: [] };
+          saveStore(); resetForm(); renderGeneratedTopic();
+          document.getElementById('confirmResetBar')?.classList.add('hidden');
+          refreshAll(); showToast('Dados resetados.');
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+      else boot();
+    })();
+  </script>
+</body>
+</html>
