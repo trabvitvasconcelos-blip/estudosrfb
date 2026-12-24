@@ -1,1 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer Pomodoro &amp; Cronômetro de Questões — RFB ATRFB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } }
+      }
+    };
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
+  <!-- Cabeçalho fixo -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Timer Pomodoro &amp; Cronômetro de Questões — RFB ATRFB
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            Edital nº 1/2026 · Banca FGV Conhecimento · Ritmo de Prova &amp; Salvamento Automático
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação do hub" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Timer</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="saveBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          Salvo automaticamente
+        </span>
+        <button id="notifBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+          Notificações: <span id="notifStatus">Off</span>
+        </button>
+        <button id="themeToggle" type="button" title="Alternar tema claro/escuro" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav" class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" aria-label="Navegação móvel" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+        <a href="./modulo1.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo I</a>
+        <a href="./modulo2.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Módulo II</a>
+        <a href="./lei-seca.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Lei Seca</a>
+        <a href="./discursiva.html" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Discursiva</a>
+        <a href="./timer.html" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Timer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Resumo do Dia + Meta Diária -->
+    <section aria-label="Resumo do dia" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total focado hoje</span>
+        <div id="todayFocus" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">00m 00s</div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2.5">
+          <div id="dailyGoalBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <p id="dailyGoalLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">0% da meta diária</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Questões hoje</span>
+        <div id="todayQuestions" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-1">0</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Resoluções contabilizadas no dia</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Média geral hoje</span>
+        <div id="todayAvg" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">—</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tempo médio por questão (referência ~1,7 min)</p>
+      </div>
+    </section>
+
+    <!-- Grade Principal -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+          <button id="modePomodoro" type="button" data-mode="pomodoro" class="mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-colors">Pomodoro</button>
+          <button id="modeStopwatch" type="button" data-mode="stopwatch" class="mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-colors">Cronômetro Livre</button>
+          <button id="modeQuestions" type="button" data-mode="questions" class="mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-colors">Questões FGV</button>
+        </div>
+
+        <div id="pomodoroSubBar" class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-pomo="focus" class="pomo-phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Foco</button>
+            <button type="button" data-pomo="short" class="pomo-phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Pausa Curta</button>
+            <button type="button" data-pomo="long" class="pomo-phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Pausa Longa</button>
+          </div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+            Ciclos concluídos: <span id="cycleCount" class="text-emerald-600 dark:text-emerald-400 font-extrabold tabular-nums">0</span>
+          </div>
+        </div>
+
+        <div id="questionsSubBar" class="hidden grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="moduleSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Módulo do Edital</label>
+            <select id="moduleSelect" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="m1">Módulo I — Conhecimentos Básicos (Peso 1)</option>
+              <option value="m2" selected>Módulo II — Conhecimentos Específicos (Peso 2)</option>
+            </select>
+          </div>
+          <div>
+            <label for="subjectSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Disciplina</label>
+            <select id="subjectSelect" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 text-center space-y-4">
+          <div class="flex items-center justify-center gap-2">
+            <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Pronto · Foco</span>
+            <span id="activeSubjectPill" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 truncate max-w-[260px]"></span>
+          </div>
+
+          <div id="clockDisplay" class="text-5xl sm:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">25:00</div>
+
+          <div class="w-full max-w-md mx-auto h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-300" style="width:100%"></div>
+          </div>
+
+          <div id="questionsControls" class="hidden pt-2 space-y-3">
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+              <button id="minusQBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold">-1 Questão</button>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <label for="questionsInput" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Feitas:</label>
+                <input id="questionsInput" type="number" min="0" max="500" value="0" class="w-16 text-center text-base font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none tabular-nums" />
+              </div>
+              <button id="plusQBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm">+1 Questão</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 max-w-2xl mx-auto text-xs">
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 block">Média / questão</span>
+                <strong id="avgPerQ" class="text-slate-900 dark:text-white tabular-nums">—</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 block">Meta de ritmo</span>
+                <strong id="paceTargetLabel" class="text-emerald-600 dark:text-emerald-400 tabular-nums">1,7 min/q</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 block">Projeção (turno 4h)</span>
+                <strong id="paceProjection" class="text-slate-900 dark:text-white tabular-nums">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nota rápida da sessão (salva automaticamente) -->
+        <div>
+          <label for="sessionNoteInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+            Anotação rápida da sessão (salva automaticamente)
+          </label>
+          <input id="sessionNoteInput" type="text" placeholder="Ex.: Revisar prazo decadencial do art. 173, I e erros de lançamento..."
+            class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="startPauseBtn" type="button" class="px-7 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-bold shadow-sm">Iniciar</button>
+          <button id="lapBtn" type="button" class="hidden px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base font-semibold">Volta (Lap)</button>
+          <button id="saveSessionBtn" type="button" class="px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-sm sm:text-base font-semibold shadow-sm">Registrar Sessão</button>
+          <button id="resetBtn" type="button" class="px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm sm:text-base font-semibold">Reset</button>
+        </div>
+
+        <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+          Atalhos: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">Espaço</kbd> Iniciar/Pausar ·
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">R</kbd> Reset ·
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">Q</kbd> +1 Questão
+        </p>
+
+        <div id="lapsBox" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Voltas / Laps</h2>
+            <button id="clearLapsBtn" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Limpar voltas</button>
+          </div>
+          <div id="lapsList" class="max-h-40 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums"></div>
+        </div>
+      </div>
+
+      <!-- Coluna Lateral -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Configurações do Pomodoro &amp; Meta</h2>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label for="cfgFocus" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Foco (min)</label>
+              <input id="cfgFocus" type="number" min="1" max="180" value="25" class="w-full px-2.5 py-2 text-sm font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" />
+            </div>
+            <div>
+              <label for="cfgShort" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Pausa (min)</label>
+              <input id="cfgShort" type="number" min="1" max="60" value="5" class="w-full px-2.5 py-2 text-sm font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" />
+            </div>
+            <div>
+              <label for="cfgLong" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Longa (min)</label>
+              <input id="cfgLong" type="number" min="1" max="90" value="15" class="w-full px-2.5 py-2 text-sm font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cfgDailyGoalMin" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Meta diária de foco (min)</label>
+            <input id="cfgDailyGoalMin" type="number" min="15" max="720" step="15" value="180" class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" />
+          </div>
+
+          <label class="flex items-center justify-between gap-3 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+            <span>Ciclo automático (a cada 4 focos, pausa longa)</span>
+            <input id="cfgAutoCycle" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+          </label>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+            <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+              <input id="cfgSound" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+              Alerta sonoro suave
+            </label>
+            <button id="testSoundBtn" type="button" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Testar som</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Ritmo de Prova (RFB ATRFB)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Referência: ~1,7 min/questão (140 questões em 4h/turno).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-pace="1.7" class="pace-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">1,7 min/q (Prova)</button>
+            <button type="button" data-pace="2.0" class="pace-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">2,0 min/q</button>
+            <button type="button" data-pace="3.0" class="pace-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">3,0 min/q (Revisão)</button>
+          </div>
+          <div>
+            <label for="cfgPace" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Meta personalizada (min por questão)</label>
+            <input id="cfgPace" type="number" min="0.5" max="15" step="0.1" value="1.7" class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Simulador de Turno (4h / 140 questões) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Simulador de Turno (4h · 140q)</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label for="simDoneQ" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Questões feitas</label>
+              <input id="simDoneQ" type="number" min="0" max="140" value="35" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold tabular-nums" />
+            </div>
+            <div>
+              <label for="simElapsedMin" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Minutos gastos</label>
+              <input id="simElapsedMin" type="number" min="0" max="240" value="60" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold tabular-nums" />
+            </div>
+          </div>
+          <p id="simStatus" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Histórico de Sessões -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Histórico de Sessões</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Persistido automaticamente no navegador (localStorage).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="exportJsonBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Exportar JSON</button>
+          <label class="cursor-pointer px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            Importar JSON
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="clearHistoryBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Limpar histórico</button>
+        </div>
+      </div>
+
+      <div id="confirmClearBar" class="hidden flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs">
+        <span class="font-semibold text-rose-800 dark:text-rose-200">Confirmar exclusão permanente de todo o histórico de sessões?</span>
+        <div class="flex gap-2">
+          <button id="confirmClearYes" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Sim, limpar</button>
+          <button id="confirmClearNo" type="button" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <th class="py-2.5 pr-3">Data/Hora</th>
+              <th class="py-2.5 px-3">Modo</th>
+              <th class="py-2.5 px-3">Disciplina &amp; Nota</th>
+              <th class="py-2.5 px-3 text-right">Questões</th>
+              <th class="py-2.5 px-3 text-right">Duração</th>
+              <th class="py-2.5 px-3 text-right">Média/q</th>
+              <th class="py-2.5 pl-3 text-right">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (() => {
+      const STORAGE = {
+        theme: 'checklist_analista_m2_theme',
+        settings: 'rfb_timer_settings_v1',
+        history: 'rfb_timer_history_v1',
+      };
+
+      const SUBJECTS = {
+        m1: ['Língua Portuguesa', 'Língua Inglesa', 'Raciocínio Lógico-Matemático e Estatística', 'Direito Constitucional', 'Direito Administrativo', 'Administração Geral e Pública e Finanças Públicas', 'Fluência em Dados'],
+        m2: ['Contabilidade Geral', 'Direito Tributário e Previdenciário', 'Legislação Tributária', 'Legislação Aduaneira'],
+      };
+
+      const DEFAULT_SETTINGS = { focusMin: 25, shortMin: 5, longMin: 15, dailyGoalMin: 180, autoCycle: true, sound: true, paceMin: 1.7, note: '' };
+
+      let settings = { ...DEFAULT_SETTINGS };
+      let history = [];
+      let mode = 'pomodoro';
+      let pomoPhase = 'focus';
+      let cycles = 0;
+      let running = false;
+      let intervalId = null;
+      let remainingSec = 25 * 60;
+      let totalSec = 25 * 60;
+      let elapsedSec = 0;
+      let laps = [];
+      let questionsCount = 0;
+      let badgeTimer = null;
+
+      const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+      const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__timerToast);
+        window.__timerToast = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function pulseSaveBadge() {
+        const badge = document.getElementById('saveBadge');
+        if (!badge) return;
+        badge.textContent = 'Salvo agora';
+        clearTimeout(badgeTimer);
+        badgeTimer = setTimeout(() => { badge.textContent = 'Salvo automaticamente'; }, 1500);
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function formatDurationHuman(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${String(m).padStart(2, '0')}m ${String(r).padStart(2, '0')}s`;
+      }
+
+      function playSoftChime() {
+        if (!settings.sound) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.16 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.6);
+          });
+        } catch {}
+      }
+
+      function notifyBrowser(title, body) {
+        showToast(`${title} — ${body}`);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification(title, { body }); } catch {}
+        }
+      }
+
+      function updateNotificationButton() {
+        const span = document.getElementById('notifStatus');
+        if (!('Notification' in window)) { span.textContent = 'Indisponível'; return; }
+        span.textContent = Notification.permission === 'granted' ? 'On' : Notification.permission === 'denied' ? 'Bloqueada' : 'Off';
+      }
+
+      function loadState() {
+        try { settings = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(STORAGE.settings) || '{}') }; } catch {}
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE.history) || '[]');
+          history = Array.isArray(parsed) ? parsed : [];
+        } catch { history = []; }
+
+        document.getElementById('cfgFocus').value = settings.focusMin;
+        document.getElementById('cfgShort').value = settings.shortMin;
+        document.getElementById('cfgLong').value = settings.longMin;
+        document.getElementById('cfgDailyGoalMin').value = settings.dailyGoalMin;
+        document.getElementById('cfgAutoCycle').checked = Boolean(settings.autoCycle);
+        document.getElementById('cfgSound').checked = Boolean(settings.sound);
+        document.getElementById('cfgPace').value = settings.paceMin;
+        document.getElementById('sessionNoteInput').value = settings.note || '';
+      }
+
+      function saveSettings(updateClock = true) {
+        settings.focusMin = Math.max(1, Math.min(180, Number(document.getElementById('cfgFocus').value) || 25));
+        settings.shortMin = Math.max(1, Math.min(60, Number(document.getElementById('cfgShort').value) || 5));
+        settings.longMin = Math.max(1, Math.min(90, Number(document.getElementById('cfgLong').value) || 15));
+        settings.dailyGoalMin = Math.max(15, Math.min(720, Number(document.getElementById('cfgDailyGoalMin').value) || 180));
+        settings.autoCycle = document.getElementById('cfgAutoCycle').checked;
+        settings.sound = document.getElementById('cfgSound').checked;
+        settings.paceMin = Math.max(0.5, Math.min(15, Number(document.getElementById('cfgPace').value) || 1.7));
+        settings.note = document.getElementById('sessionNoteInput').value;
+
+        try { localStorage.setItem(STORAGE.settings, JSON.stringify(settings)); pulseSaveBadge(); } catch {}
+        if (updateClock && !running && mode === 'pomodoro') setPomodoroPhase(pomoPhase, false);
+        renderPaceButtons();
+        renderQuestionsMetrics();
+        renderSimulator();
+        renderHistory();
+      }
+
+      function saveHistory() {
+        try { localStorage.setItem(STORAGE.history, JSON.stringify(history)); pulseSaveBadge(); } catch {}
+      }
+
+      function populateSubjects() {
+        const mod = document.getElementById('moduleSelect').value;
+        const sel = document.getElementById('subjectSelect');
+        sel.innerHTML = '';
+        (SUBJECTS[mod] || []).forEach((sub) => {
+          const opt = document.createElement('option');
+          opt.value = sub;
+          opt.textContent = sub;
+          sel.appendChild(opt);
+        });
+        renderDisplay();
+      }
+
+      function pauseTimer() {
+        running = false;
+        if (intervalId) { clearInterval(intervalId); intervalId = null; }
+        renderDisplay();
+      }
+
+      function setPomodoroPhase(phase, keepRunning = false) {
+        pomoPhase = phase;
+        const mins = phase === 'focus' ? settings.focusMin : phase === 'short' ? settings.shortMin : settings.longMin;
+        totalSec = mins * 60;
+        remainingSec = totalSec;
+        elapsedSec = 0;
+        if (!keepRunning) pauseTimer();
+        renderDisplay();
+      }
+
+      function setMode(newMode) {
+        pauseTimer();
+        mode = newMode;
+        elapsedSec = 0;
+        laps = [];
+        if (newMode === 'pomodoro') setPomodoroPhase(pomoPhase, false);
+        else { remainingSec = 0; totalSec = 0; }
+        renderDisplay();
+      }
+
+      function startTimer() {
+        if (running) return;
+        running = true;
+        intervalId = setInterval(() => {
+          if (mode === 'pomodoro') {
+            remainingSec -= 1;
+            elapsedSec += 1;
+            if (remainingSec <= 0) handlePomodoroComplete();
+          } else {
+            elapsedSec += 1;
+          }
+          renderDisplay();
+        }, 1000);
+        renderDisplay();
+      }
+
+      function resetTimer() {
+        pauseTimer();
+        elapsedSec = 0;
+        laps = [];
+        if (mode === 'pomodoro') setPomodoroPhase(pomoPhase, false);
+        else if (mode === 'questions') { questionsCount = 0; document.getElementById('questionsInput').value = 0; }
+        renderDisplay();
+      }
+
+      function recordSession(custom) {
+        const subject = mode === 'questions' ? document.getElementById('subjectSelect').value : (custom?.subject || 'Geral');
+        const modeLabel = custom?.mode || (mode === 'pomodoro' ? `Pomodoro (${pomoPhase})` : mode === 'stopwatch' ? 'Cronômetro Livre' : 'Questões FGV');
+        const durationSec = custom?.durationSec ?? elapsedSec;
+        const questions = custom?.questions ?? (mode === 'questions' ? questionsCount : 0);
+        const note = (document.getElementById('sessionNoteInput').value || '').trim();
+
+        if (durationSec < 5 && questions === 0) { showToast('Tempo muito curto para registrar.'); return; }
+
+        const now = new Date();
+        history.unshift({
+          id: Date.now(),
+          timestamp: now.toISOString(),
+          dateLabel: now.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+          dayKey: now.toISOString().slice(0, 10),
+          mode: modeLabel,
+          subject,
+          note,
+          questions,
+          durationSec,
+          avgSecPerQ: questions > 0 ? Math.round(durationSec / questions) : null,
+        });
+        saveHistory();
+        renderHistory();
+        showToast('Sessão registrada no histórico.');
+      }
+
+      function handlePomodoroComplete() {
+        playSoftChime();
+        if (pomoPhase === 'focus') {
+          cycles += 1;
+          recordSession({ mode: 'Pomodoro (Foco)', subject: 'Ciclo de Foco', questions: 0, durationSec: settings.focusMin * 60 });
+          const nextPhase = settings.autoCycle && cycles % 4 === 0 ? 'long' : 'short';
+          notifyBrowser('Pomodoro concluído!', nextPhase === 'long' ? 'Hora da pausa longa.' : 'Hora da pausa curta.');
+          setPomodoroPhase(nextPhase, settings.autoCycle);
+        } else {
+          notifyBrowser('Pausa encerrada!', 'Pronto para o próximo ciclo de foco.');
+          setPomodoroPhase('focus', settings.autoCycle);
+        }
+      }
+
+      function renderPaceButtons() {
+        document.querySelectorAll('.pace-btn').forEach((btn) => {
+          const active = Math.abs(Number(btn.dataset.pace) - settings.paceMin) < 0.05;
+          btn.className = active
+            ? 'pace-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-emerald-600 text-white'
+            : 'pace-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+        });
+      }
+
+      function renderQuestionsMetrics() {
+        const avgEl = document.getElementById('avgPerQ');
+        const targetEl = document.getElementById('paceTargetLabel');
+        const projEl = document.getElementById('paceProjection');
+        targetEl.textContent = `${settings.paceMin.toFixed(1).replace('.', ',')} min/q`;
+        if (questionsCount > 0 && elapsedSec > 0) {
+          const avgMin = (elapsedSec / 60) / questionsCount;
+          avgEl.textContent = `${avgMin.toFixed(2).replace('.', ',')} min/q`;
+          projEl.textContent = `~${Math.round(240 / avgMin)} q / 4h`;
+        } else {
+          avgEl.textContent = '—';
+          projEl.textContent = `~${Math.round(240 / settings.paceMin)} q / 4h`;
+        }
+      }
+
+      function renderSimulator() {
+        const doneQ = Math.max(0, Number(document.getElementById('simDoneQ').value) || 0);
+        const elapsedMin = Math.max(0, Number(document.getElementById('simElapsedMin').value) || 0);
+        const expectedMin = doneQ * settings.paceMin;
+        const delta = expectedMin - elapsedMin;
+        const el = document.getElementById('simStatus');
+        if (!doneQ) { el.textContent = 'Informe questões feitas e minutos gastos para calcular o ritmo.'; return; }
+        const avg = elapsedMin / doneQ;
+        const sign = delta >= 0 ? `folga de ${delta.toFixed(1).replace('.', ',')} min` : `atraso de ${Math.abs(delta).toFixed(1).replace('.', ',')} min`;
+        el.textContent = `Ritmo atual: ${avg.toFixed(2).replace('.', ',')} min/q · ${sign} vs. meta ${settings.paceMin.toFixed(1).replace('.', ',')} min/q.`;
+      }
+
+      function renderDisplay() {
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
+            : 'mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        });
+        document.querySelectorAll('.pomo-phase-btn').forEach((btn) => {
+          const active = btn.dataset.pomo === pomoPhase;
+          btn.className = active
+            ? 'pomo-phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-emerald-600 text-white'
+            : 'pomo-phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+        });
+
+        document.getElementById('pomodoroSubBar').classList.toggle('hidden', mode !== 'pomodoro');
+        document.getElementById('questionsSubBar').classList.toggle('hidden', mode !== 'questions');
+        document.getElementById('questionsSubBar').classList.toggle('grid', mode === 'questions');
+        document.getElementById('questionsControls').classList.toggle('hidden', mode !== 'questions');
+        document.getElementById('lapBtn').classList.toggle('hidden', mode !== 'stopwatch');
+        document.getElementById('lapsBox').classList.toggle('hidden', mode !== 'stopwatch' || laps.length === 0);
+
+        document.getElementById('cycleCount').textContent = String(cycles);
+        document.getElementById('startPauseBtn').textContent = running ? 'Pausar' : 'Iniciar';
+
+        const badge = document.getElementById('statusBadge');
+        const pill = document.getElementById('activeSubjectPill');
+        const clock = document.getElementById('clockDisplay');
+        const bar = document.getElementById('progressBar');
+
+        if (mode === 'pomodoro') {
+          const phaseLabel = pomoPhase === 'focus' ? 'Foco' : pomoPhase === 'short' ? 'Pausa Curta' : 'Pausa Longa';
+          badge.textContent = `${running ? 'Rodando' : 'Pronto'} · ${phaseLabel}`;
+          pill.classList.add('hidden');
+          clock.textContent = formatMMSS(remainingSec);
+          bar.style.width = `${totalSec > 0 ? Math.max(0, Math.min(100, (remainingSec / totalSec) * 100)) : 0}%`;
+        } else if (mode === 'stopwatch') {
+          badge.textContent = `${running ? 'Rodando' : 'Pausado'} · Cronômetro Livre`;
+          pill.classList.add('hidden');
+          clock.textContent = formatMMSS(elapsedSec);
+          bar.style.width = '100%';
+        } else {
+          badge.textContent = `${running ? 'Rodando' : 'Pronto'} · Questões FGV`;
+          pill.textContent = document.getElementById('subjectSelect').value;
+          pill.classList.remove('hidden');
+          clock.textContent = formatMMSS(elapsedSec);
+          bar.style.width = '100%';
+          renderQuestionsMetrics();
+        }
+
+        const lapsList = document.getElementById('lapsList');
+        lapsList.innerHTML = '';
+        laps.forEach((lap, i) => {
+          const row = document.createElement('div');
+          row.className = 'py-1.5 flex justify-between text-slate-600 dark:text-slate-300';
+          row.innerHTML = `<span>Volta #${laps.length - i}</span><strong>${formatMMSS(lap)}</strong>`;
+          lapsList.appendChild(row);
+        });
+      }
+
+      function renderHistory() {
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const todayItems = history.filter((h) => h.dayKey === todayKey);
+        const todayFocusSec = todayItems.reduce((acc, h) => acc + (Number(h.durationSec) || 0), 0);
+        const todayQ = todayItems.reduce((acc, h) => acc + (Number(h.questions) || 0), 0);
+        const goalSec = (settings.dailyGoalMin || 180) * 60;
+        const pct = Math.min(100, Math.round((todayFocusSec / goalSec) * 100));
+
+        document.getElementById('todayFocus').textContent = formatDurationHuman(todayFocusSec);
+        document.getElementById('dailyGoalBar').style.width = `${pct}%`;
+        document.getElementById('dailyGoalLabel').textContent = `${pct}% da meta diária (${settings.dailyGoalMin} min)`;
+        document.getElementById('todayQuestions').textContent = String(todayQ);
+        document.getElementById('todayAvg').textContent = todayQ > 0 ? `${((todayFocusSec / 60) / todayQ).toFixed(2).replace('.', ',')} min/q` : '—';
+
+        const tbody = document.getElementById('historyBody');
+        tbody.innerHTML = '';
+        if (!history.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-500 dark:text-slate-400">Nenhuma sessão registrada ainda.</td></tr>';
+          return;
+        }
+        history.slice(0, 50).forEach((item) => {
+          const avgLabel = item.avgSecPerQ ? `${(item.avgSecPerQ / 60).toFixed(2).replace('.', ',')} min` : '—';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2.5 pr-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">${escapeHtml(item.dateLabel || '')}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(item.mode)}</td>
+            <td class="py-2.5 px-3 text-slate-700 dark:text-slate-200">${escapeHtml(item.subject)}${item.note ? `<span class="block text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.note)}</span>` : ''}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-emerald-600 dark:text-emerald-400">${item.questions || 0}</td>
+            <td class="py-2.5 px-3 text-right text-slate-700 dark:text-slate-200">${formatDurationHuman(item.durationSec || 0)}</td>
+            <td class="py-2.5 px-3 text-right text-slate-600 dark:text-slate-300">${avgLabel}</td>
+            <td class="py-2.5 pl-3 text-right"><button type="button" data-del-hist="${item.id}" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Excluir</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function boot() {
+        const savedTheme = localStorage.getItem(STORAGE.theme);
+        const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+
+        on('themeToggle', 'click', () => {
+          const nextDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem(STORAGE.theme, nextDark ? 'dark' : 'light'); } catch {}
+        });
+
+        on('mobileMenuBtn', 'click', () => {
+          const btn = document.getElementById('mobileMenuBtn');
+          const nav = document.getElementById('mobileNav');
+          const isHidden = nav?.classList.toggle('hidden');
+          btn?.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        on('notifBtn', 'click', async () => {
+          if (!('Notification' in window)) { showToast('Notificações não suportadas neste navegador.'); return; }
+          const perm = await Notification.requestPermission();
+          updateNotificationButton();
+          showToast(perm === 'granted' ? 'Notificações ativadas.' : 'Permissão não concedida.');
+        });
+
+        loadState();
+        updateNotificationButton();
+        populateSubjects();
+        setPomodoroPhase('focus', false);
+        renderPaceButtons();
+        renderSimulator();
+        renderHistory();
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+        document.querySelectorAll('.pomo-phase-btn').forEach((btn) => btn.addEventListener('click', () => setPomodoroPhase(btn.dataset.pomo, false)));
+        on('moduleSelect', 'change', populateSubjects);
+        on('subjectSelect', 'change', renderDisplay);
+        on('startPauseBtn', 'click', () => running ? pauseTimer() : startTimer());
+        on('resetBtn', 'click', resetTimer);
+        on('saveSessionBtn', 'click', () => recordSession());
+        on('lapBtn', 'click', () => { laps.unshift(elapsedSec); renderDisplay(); });
+        on('clearLapsBtn', 'click', () => { laps = []; renderDisplay(); });
+
+        on('plusQBtn', 'click', () => { questionsCount += 1; document.getElementById('questionsInput').value = questionsCount; renderQuestionsMetrics(); });
+        on('minusQBtn', 'click', () => { questionsCount = Math.max(0, questionsCount - 1); document.getElementById('questionsInput').value = questionsCount; renderQuestionsMetrics(); });
+        on('questionsInput', 'input', (e) => { questionsCount = Math.max(0, Number(e.target.value) || 0); renderQuestionsMetrics(); });
+
+        ['cfgFocus', 'cfgShort', 'cfgLong', 'cfgDailyGoalMin', 'cfgPace'].forEach((id) => on(id, 'change', () => saveSettings(true)));
+        ['cfgAutoCycle', 'cfgSound'].forEach((id) => on(id, 'change', () => saveSettings(false)));
+        on('sessionNoteInput', 'input', () => saveSettings(false));
+
+        document.querySelectorAll('.pace-btn').forEach((btn) => btn.addEventListener('click', () => {
+          document.getElementById('cfgPace').value = btn.dataset.pace;
+          saveSettings(false);
+        }));
+
+        on('testSoundBtn', 'click', () => { const prev = settings.sound; settings.sound = true; playSoftChime(); settings.sound = prev; });
+        ['simDoneQ', 'simElapsedMin'].forEach((id) => on(id, 'input', renderSimulator));
+
+        on('historyBody', 'click', (e) => {
+          const id = e.target.closest('[data-del-hist]')?.dataset.delHist;
+          if (!id) return;
+          history = history.filter((h) => String(h.id) !== String(id));
+          saveHistory(); renderHistory(); showToast('Sessão removida.');
+        });
+
+        on('exportJsonBtn', 'click', () => {
+          const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, history }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = `rfb-atrfb-sessoes-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+          URL.revokeObjectURL(url);
+          showToast('Histórico exportado em JSON.');
+        });
+
+        on('importJsonInput', 'change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              const imported = Array.isArray(parsed?.history) ? parsed.history : (Array.isArray(parsed) ? parsed : null);
+              if (!imported) throw new Error('Formato inválido');
+              history = [...imported, ...history];
+              saveHistory(); renderHistory();
+              showToast(`${imported.length} sessões importadas.`);
+            } catch { showToast('Arquivo JSON inválido.'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        on('clearHistoryBtn', 'click', () => document.getElementById('confirmClearBar')?.classList.remove('hidden'));
+        on('confirmClearNo', 'click', () => document.getElementById('confirmClearBar')?.classList.add('hidden'));
+        on('confirmClearYes', 'click', () => {
+          history = [];
+          try { localStorage.removeItem(STORAGE.history); } catch {}
+          document.getElementById('confirmClearBar')?.classList.add('hidden');
+          renderHistory(); showToast('Histórico limpo.');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const tag = document.activeElement?.tagName;
+          if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+          if (e.code === 'Space') { e.preventDefault(); running ? pauseTimer() : startTimer(); }
+          else if (e.key.toLowerCase() === 'r') resetTimer();
+          else if (e.key.toLowerCase() === 'q' && mode === 'questions') {
+            questionsCount += 1; document.getElementById('questionsInput').value = questionsCount; renderQuestionsMetrics();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+      else boot();
+    })();
+  </script>
+</body>
+</html>
